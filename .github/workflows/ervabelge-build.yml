@@ -1,0 +1,65 @@
+name: ErvaBelge platform packages
+on:
+  push:
+    paths: ['ErvaBelge/**', '.github/workflows/ervabelge-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ErvaBelge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core xvfb
+      - if: runner.os == 'macOS'
+        run: brew install pango
+      - if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-pango mingw-w64-x86_64-fontconfig
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          "WEASYPRINT_DLL_DIRECTORIES=C:\msys64\mingw64\bin" >> $env:GITHUB_ENV
+      - if: runner.os == 'macOS'
+        shell: bash
+        run: echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib" >> "$GITHUB_ENV"
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest -v
+      - run: python -m compileall -q ervabelge.py launcher.py
+      - run: python package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ErvaBelge-${{ runner.os }}
+          path: ErvaBelge/packages/
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ErvaBelge-*
+          path: release
+          merge-multiple: true
+      - name: Publish only if all platform builds pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view ErvaBelge-v1.0.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create ErvaBelge-v1.0.2 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaBelge 1.0.2" --notes "Unsigned packages. Extract all files. Linux and macOS require installed Pango system libraries; tested on GitHub runners, not clean end-user systems."
