@@ -13,7 +13,11 @@ Faruk Kılınç tarafından geliştirilen ücretsiz, açık kaynaklı masaüstü
 | **ErvaPDF 1.0.3** | [ZIP · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Windows.zip) | [TAR.GZ · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-macOS.tar.gz) | [TAR.GZ · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Linux.tar.gz) |
 | **ErvaBelge 1.0.2** | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) |
 
-ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri henüz doğrulanmamıştır. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
+ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri için [derleme durumunu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml) takip edin. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
+
+## Programların ekran görüntüleri
+
+<table><tr><td align="center"><a href="ErvaBelge/"><strong>ErvaBelge · XML / e-Fatura</strong><br><img src="screenshots/ErvaBelge.png" width="460" alt="ErvaBelge gerçek arayüzü"></a></td><td align="center"><a href="ErvaPDF/"><strong>ErvaPDF · PDF çalışma alanı</strong><br><img src="screenshots/ErvaPDF.png" width="460" alt="ErvaPDF gerçek arayüzü"></a></td></tr></table>
 
 ## Uygulamalar
 
@@ -32,7 +36,7 @@ ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. 
 | ErvaServer | Sunucu yönetimi | Planlandı |
 | ErvaTools-Manager | Uygulama yöneticisi | Planlandı |
 
-Kurulum adımları her uygulamanın README dosyasındadır. Sürüm etiketleri uygulama bazında (ör. `ErvaBelge-v1.0.0`) kullanılacaktır. ErvaPDF için platform paketleri [Releases](https://github.com/farukkilincvevo/ERVA-Tools/releases) sayfasında yayımlanır. ErvaBelge şimdilik kaynak koddan çalıştırılır.
+Kurulum adımları her uygulamanın README dosyasındadır. Sürüm etiketleri uygulama bazında (ör. `ErvaBelge-v1.0.0`) kullanılacaktır. ErvaPDF için platform paketleri [Releases](https://github.com/farukkilincvevo/ERVA-Tools/releases) sayfasında yayımlanır. ErvaBelge paketleri üç platformda derleme ve dönüşüm testleri başarılı olduğunda Releases sayfasına eklenir.
 
 ## Lisans
 
