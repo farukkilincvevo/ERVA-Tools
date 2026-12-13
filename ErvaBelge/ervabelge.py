@@ -1,4 +1,4 @@
-"""AçıkBelge — offline Turkish XML / PDF viewer and converter."""
+"""ErvaBelge — offline Turkish XML / PDF viewer and converter."""
 import base64
 import html
 import io
@@ -63,7 +63,7 @@ def fallback_html(root):
     is_ledger = any(local(n).lower() in ('accountingentries','accountingentry','entryheader','entrydetail','ledger','berat','documentinfo','entityinformation') for n in root.iter())
     title = 'e-Fatura / e-Arşiv' if kind=='Invoice' else ('e-Defter / Berat' if is_ledger else kind or 'XML Belgesi')
     fields = [('Belge türü', kind), ('Belge no',first(root,'ID')), ('UUID',first(root,'UUID')), ('Tarih',first(root,'IssueDate')), ('Profil',first(root,'ProfileID'))]
-    parts = [f'<!doctype html><html lang="tr"><meta charset="utf-8"><body><h1>{esc(title)}</h1><p class="note">AçıkBelge • XML verilerinden oluşturulan okunabilir görünüm; resmi belge tasarımı veya imza doğrulaması değildir.</p>']
+    parts = [f'<!doctype html><html lang="tr"><meta charset="utf-8"><body><h1>{esc(title)}</h1><p class="note">ErvaBelge • XML verilerinden oluşturulan okunabilir görünüm; resmi belge tasarımı veya imza doğrulaması değildir.</p>']
     def table(rows):
         return '<table><tbody>'+''.join(f'<tr><td class="label">{esc(a)}</td><td>{esc(b)}</td></tr>' for a,b in rows if b)+'</tbody></table>'
     parts.append(table(fields))
@@ -128,10 +128,10 @@ def unique_path(folder,name):
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('AçıkBelge  •  XML & PDF'); self.geometry('1120x760'); self.minsize(850,550); self.configure(bg='#eaf1f3')
+        super().__init__(); self.title('ErvaBelge  •  XML & PDF'); self.geometry('1120x760'); self.minsize(850,550); self.configure(bg='#eaf1f3')
         self.docs=[]; self.current=None; self.pdf=None; self.page=0; self.zoom=1.0; self.busy=False; self.jobs=Queue()
         style=ttk.Style(self); style.theme_use('clam'); style.configure('TButton',font=('TkDefaultFont',10),padding=(12,8)); style.configure('Accent.TButton',background='#087e83',foreground='white'); style.map('Accent.TButton',background=[('active','#05656b')]); style.configure('Treeview',rowheight=32,font=('TkDefaultFont',10)); style.configure('Treeview.Heading',padding=6)
-        head=tk.Frame(self,bg='#102c3a',padx=20,pady=15); head.pack(fill='x'); tk.Label(head,text='AçıkBelge',font=('TkDefaultFont',21,'bold'),bg='#102c3a',fg='white').pack(side='left'); tk.Label(head,text='XML / PDF BELGE MERKEZİ   •   ÇEVRİMDIŞI',font=('TkDefaultFont',10),bg='#102c3a',fg='#a9dcd9').pack(side='right')
+        head=tk.Frame(self,bg='#102c3a',padx=20,pady=15); head.pack(fill='x'); tk.Label(head,text='ErvaBelge',font=('TkDefaultFont',21,'bold'),bg='#102c3a',fg='white').pack(side='left'); tk.Label(head,text='XML / PDF BELGE MERKEZİ   •   ÇEVRİMDIŞI',font=('TkDefaultFont',10),bg='#102c3a',fg='#a9dcd9').pack(side='right')
         toolbar=tk.Frame(self,bg='#eaf1f3',padx=12,pady=8); toolbar.pack(fill='x'); self.buttons=[]
         for text,cmd,accent in [('＋ Belge aç',self.open_files,True),('PDF kaydet',self.save_pdf,False),('HTML kaydet',self.save_html,False),('Toplu PDF',self.batch,False),('Listeyi temizle',self.clear,False)]:
             b=ttk.Button(toolbar,text=text,command=cmd,style='Accent.TButton' if accent else 'TButton'); b.pack(side='left',padx=3); self.buttons.append(b)
@@ -149,10 +149,10 @@ class App(tk.Tk):
     def poll(self):
         try:
             done,value,error=self.jobs.get_nowait(); self.busy=False; [b.configure(state='normal') for b in self.buttons]
-            if error:self.status.set('İşlem başarısız'); messagebox.showerror('AçıkBelge',error)
+            if error:self.status.set('İşlem başarısız'); messagebox.showerror('ErvaBelge',error)
             else:
                 try:done(value)
-                except Exception as e:self.status.set('İşlem başarısız'); messagebox.showerror('AçıkBelge',str(e))
+                except Exception as e:self.status.set('İşlem başarısız'); messagebox.showerror('ErvaBelge',str(e))
         except Empty:pass
         self.after(80,self.poll)
     def open_files(self):

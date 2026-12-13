@@ -1,24 +1,28 @@
-# AçıkBelge 1.0.0
+# ERVA Tools
 
-Türkçe, çevrimdışı XML ve PDF belge görüntüleyicisi. Gömülü XSLT bulunan e-Fatura/e-Arşiv XML'lerini HTML ve PDF olarak görüntüler; şablonsuz e-Defter/berat ve diğer XML'ler için okunabilir alan listesi üretir. ZIP içindeki PDF/XML dosyalarını açabilir. PDF önizleme, sayfa/zoom, HTML dışa aktarma ve toplu PDF dönüştürme içerir.
+**Özgür yazılım. Sınırsız kullanım.**
 
-## Kurulum
-Python 3.11–3.13 ve Tk gereklidir. WeasyPrint sistem kütüphaneleri (özellikle Pango) platforma kurulmalıdır.
+Faruk Kılınç tarafından geliştirilen ücretsiz, açık kaynaklı masaüstü araçları. Her uygulama bağımsız bir klasörde, kendi sürümü, bağımlılıkları ve testleriyle yönetilir.
 
-Linux (Ubuntu/Debian): `sudo apt install python3-venv python3-tk libpango-1.0-0 libpangoft2-1.0-0`
-macOS: `brew install python-tk pango` (Python sürümüne uygun Tk kullanın).
-Windows: Python.org Python + Tcl/Tk ve WeasyPrint'in [Windows Pango kurulum adımları](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation).
+## Uygulamalar
 
-```sh
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python acikbelge.py
-```
+| Proje | Amaç | Durum |
+| --- | --- | --- |
+| [ErvaBelge](ErvaBelge/) | XML, e-Fatura, e-Arşiv, e-Defter ve PDF görüntüleme / dönüştürme | Kaynak v1.0.0 |
+| ErvaPDF | PDF araçları | Planlandı |
+| ErvaExcel | Excel işlemleri | Planlandı |
+| ErvaOCR | Metin ve tablo tanıma | Planlandı |
+| ErvaFatura | Fatura analizi | Planlandı |
+| ErvaPC | Bilgisayar bakımı | Planlandı |
+| ErvaBackup | Yedekleme | Planlandı |
+| ErvaDownload | İndirme yöneticisi | Planlandı |
+| ErvaTransfer | Yerel dosya aktarımı | Planlandı |
+| ErvaArsiv | Belge arşivi | Planlandı |
+| ErvaServer | Sunucu yönetimi | Planlandı |
+| ErvaTools-Manager | Uygulama yöneticisi | Planlandı |
 
-## Test ve derleme
-`python -m unittest -v` ve `python -m compileall -q acikbelge.py`.
+Kurulum adımları her uygulamanın README dosyasındadır. Sürüm etiketleri uygulama bazında (ör. `ErvaBelge-v1.0.0`) kullanılacaktır. Bağımsız Windows/macOS paketleri henüz yayımlanmadı.
 
-## Sınırlar
-WeasyPrint JavaScript çalıştırmaz; XSLT tasarımları tarayıcıdan farklı görünebilir. Harici kaynaklar ve DTD engellenir. PDF/HTML çıktısı resmi e-belge yerine geçmez, mali mühür/imza doğrulaması yapmaz. Berat görünümü, özgün resmi XSLT yoksa genel XML alanlarının okunabilir gösterimidir. Güvenilmeyen HTML çıktısını tarayıcıda açmayın. Örnekler sentetiktir. MIT lisansı.
+## Lisans
+
+[MIT](LICENSE) — Faruk Kılınç.
