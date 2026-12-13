@@ -11,10 +11,10 @@ Faruk Kılınç tarafından geliştirilen ücretsiz, açık kaynaklı masaüstü
 | Uygulama | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | **ErvaPDF 1.0.3** | [ZIP · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Windows.zip) | [TAR.GZ · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-macOS.tar.gz) | [TAR.GZ · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Linux.tar.gz) |
-| **ErvaBelge 1.0.2** | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) | 
+| **ErvaBelge 1.0.2** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.2/ErvaBelge-1.0.2-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.2/ErvaBelge-1.0.2-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.2/ErvaBelge-1.0.2-Linux.tar.gz) |
 | **ErvaExcel 1.0.0** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.0/ErvaExcel-1.0.0-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.0/ErvaExcel-1.0.0-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.0/ErvaExcel-1.0.0-Linux.tar.gz) |
 
-ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri için [derleme durumunu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml) takip edin. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
+ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri yayımlandı; [derleme durumunu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml) takip edin. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
 
 ## Programların ekran görüntüleri
 
