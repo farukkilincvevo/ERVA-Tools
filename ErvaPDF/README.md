@@ -1,4 +1,4 @@
-# ErvaPDF 1.0.1
+# ErvaPDF 1.0.2
 
 ERVA Tools serisinin çevrimdışı PDF çalışma alanı. Türkçe masaüstü arayüzü, dosya sıralama, sayfalı PDF/görsel önizlemesi ve yakınlaştırma. Dosya yükleme, üyelik, reklam ve telemetri yok.
 

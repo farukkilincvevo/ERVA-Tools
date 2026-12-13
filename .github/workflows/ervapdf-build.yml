@@ -55,8 +55,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view ErvaPDF-v1.0.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if gh release view ErvaPDF-v1.0.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Version already published; bump the version for a new release."
             exit 0
           fi
-          gh release create ErvaPDF-v1.0.1 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaPDF 1.0.1" --notes "ErvaPDF: 14 offline PDF tools. Windows ZIP contains the executable and its dependencies; macOS and Linux TAR.GZ preserve permissions and symlinks. Unsigned packages. Extract the complete archive before opening."
+          gh release create ErvaPDF-v1.0.2 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaPDF 1.0.2" --notes "ErvaPDF: 14 offline PDF tools. Windows ZIP contains the executable and its dependencies; macOS and Linux TAR.GZ preserve permissions and symlinks. Unsigned packages. Extract the complete archive before opening."

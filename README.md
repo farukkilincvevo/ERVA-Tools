@@ -9,7 +9,7 @@ Faruk Kılınç tarafından geliştirilen ücretsiz, açık kaynaklı masaüstü
 | Proje | Amaç | Durum |
 | --- | --- | --- |
 | [ErvaBelge](ErvaBelge/) | XML, e-Fatura, e-Arşiv, e-Defter ve PDF görüntüleme / dönüştürme | Kaynak v1.0.1 |
-| [ErvaPDF](ErvaPDF/) | PDF birleştirme, düzenleme, dönüştürme, şifreleme | Kaynak v1.0.1 |
+| [ErvaPDF](ErvaPDF/) | PDF birleştirme, düzenleme, dönüştürme, şifreleme | Kaynak v1.0.2 |
 | ErvaExcel | Excel işlemleri | Planlandı |
 | ErvaOCR | Metin ve tablo tanıma | Planlandı |
 | ErvaFatura | Fatura analizi | Planlandı |

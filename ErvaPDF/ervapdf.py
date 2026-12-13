@@ -50,13 +50,13 @@ class App(tk.Tk):
         self.build()
         self.set_op("merge"); self.after(80,self.poll); self.bind("<Control-o>",lambda e:self.add()); self.protocol("WM_DELETE_WINDOW",self.close)
     def build(self):
-        head=tk.Frame(self,bg=WHITE,padx=24,pady=16,highlightbackground=LINE,highlightthickness=1); head.pack(fill="x")
+        head=tk.Frame(self,bg=WHITE,padx=24,pady=12,highlightbackground=LINE,highlightthickness=1); head.pack(fill="x")
         brand=tk.Frame(head,bg=WHITE); brand.pack(side="left")
         label(brand,"ERVA  /  TOOLS",TEAL,size=9,bold=True).pack(anchor="w")
         label(brand,"ErvaPDF",size=23,bold=True).pack(anchor="w")
         label(head,"PDF çalışma alanı  ·  v"+core.VERSION,MUTED,size=11).pack(side="left",padx=25)
         label(head,"●  Çevrimdışı",TEAL,size=10,bold=True).pack(side="right")
-        body=tk.Frame(self,bg=BG); body.pack(fill="both",expand=True,padx=18,pady=16)
+        body=tk.Frame(self,bg=BG); body.pack(fill="both",expand=True,padx=18,pady=12)
         sidebar=tk.Frame(body,bg=WHITE,padx=12,pady=12,highlightbackground=LINE,highlightthickness=1,width=205); sidebar.pack(side="left",fill="y",padx=(0,14)); sidebar.pack_propagate(False)
         label(sidebar,"ARAÇLAR",MUTED,size=9,bold=True).pack(anchor="w",padx=8,pady=(0,8))
         sc=tk.Canvas(sidebar,bg=WHITE,highlightthickness=0,width=178); sc.pack(side="left",fill="both",expand=True); sb=ttk.Scrollbar(sidebar,orient="vertical",command=sc.yview); sb.pack(side="right",fill="y"); sc.configure(yscrollcommand=sb.set)
@@ -64,13 +64,13 @@ class App(tk.Tk):
         for group,keys in GROUPS:
             label(menu,group,MUTED,size=8,bold=True).pack(anchor="w",padx=8,pady=(9,4))
             for key in keys:
-                b=tk.Button(menu,text=OPS[key][0],anchor="w",bg=WHITE,fg=INK,activebackground=SOFT,activeforeground=TEAL,relief="flat",bd=0,padx=10,pady=7,font=("TkDefaultFont",10),command=lambda k=key:self.set_op(k)); b.pack(fill="x",pady=1); self.nav[key]=b; b.bind("<MouseWheel>",lambda e:sc.yview_scroll(-int(e.delta/120),"units")); b.bind("<Button-4>",lambda e:sc.yview_scroll(-2,"units")); b.bind("<Button-5>",lambda e:sc.yview_scroll(2,"units"))
+                b=tk.Button(menu,text=OPS[key][0],anchor="w",bg=WHITE,fg=INK,activebackground=SOFT,activeforeground=TEAL,relief="flat",bd=0,padx=10,pady=4,font=("TkDefaultFont",10),command=lambda k=key:self.set_op(k)); b.pack(fill="x",pady=0); self.nav[key]=b; b.bind("<MouseWheel>",lambda e:sc.yview_scroll(-int(e.delta/120),"units")); b.bind("<Button-4>",lambda e:sc.yview_scroll(-2,"units")); b.bind("<Button-5>",lambda e:sc.yview_scroll(2,"units"))
         center=tk.Frame(body,bg=BG); center.pack(side="left",fill="both",expand=True)
         heading=tk.Frame(center,bg=BG); heading.pack(fill="x",pady=(0,10)); tk.Label(heading,textvariable=self.titlevar,bg=BG,fg=INK,font=("TkDefaultFont",22,"bold")).pack(anchor="w"); tk.Label(heading,textvariable=self.descvar,bg=BG,fg=MUTED,font=("TkDefaultFont",10),wraplength=510,justify="left").pack(anchor="w",pady=(4,0))
         content=tk.Frame(center,bg=BG); content.pack(fill="both",expand=True)
         work=tk.Frame(content,bg=WHITE,padx=15,pady=13,highlightbackground=LINE,highlightthickness=1,width=340); work.pack(side="left",fill="both",padx=(0,12)); work.pack_propagate(False)
         top=tk.Frame(work,bg=WHITE); top.pack(fill="x"); label(top,"Belgeler",size=13,bold=True).pack(side="left"); tk.Label(top,textvariable=self.count,bg=WHITE,fg=MUTED).pack(side="right")
-        self.addbtn=ttk.Button(work,text="+ Dosya ekle",style="Accent.TButton",command=self.add); self.addbtn.pack(fill="x",pady=(12,8))
+        self.addbtn=ttk.Button(work,text="+ Dosya ekle",style="Accent.TButton",command=self.add); self.addbtn.pack(fill="x",pady=(9,6))
         # Pack the action and settings at the bottom first, so a long settings
         # form can never push the primary action out of the window.
         self.output=ttk.Button(work,text="İşlemi başlat",style="Accent.TButton",command=self.execute)
@@ -113,10 +113,17 @@ class App(tk.Tk):
         if key=="encrypt":self.field("Yeni PDF şifresi",self.new_password,secret=True)
         if key=="watermark":self.field("Filigran metni",self.watermark)
         if key=="export":
-            self.field("Görsel kalitesi (DPI)",self.dpi,["72","150","200","300"]); self.field("Biçim",self.fmt,["PNG","JPEG"])
+            pair=tk.Frame(self.fields,bg=WHITE); pair.pack(fill="x",pady=(2,3))
+            for col,(title,var,choices) in enumerate([("Kalite (DPI)",self.dpi,["72","150","200","300"]),("Biçim",self.fmt,["PNG","JPEG"])]):
+                panel=tk.Frame(pair,bg=WHITE); panel.grid(row=0,column=col,sticky="ew",padx=(0,5) if col==0 else 0)
+                pair.columnconfigure(col,weight=1)
+                label(panel,title,MUTED,size=9,bold=True).pack(anchor="w",pady=(0,2))
+                ttk.Combobox(panel,textvariable=var,values=choices,state="readonly",width=8).pack(fill="x")
         if key!="images":
-            self.field("Mevcut PDF şifresi (varsa)",self.password,secret=True)
-            ttk.Button(self.fields,text="Önizlemeyi yenile",command=self.choose).pack(fill="x",pady=(2,4))
+            label(self.fields,"Mevcut PDF şifresi (varsa)",MUTED,size=9,bold=True).pack(anchor="w",pady=(2,2))
+            pw=tk.Frame(self.fields,bg=WHITE); pw.pack(fill="x",pady=(0,3))
+            ttk.Entry(pw,textvariable=self.password,show="•",width=11).pack(side="left",fill="x",expand=True)
+            ttk.Button(pw,text="Yenile",command=self.choose).pack(side="right",padx=(5,0))
         if key=="compress":label(self.fields,"Kayıpsız sıkıştırma; küçülme garantisi yok.",MUTED,size=9,wraplength=265,justify="left").pack(anchor="w")
         if key=="text":label(self.fields,"Taranmış belgeler OCR gerektirir.",MUTED,size=9).pack(anchor="w")
         if key=="metadata":label(self.fields,"Bu işlem tam anonimleştirme değildir.",MUTED,size=9).pack(anchor="w")
@@ -171,7 +178,7 @@ class App(tk.Tk):
                 try:im=bitmap.to_pil().copy()
                 finally:bitmap.close()
             finally:p.close()
-            self.pageno.set(f"Sayfa {self.page+1} / {len(self.doc)}  ·  %{int(self.zoom*100)}")
+            self.pageno.set(f"Sayfa {self.page+1} / {len(self.doc)}  ·  %{int(round(self.zoom*100))}")
         else:
             with Image.open(self.selected_path) as orig:im=ImageOps.exif_transpose(orig).convert("RGB")
             im.thumbnail((int(700*self.zoom),int(900*self.zoom))); self.pageno.set("Görsel")
