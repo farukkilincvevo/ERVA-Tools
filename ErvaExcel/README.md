@@ -2,6 +2,8 @@
 
 ERVA Tools serisinin Türkçe, ücretsiz ve çevrimdışı genel amaçlı tablo çalışma alanı. Microsoft Excel kurulumu gerekmez.
 
+![ErvaExcel](../screenshots/ErvaExcel.png)
+
 ## Özellikler
 
 - XLSX, XLSM, eski XLS ve CSV okuma; sayfa seçimi ve kaynak/sonuç önizlemesi.
