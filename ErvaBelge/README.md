@@ -7,6 +7,22 @@ Türkçe, çevrimdışı XML ve PDF belge görüntüleyicisi. Gömülü XSLT bul
 
 ERVA Tools ortak beyaz-turkuaz arayüzü: sol işlem paneli, bağımsız belge listesi, geniş PDF önizlemesi ve sayfa kontrolleri.
 
+## Ekran görüntüleri
+
+**e-Fatura önizleme**
+
+![ErvaBelge — e-Fatura](../screenshots/ErvaBelge.png)
+
+**e-Defter / berat görünümü**
+
+![ErvaBelge — berat](../screenshots/ErvaBelge-berat.png)
+
+## İndir
+
+[ErvaBelge sürümleri ve hazır paketler](https://github.com/farukkilincvevo/ERVA-Tools/releases) · [Derleme durumu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml)
+
+Hazır paketler tüm platform testleri geçince sürüm sayfasında yayımlanır. Windows paketini tamamen çıkarın. Linux ve macOS'ta Pango sistem bağımlılığı gerekir. Paketler imzasızdır. Kaynaktan kurulum aşağıdadır.
+
 ## Kurulum
 Python 3.11–3.13 ve Tk gereklidir. WeasyPrint sistem kütüphaneleri (özellikle Pango) platforma kurulmalıdır.
 
