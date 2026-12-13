@@ -36,7 +36,9 @@ def is_blank(v):
     return v is None or isinstance(v,str) and not v.strip()
 
 def normalize(v):
-    if isinstance(v, float) and not math.isfinite(v): return str(v)
+    if isinstance(v, float):
+        if not math.isfinite(v):return str(v)
+        if v.is_integer():return int(v)
     if isinstance(v, (datetime, date)): return v.isoformat()
     return v
 
@@ -212,9 +214,16 @@ def summarize(t,col):
 
 def split(t,col):
     i=indices(t,[col])[0];groups={}
-    for r in t.rows:groups.setdefault(str(r[i] if not is_blank(r[i]) else "Boş"),[]).append(r)
+    for r in t.rows:
+        k=key(r,[i]);groups.setdefault(k,[]).append(r)
+    if not groups:return {"Sonuç":t}
     if len(groups)>200:raise ValueError("En fazla 200 çıktı sayfası oluşturulabilir.")
-    return {n:Table(t.headers,rows) for n,rows in groups.items()}
+    out={}
+    for k,rows in groups.items():
+        v=k[0][1];base=str(v) if not is_blank(v) else "Boş";name=base;n=2
+        while name in out:name=f"{base} ({n})";n+=1
+        out[name]=Table(t.headers,rows)
+    return out
 
 def safe_sheet(name,used):
     base=re.sub(r"[\[\]:*?/\\]","_",str(name)).strip("'")[:31] or "Sayfa"
