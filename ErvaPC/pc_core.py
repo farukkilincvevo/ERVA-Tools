@@ -29,7 +29,7 @@ def attempt(fn,default=None):
 def snapshot():
     vm=psutil.virtual_memory()
     swap=psutil.swap_memory()
-    freq=attempt(psutil.cpu_freq)
+    freq=attempt(psutil.cpu_freq) if hasattr(psutil,'cpu_freq') else None
     battery=attempt(psutil.sensors_battery) if hasattr(psutil,"sensors_battery") else None
     temps=[]
     if hasattr(psutil,"sensors_temperatures"):
@@ -96,7 +96,7 @@ def scan_folder(root,cancel=lambda:False,progress=lambda n:None,limit=MAX_FILES)
                 for e in entries:
                     if cancel() or count>=limit:truncated=True;break
                     try:
-                        st=e.stat(follow_symlinks=False)
+                        st=Path(e.path).lstat()
                         if e.is_symlink() or getattr(st,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0) or st.st_dev!=device:
                             skipped+=1;continue
                         p=Path(e.path)

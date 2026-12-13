@@ -12,6 +12,7 @@ import re
 import stat
 import sys
 import time
+import tempfile
 import psutil
 
 MAX_ENTRIES=150_000
@@ -35,6 +36,7 @@ class Spec:
     days:int
     pattern:str=""
     busy:tuple[str,...]=()
+    recursive:bool=True
 
 @dataclass(frozen=True)
 class Candidate:
@@ -87,8 +89,8 @@ def busy(spec,names):
 def specs():
     home=Path.home().absolute()
     out=[]
-    def add(cat,p,days,pattern="",running=()):
-        out.append(Spec(cat,Path(p).absolute(),days,pattern,running))
+    def add(cat,p,days,pattern="",running=(),recursive=True):
+        out.append(Spec(cat,Path(p).absolute(),days,pattern,running,recursive))
     def profiles(base,cache_names,process,firefox=False):
         if not safe_dir(base):return
         try:children=list(base.iterdir())
@@ -103,8 +105,8 @@ def specs():
     firefox=("firefox","firefox-bin")
     if sys.platform=="win32":
         local=home/"AppData"/"Local"
-        add("temp",local/"Temp",7,r"\.(tmp|temp|dmp|log|old|bak)$")
-        add("thumb",local/"Microsoft"/"Windows"/"Explorer",7,r"^thumbcache_.*\.db$",("explorer",))
+        add("temp",local/"Temp",7,r"\.(tmp|temp|dmp|log)$")
+        add("thumb",local/"Microsoft"/"Windows"/"Explorer",7,r"^thumbcache_.*\.db$")
         add("shader",local/"D3DSCache",14)
         add("shader",local/"NVIDIA"/"DXCache",14)
         add("shader",local/"NVIDIA"/"GLCache",14)
@@ -117,6 +119,12 @@ def specs():
     elif sys.platform=="darwin":
         cache=home/"Library"/"Caches"
         add("temp",home/"Library"/"Caches"/"TemporaryItems",7,r"\.(tmp|temp|log)$")
+        tmp=Path(tempfile.gettempdir()).resolve()
+        try:
+            st=tmp.stat()
+            if tmp.is_relative_to(Path("/private/var/folders")) and st.st_uid==os.getuid() and not st.st_mode&0o022:
+                add("temp",tmp,7,r"\.(tmp|temp|log)$")
+        except OSError:pass
         add("thumb",cache/"thumbnails",7)
         add("crash",home/"Library"/"Logs"/"DiagnosticReports",30,r"\.(ips|crash|hang|spin)$")
         add("package",cache/"pip"/"http-v2",14,running=("pip","python","python3"))
@@ -126,6 +134,7 @@ def specs():
     else:
         cache=home/".cache"
         add("temp",home/".local"/"share"/"tmp",7,r"\.(tmp|temp|log)$")
+        add("temp",Path("/tmp"),7,r"\.(tmp|temp|log)$",recursive=False)
         add("thumb",cache/"thumbnails",7)
         add("shader",cache/"mesa_shader_cache",14)
         add("shader",cache/"mesa_shader_cache_db",14)
@@ -169,9 +178,11 @@ def scan(categories,cancel=lambda:False,progress=lambda _:None,*,_specs=None,now
                             plan.partial=True;break
                         if count%1000==0:progress(count)
                         try:
-                            st=e.stat(follow_symlinks=False);p=Path(e.path)
+                            p=Path(e.path);st=p.lstat()
                             if st.st_dev!=dev:plan.skipped+=1;continue
-                            if plain(st,True):stack.append(p);continue
+                            if plain(st,True):
+                                if spec.recursive:stack.append(p)
+                                continue
                             if not allowed_file(st,spec,e.name,now):plan.skipped+=1;continue
                             key=os.path.normcase(str(p))
                             if key in seen:continue
@@ -194,7 +205,7 @@ def same(st,c):
 
 def remove_one(c,spec,now):
     if not c.relative or any(not p or p in (".","..") or "/" in p or "\\" in p for p in c.relative):raise ValueError("Geçersiz yol")
-    if c.root!=spec.root or c.category!=spec.category:raise ValueError("İzin dışı temizlik konumu")
+    if (not spec.recursive and len(c.relative)!=1) or c.root!=spec.root or c.category!=spec.category:raise ValueError("İzin dışı temizlik konumu")
     if os.name!="nt" and os.unlink in os.supports_dir_fd and hasattr(os,"O_NOFOLLOW"):
         flags=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
         fd=os.open(c.root.anchor,flags)

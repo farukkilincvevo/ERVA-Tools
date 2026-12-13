@@ -17,7 +17,7 @@ class App(tk.Tk):
         super().__init__();attach_footer(self)
         self.title("ErvaPC | Sistem ve bakım");self.geometry("1240x780");self.minsize(960,650);self.configure(bg=BG)
         self.queue=Queue();self.cancel=threading.Event();self.busy=False;self.scan=None;self.info=None;self.volumes=[];self.procs=[];self.interfaces=[]
-        self.cleanplan=None;self.cleanmode=tk.StringVar(value='Hızlı');self.cleanvars={k:tk.BooleanVar(value=k in cleaner.QUICK) for k in cleaner.CATEGORIES};self.cleanmode.trace_add('write',self.change_clean_mode)
+        self.cleanplan=None;self.cleanmode=tk.StringVar(value='Hızlı');self.cleanvars={k:tk.BooleanVar(value=k in cleaner.QUICK) for k in cleaner.CATEGORIES};self.cleanmode.trace_add('write',self.change_clean_mode);self.scan_categories=()
         self.status=tk.StringVar(value="Yerel sistem bilgileri okunuyor.");self.query=tk.StringVar()
         self.style=ttk.Style(self);self.style.theme_use("clam")
         self.style.configure(".",font=("Arial",10),background=BG,foreground="#20383e")
@@ -156,7 +156,7 @@ class App(tk.Tk):
         if self.busy:return
         cats=self.clean_selection()
         if not cats:messagebox.showwarning("ErvaPC","En az bir kategori seçin.");return
-        self.invalidate_clean();self.busy=True;self.cancel.clear()
+        self.invalidate_clean();self.scan_categories=cats;self.busy=True;self.cancel.clear()
         self.clean_scan.configure(state="disabled");self.clean_stop.configure(state="normal")
         self.status.set("Temizlenebilir dosyalar taranıyor…")
         def work():
@@ -164,6 +164,8 @@ class App(tk.Tk):
             except Exception as e:self.queue.put(("error",str(e)))
         threading.Thread(target=work,daemon=True).start()
     def show_clean_plan(self,plan):
+        if self.clean_selection()!=self.scan_categories:
+            self.invalidate_clean();self.status.set("Kapsam değişti; yeniden tarayın.");return
         self.cleanplan=plan
         totals=cleaner.totals(plan)
         self.fill(self.clean_summary,[(cleaner.CATEGORIES[k],n,core.human(b)) for k,(n,b) in totals.items()])
@@ -195,7 +197,7 @@ class App(tk.Tk):
                 self.clean_scan.configure(state="normal");self.clean_stop.configure(state="disabled")
                 if kind=="clean_plan":self.show_clean_plan(value)
                 elif kind=="clean_result":
-                    self.fill(self.clean_summary,[]);self.fill(self.clean_files,[("Atlandı",p,reason) for p,reason in value["errors"]]);self.clean_label.set(f'{value["removed"]:,} dosya silindi • {core.human(value["bytes"])} mantıksal boyut • {value["skipped"]} atlandı'+(" • İptal edildi" if value["cancelled"] else ""));self.status.set("Temizlik tamamlandı. Gerçek boş alan değişimi disklerde görülebilir.");self.refresh_full()
+                    self.fill(self.clean_summary,[]);self.fill(self.clean_files,[("Atlandı",p,reason) for p,reason in value["errors"]]);self.clean_label.set(f'{value["removed"]:,} dosya silindi • {core.human(value["bytes"])} mantıksal boyut • {value["skipped"]} atlandı'+(" • İptal edildi" if value["cancelled"] else ""));self.status.set("Temizlik tamamlandı. Diskleri yenileyerek boş alanı kontrol edin.")
                 elif kind=="system":
                     self.info,self.volumes,self.procs,self.interfaces=value;self.show_system();self.status.set("Sistem bilgileri hazır.")
                 elif kind=="scan":
