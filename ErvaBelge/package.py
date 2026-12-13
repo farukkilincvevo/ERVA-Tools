@@ -7,7 +7,7 @@ import tarfile
 import zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
-from package_update import prepare
+from package_update import prepare, verify_archive
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
@@ -63,4 +63,5 @@ else:
         archive.add(app, arcname=app.name)
         archive.add(ROOT.parent / "LICENSE", arcname="LICENSE")
         archive.add(ROOT / "README.md", arcname="README.md")
+verify_archive(target,"ErvaBelge")
 print(target, target.stat().st_size)

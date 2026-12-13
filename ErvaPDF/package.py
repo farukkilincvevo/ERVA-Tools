@@ -2,7 +2,7 @@
 import sys, tarfile, zipfile, shutil
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
-from package_update import prepare
+from package_update import prepare, verify_archive
 
 HERE=Path(__file__).resolve().parent
 dist=HERE/"dist"
@@ -29,4 +29,5 @@ else:
         t.add(app,arcname=app.name)
         t.add(HERE.parent/"LICENSE",arcname="LICENSE")
         t.add(HERE/"README.md",arcname="README.md")
+verify_archive(target,"ErvaPDF")
 print(target.name,target.stat().st_size)

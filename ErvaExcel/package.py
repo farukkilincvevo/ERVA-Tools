@@ -5,7 +5,7 @@ import tarfile
 import zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
-from package_update import prepare
+from package_update import prepare, verify_archive
 root=Path(__file__).resolve().parent
 subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--name","ErvaExcel","--paths","../shared","--collect-all","openpyxl","--collect-all","xlrd","ervaexcel.py"],cwd=root,check=True)
 dist=root/"dist";out=root/"packages";out.mkdir(exist_ok=True)
@@ -28,4 +28,5 @@ else:
     target=out/f"ErvaExcel-1.0.1-{'macOS' if osname=='Darwin' else 'Linux'}.tar.gz"
     with tarfile.open(target,"w:gz",dereference=False) as z:
         z.add(app,arcname=app.name);z.add(root.parent/"LICENSE",arcname="LICENSE");z.add(root/"README.md",arcname="README.md")
+verify_archive(target,"ErvaExcel")
 print(target,target.stat().st_size)

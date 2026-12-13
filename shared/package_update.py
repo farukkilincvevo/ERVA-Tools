@@ -23,3 +23,11 @@ def prepare(app, name, version):
     (app/MARKER).write_text(json.dumps({"app":name,"version":version,"system":system(),"arch":arch(),"managed":managed},ensure_ascii=False),encoding="utf-8")
     if sys.platform=="darwin":
         subprocess.run(["codesign","--force","--deep","--sign","-",str(app)],check=True)
+
+def verify_archive(archive,name):
+    from erva_update import extract,marker,helper_path
+    with tempfile.TemporaryDirectory(prefix="erva-archive-test-") as tmp:
+        root=extract(archive,Path(tmp),name)
+        assert marker(root)["app"]==name
+        assert helper_path(root).is_file()
+    print("Verified archive extraction and installation metadata:",archive.name)

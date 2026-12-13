@@ -124,14 +124,15 @@ def request(url):
     return urllib.request.build_opener(TrustedRedirect()).open(urllib.request.Request(url,headers={"User-Agent":"ERVA-Software-Tools-Updater/1","Accept":"application/vnd.github+json" if "api.github.com" in url else "application/octet-stream"}),timeout=25)
 
 def find_update(name,current):
+    best=None
     for page in range(1,6):
         with request(f"https://api.github.com/repos/{REPO}/releases?per_page=100&page={page}") as response:
             data=json.loads(response.read(8*1024*1024+1))
         if not isinstance(data,list):raise ValueError("Invalid release response")
         a=release_asset(data,name,current,system())
-        if a:return a
+        if a and (best is None or version(a["version"])>version(best["version"])):best=a
         if len(data)<100:break
-    return None
+    return best
 
 def hash_file(path):
     h=hashlib.sha256()
@@ -181,11 +182,11 @@ def extract(archive,dest,app):
             members=t.getmembers()
             for m in members:
                 check(m.name,m.size)
-                if not (m.isfile() or m.isdir() or m.issym()):raise ValueError("Unsupported archive member")
-                if m.issym():
+                if not (m.isfile() or m.isdir() or m.issym() or m.islnk()):raise ValueError("Unsupported archive member")
+                if m.issym() or m.islnk():
                     link=PurePosixPath(m.linkname)
                     if link.is_absolute():raise ValueError("Absolute symlink denied")
-                    target=(dest/m.name).parent/m.linkname
+                    target=((dest/m.name).parent if m.issym() else dest)/m.linkname
                     if not target.resolve().is_relative_to((dest/expected).resolve()):raise ValueError("External symlink denied")
             t.extractall(dest,members=members,filter="data")
     return dest/expected
@@ -286,6 +287,10 @@ def run_app(factory,name,current):
         app.after(1200,check);app.after(500,poll)
         app.mainloop()
         # No abrupt restart. Installer runs after the application has exited.
+        while True:
+            try:kind,value=events.get_nowait()
+            except Empty:break
+            if kind=="ready" and value:prepared=value
         if prepared:
             a,archive=prepared
             launch=Path(tempfile.mkdtemp(prefix="helper-",dir=folder))
