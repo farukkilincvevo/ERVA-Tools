@@ -32,8 +32,31 @@ jobs:
       - run: python -m PyInstaller --noconfirm --windowed --name ErvaPDF --collect-all pypdfium2 --collect-all pypdfium2_raw ervapdf.py
       - if: runner.os == 'Linux'
         run: xvfb-run -a ./dist/ErvaPDF/ErvaPDF --smoke
+      - run: python package.py
       - uses: actions/upload-artifact@v4
         with:
           name: ErvaPDF-${{ runner.os }}
-          path: ErvaPDF/dist/
+          path: ErvaPDF/packages/
           if-no-files-found: error
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ErvaPDF-*
+          path: release
+          merge-multiple: true
+      - name: Publish versioned downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view ErvaPDF-v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version already published; bump the version for a new release."
+            exit 0
+          fi
+          gh release create ErvaPDF-v1.0.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaPDF 1.0.0" --notes "ErvaPDF: 14 offline PDF tools. Windows ZIP contains the executable and its dependencies; macOS and Linux TAR.GZ preserve permissions and symlinks. Unsigned packages. Extract the complete archive before opening."
