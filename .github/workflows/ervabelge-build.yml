@@ -28,11 +28,17 @@ jobs:
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
+          location: C:\msys64
           install: mingw-w64-x86_64-pango mingw-w64-x86_64-fontconfig
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          "WEASYPRINT_DLL_DIRECTORIES=C:\msys64\mingw64\bin" >> $env:GITHUB_ENV
+          $bin = 'C:\msys64\mingw64\bin'
+          if (-not (Test-Path "$bin\libgobject-2.0-0.dll")) { throw "Missing GLib DLL at $bin" }
+          "WEASYPRINT_DLL_DIRECTORIES=$bin" >> $env:GITHUB_ENV
+          "$bin" >> $env:GITHUB_PATH
+          $env:PATH = "$bin;$env:PATH"
+          python -c "import os,ctypes; handle=os.add_dll_directory(r'C:\msys64\mingw64\bin'); ctypes.CDLL(r'C:\msys64\mingw64\bin\libgobject-2.0-0.dll'); print('GLib OK')"
       - if: runner.os == 'macOS'
         shell: bash
         run: echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib" >> "$GITHUB_ENV"
