@@ -15,7 +15,7 @@ Faruk Kılınç tarafından geliştirilen ücretsiz, açık kaynaklı masaüstü
 | **ErvaExcel 1.0.1** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.1/ErvaExcel-1.0.1-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.1/ErvaExcel-1.0.1-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.1/ErvaExcel-1.0.1-Linux.tar.gz) |
 | **ErvaOCR 1.0.1** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.1/ErvaOCR-1.0.1-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.1/ErvaOCR-1.0.1-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.1/ErvaOCR-1.0.1-Linux.tar.gz) |
 | **ErvaFatura 1.0.0** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-Linux.tar.gz) |
-| **ErvaPC 1.0.0** | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervapc-build.yml) | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervapc-build.yml) | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervapc-build.yml) |
+| **ErvaPC 1.0.1** | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervapc-build.yml) | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervapc-build.yml) | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervapc-build.yml) |
 
 ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri yayımlandı; [derleme durumunu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml) takip edin. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
 
@@ -38,7 +38,7 @@ ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. 
 | [ErvaExcel](ErvaExcel/) | Genel amaçlı Excel / CSV işlemleri, karşılaştırma, birleştirme ve temizleme | Kaynak v1.0.1 |
 | [ErvaOCR](ErvaOCR/) | Çevrimdışı OCR, aranabilir PDF, metin ve tahmini tablo çıktısı | Kaynak v1.0.1 |
 | [ErvaFatura](ErvaFatura/) | UBL-TR toplu fatura, kalem, vergi analizi ve Excel raporu | Kaynak v1.0.0 |
-| [ErvaPC](ErvaPC/) | Sistem monitörü, disk alanı analizi ve yerel tanılama | Kaynak v1.0.0 |
+| [ErvaPC](ErvaPC/) | Sistem monitörü, disk alanı analizi, kontrollü hızlı/tam temizlik | Kaynak v1.0.1 |
 | ErvaBackup | Yedekleme | Planlandı |
 | ErvaDownload | İndirme yöneticisi | Planlandı |
 | ErvaTransfer | Yerel dosya aktarımı | Planlandı |
