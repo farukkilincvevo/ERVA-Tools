@@ -1,0 +1,95 @@
+name: ErvaFatura test and build
+on:
+  push:
+    paths: ['ErvaFatura/**', 'shared/**', '.github/workflows/ervafatura-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ervafatura-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ErvaFatura
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s ../shared -p test_erva_update.py -v
+      - run: python -m unittest -v
+      - run: python -m compileall -q ervafatura.py fatura_core.py
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" python ervafatura.py --smoke --screenshot ../screenshots/ErvaFatura.png
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ErvaFatura-screenshot
+          path: screenshots/ErvaFatura.png
+          if-no-files-found: error
+      - run: python package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ErvaFatura-package-${{ runner.os }}
+          path: ErvaFatura/packages/
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ErvaFatura-package-*
+          path: release
+          merge-multiple: true
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view ErvaFatura-v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaFatura-v1.0.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaFatura 1.0.0" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: ErvaFatura-screenshot
+          path: screenshot-artifact
+      - name: Publish verified download links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python shared/publish_links.py ErvaFatura 1.0.0
+          git pull --rebase origin main
+          mkdir -p screenshots
+          cp screenshot-artifact/ErvaFatura.png screenshots/ErvaFatura.png
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md");s=p.read_text()
+          if "screenshots/ErvaFatura.png" not in s:s=s.replace("## Uygulamalar","[![ErvaFatura gerçek arayüzü](screenshots/ErvaFatura.png)](ErvaFatura/)\n\n## Uygulamalar")
+          p.write_text(s)
+          p=Path("ErvaFatura/README.md");s=p.read_text()
+          if "../screenshots/ErvaFatura.png" not in s:s=s.replace("## Özellikler","![ErvaFatura](../screenshots/ErvaFatura.png)\n\n## Özellikler")
+          p.write_text(s)
+          PY
+          git add README.md ErvaFatura/README.md screenshots/ErvaFatura.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish ErvaFatura real desktop screenshot"
+          git pull --rebase origin main
+          git push origin HEAD:main
