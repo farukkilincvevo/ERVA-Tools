@@ -22,6 +22,7 @@ ID_PATTERN=r"[0-9]{8}T[0-9]{6}Z-[a-f0-9]{12}"
 def plain(st,directory=False):
     return not getattr(st,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0) and (stat.S_ISDIR(st.st_mode) if directory else stat.S_ISREG(st.st_mode))
 def root_dir(path):
+    if not str(path).strip():raise ValueError("Klasör seçin.")
     p=Path(path).expanduser().absolute()
     if not plain(p.lstat(),True):raise ValueError("Klasör bağlantı veya geçerli olmayan dizin.")
     return p.resolve(strict=True)
@@ -93,19 +94,41 @@ def safe_under(root,parts,directory=False):
 def state(st):
     return st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns
 
+def open_source(path):
+    # On Windows, deny concurrent writes/deletion while reading and do not
+    # follow reparse points. The CRT fstat and path lstat use different
+    # identity representations; compare each against its own initial state.
+    if os.name!="nt":
+        return os.open(path,os.O_RDONLY|getattr(os,"O_NOFOLLOW",0))
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes
+    k=ctypes.WinDLL("kernel32",use_last_error=True)
+    create=k.CreateFileW
+    create.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,wintypes.LPVOID,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
+    create.restype=wintypes.HANDLE
+    close=k.CloseHandle
+    close.argtypes=[wintypes.HANDLE];close.restype=wintypes.BOOL
+    handle=create(str(path),0x80000000,1,None,3,0x00200000|0x08000000,None)
+    if handle==ctypes.c_void_p(-1).value:raise ctypes.WinError(ctypes.get_last_error())
+    try:return msvcrt.open_osfhandle(handle,os.O_RDONLY|os.O_BINARY)
+    except BaseException:close(handle);raise
+
 def copy_verified(source,dest,cancel,expected=None):
     before=source.lstat()
     if not plain(before):raise ValueError("Özel dosya reddedildi.")
     h=hashlib.sha256();count=0
-    fd=os.open(source,os.O_RDONLY|getattr(os,"O_BINARY",0)|getattr(os,"O_NOFOLLOW",0))
+    fd=open_source(source)
     try:
         with os.fdopen(fd,"rb") as src,dest.open("xb") as out:
             fd=None
-            if state(os.fstat(src.fileno()))!=state(before):raise ValueError("Dosya okuma sırasında değişti.")
+            opened=os.fstat(src.fileno())
+            if not plain(opened) or opened.st_size!=before.st_size or state(source.lstat())!=state(before) or (os.name!="nt" and state(opened)!=state(before)):
+                raise ValueError("Dosya okuma sırasında değişti.")
             while b:=src.read(CHUNK):
                 check_cancel(cancel);h.update(b);out.write(b);count+=len(b)
             out.flush();os.fsync(out.fileno())
-            if state(os.fstat(src.fileno()))!=state(before) or state(source.lstat())!=state(before):raise ValueError("Dosya yedekleme sırasında değişti.")
+            if state(os.fstat(src.fileno()))!=state(opened) or state(source.lstat())!=state(before):raise ValueError("Dosya yedekleme sırasında değişti.")
     finally:
         if fd is not None:os.close(fd)
     value=h.hexdigest()
