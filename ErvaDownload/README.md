@@ -4,6 +4,8 @@
 
 Windows, macOS ve Linux için açık kaynak HTTP/HTTPS indirme yöneticisi.
 
+![ErvaDownload](../screenshots/ErvaDownload.png)
+
 ## Özellikler
 
 - Kalıcı indirme kuyruğu, üç eşzamanlı indirme, hız ve boyut göstergesi.
