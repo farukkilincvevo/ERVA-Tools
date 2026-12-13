@@ -4,6 +4,8 @@
 
 Çevrimdışı UBL-TR e-Fatura/e-Arşiv XML analiz aracı. XML ve ZIP dosyalarından beyan edilen değerleri okur; faturaları değiştirmez.
 
+![ErvaFatura](../screenshots/ErvaFatura.png)
+
 ## Özellikler
 
 - Toplu XML/ZIP ve klasör aktarımı, ETTN veya satıcı/fatura numarası ile mükerrer kontrolü.
