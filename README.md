@@ -29,6 +29,8 @@ ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. 
 
 [![ErvaFatura gerçek arayüzü](screenshots/ErvaFatura.png)](ErvaFatura/)
 
+[![ErvaPC gerçek arayüzü](screenshots/ErvaPC.png)](ErvaPC/)
+
 ## Uygulamalar
 
 | Proje | Amaç | Durum |
