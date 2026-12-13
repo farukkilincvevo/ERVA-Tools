@@ -12,6 +12,16 @@ ERVA Tools serisinin çevrimdışı PDF çalışma alanı. Türkçe masaüstü a
 
 Arşivin tamamını çıkarıp ErvaPDF'yi çalıştırın. Paketler imzasızdır; macOS paket mimarisi derleme ortamına bağlıdır.
 
+## Ekran görüntüleri
+
+**PDF çalışma alanı**
+
+![ErvaPDF — çalışma alanı](../screenshots/ErvaPDF.png)
+
+**PDF dönüştürme araçları**
+
+![ErvaPDF — dönüştürme](../screenshots/ErvaPDF-convert.png)
+
 ## Araçlar
 
 - PDF birleştirme, tek sayfalara bölme, sayfa seçme/sıralama, silme ve döndürme
