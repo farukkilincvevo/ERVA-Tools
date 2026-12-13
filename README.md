@@ -6,6 +6,15 @@
 
 Faruk Kılınç tarafından geliştirilen ücretsiz, açık kaynaklı masaüstü araçları. Her uygulama bağımsız bir klasörde, kendi sürümü, bağımlılıkları ve testleriyle yönetilir.
 
+## İndir
+
+| Uygulama | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| **ErvaPDF 1.0.3** | [ZIP · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Windows.zip) | [TAR.GZ · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-macOS.tar.gz) | [TAR.GZ · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Linux.tar.gz) |
+| **ErvaBelge 1.0.2** | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) |
+
+ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri henüz doğrulanmamıştır. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
+
 ## Uygulamalar
 
 | Proje | Amaç | Durum |
