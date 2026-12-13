@@ -1,0 +1,23 @@
+name: ERVA desktop UI verification
+on:
+  push:
+    paths: ['tools/ui_smoke.py', '.github/workflows/ui-preview.yml', 'ErvaPDF/**', 'ErvaBelge/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+      - run: python -m pip install -r ErvaPDF/requirements.txt -r ErvaBelge/requirements.txt
+      - run: xvfb-run -a -s "-screen 0 1440x1000x24" python tools/ui_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ERVA-Tools-desktop-screenshots
+          path: screenshots/
+          if-no-files-found: error
