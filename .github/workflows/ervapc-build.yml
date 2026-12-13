@@ -1,0 +1,95 @@
+name: ErvaPC test and build
+on:
+  push:
+    paths: ['ErvaPC/**', 'shared/**', '.github/workflows/ervapc-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ervapc-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ErvaPC
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s ../shared -p test_erva_update.py -v
+      - run: python -m unittest -v
+      - run: python -m compileall -q ervapc.py pc_core.py
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" python ervapc.py --smoke --screenshot ../screenshots/ErvaPC.png
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ErvaPC-screenshot
+          path: screenshots/ErvaPC.png
+          if-no-files-found: error
+      - run: python package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ErvaPC-package-${{ runner.os }}
+          path: ErvaPC/packages/
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ErvaPC-package-*
+          path: release
+          merge-multiple: true
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view ErvaPC-v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaPC-v1.0.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaPC 1.0.0" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: ErvaPC-screenshot
+          path: screenshot-artifact
+      - name: Publish verified download links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python shared/publish_links.py ErvaPC 1.0.0
+          git pull --rebase origin main
+          mkdir -p screenshots
+          cp screenshot-artifact/ErvaPC.png screenshots/ErvaPC.png
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md");s=p.read_text()
+          if "screenshots/ErvaPC.png" not in s:s=s.replace("## Uygulamalar","[![ErvaPC gerçek arayüzü](screenshots/ErvaPC.png)](ErvaPC/)\n\n## Uygulamalar")
+          p.write_text(s)
+          p=Path("ErvaPC/README.md");s=p.read_text()
+          if "../screenshots/ErvaPC.png" not in s:s=s.replace("## Özellikler","![ErvaPC](../screenshots/ErvaPC.png)\n\n## Özellikler")
+          p.write_text(s)
+          PY
+          git add README.md ErvaPC/README.md screenshots/ErvaPC.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish ErvaPC real desktop screenshot"
+          git pull --rebase origin main
+          git push origin HEAD:main

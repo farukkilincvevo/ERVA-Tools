@@ -23,7 +23,7 @@ from queue import Queue, Empty
 
 BRAND = "ERVA Software Tools - Faruk KILINÇ"
 REPO = "farukkilincvevo/ERVA-Tools"
-APPS = {"ErvaBelge", "ErvaPDF", "ErvaExcel", "ErvaOCR", "ErvaFatura"}
+APPS = {"ErvaBelge", "ErvaPDF", "ErvaExcel", "ErvaOCR", "ErvaFatura", "ErvaPC"}
 MARKER = ".erva-install.json"
 MAX_DOWNLOAD = 512 * 1024 * 1024
 MAX_EXTRACT = 2 * 1024 * 1024 * 1024
