@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ervabelge-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     strategy:
@@ -28,17 +31,18 @@ jobs:
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
-          location: C:\msys64
           install: mingw-w64-x86_64-pango mingw-w64-x86_64-fontconfig
-      - if: runner.os == 'Windows'
+      - name: Resolve actual MSYS2 library directory
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          test -f /mingw64/bin/libgobject-2.0-0.dll
+          echo "WEASYPRINT_DLL_DIRECTORIES=$(cygpath -m /mingw64/bin)" >> "$GITHUB_ENV"
+      - name: Verify native Windows DLL loader
+        if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $bin = 'C:\msys64\mingw64\bin'
-          if (-not (Test-Path "$bin\libgobject-2.0-0.dll")) { throw "Missing GLib DLL at $bin" }
-          "WEASYPRINT_DLL_DIRECTORIES=$bin" >> $env:GITHUB_ENV
-          "$bin" >> $env:GITHUB_PATH
-          $env:PATH = "$bin;$env:PATH"
-          python -c "import os,ctypes; handle=os.add_dll_directory(r'C:\msys64\mingw64\bin'); ctypes.CDLL(r'C:\msys64\mingw64\bin\libgobject-2.0-0.dll'); print('GLib OK')"
+          python -c "import os,ctypes,pathlib; p=pathlib.Path(os.environ['WEASYPRINT_DLL_DIRECTORIES']); h=os.add_dll_directory(str(p)); ctypes.CDLL(str(p/'libgobject-2.0-0.dll')); print('GLib OK:',p)"
       - if: runner.os == 'macOS'
         shell: bash
         run: echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib" >> "$GITHUB_ENV"

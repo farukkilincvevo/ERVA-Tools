@@ -17,15 +17,19 @@ cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
        "--collect-all", "pyphen", "--collect-all", "tinycss2",
        "--collect-all", "cssselect2"]
 if system == "Windows":
-    dll_dir = Path(r"C:\msys64\mingw64\bin")
+    dll_dir = Path(os.environ["WEASYPRINT_DLL_DIRECTORIES"]).resolve()
     dlls = sorted(dll_dir.glob("*.dll"))
-    if not dlls:
-        raise RuntimeError("Missing MSYS2 Pango libraries")
+    if not (dll_dir / "libgobject-2.0-0.dll").is_file():
+        raise RuntimeError(f"Missing Pango libraries: {dll_dir}")
+    # Keep native libraries in a separate directory, avoiding collisions with
+    # Python/Tk's own DLLs. WeasyPrint loads these dynamically via CFFI.
     for dll in dlls:
-        cmd.extend(["--add-binary", f"{dll};."])
-    fonts = Path(r"C:\msys64\mingw64\etc\fonts")
-    if fonts.exists():
-        cmd.extend(["--add-data", f"{fonts};fonts"])
+        if dll.name.lower().startswith(("python", "tcl", "tk")):
+            continue
+        cmd.extend(["--add-data", f"{dll};pango"])
+    licenses = dll_dir.parent / "share" / "licenses"
+    if licenses.exists():
+        cmd.extend(["--add-data", f"{licenses};pango-licenses"])
 cmd.append("launcher.py")
 subprocess.run(cmd, check=True)
 dist = ROOT / "dist"
@@ -34,7 +38,14 @@ out.mkdir(exist_ok=True)
 app = dist / ("ErvaBelge.app" if system == "Darwin" else "ErvaBelge")
 executable = app / ("Contents/MacOS/ErvaBelge" if system == "Darwin" else "ErvaBelge.exe" if system == "Windows" else "ErvaBelge")
 assert executable.is_file()
-subprocess.run([str(executable), "--smoke"], check=True)
+smoke_env = os.environ.copy()
+if system == "Windows":
+    native = smoke_env.pop("WEASYPRINT_DLL_DIRECTORIES", "")
+    smoke_env.pop("FONTCONFIG_PATH", None)
+    smoke_env.pop("FONTCONFIG_FILE", None)
+    smoke_env["PATH"] = os.pathsep.join(x for x in smoke_env["PATH"].split(os.pathsep)
+        if native.lower().replace("/", "\\") not in x.lower().replace("/", "\\"))
+subprocess.run([str(executable), "--smoke"], check=True, env=smoke_env, timeout=120)
 if system == "Windows":
     target = out / f"ErvaBelge-{version}-Windows.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
