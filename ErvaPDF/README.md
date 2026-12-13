@@ -1,4 +1,4 @@
-# ErvaPDF 1.0.0
+# ErvaPDF 1.0.1
 
 ERVA Tools serisinin çevrimdışı PDF çalışma alanı. Türkçe masaüstü arayüzü, dosya sıralama, sayfalı PDF/görsel önizlemesi ve yakınlaştırma. Dosya yükleme, üyelik, reklam ve telemetri yok.
 
@@ -25,7 +25,7 @@ Test: python -m unittest -v
 
 Paket: python -m pip install pyinstaller && python -m PyInstaller --noconfirm --windowed --name ErvaPDF --collect-all pypdfium2 --collect-all pypdfium2_raw ervapdf.py
 
-GitHub Actions her platform için ayrı derleme çıktısı üretir. Windows ve macOS paketleri imzasızdır; platforma özgü kurulum ve imza doğrulaması ayrıca gereklidir.
+GitHub Actions her platform için ayrı derleme çıktısı üretir. Sürüm sayfasındaki Windows ZIP paketinin tamamını açıp ErvaPDF.exe dosyasını çalıştırın; macOS ve Linux TAR.GZ paketlerini arşiv açıcıyla çıkarın. Windows ve macOS paketleri imzasızdır; platforma özgü kurulum ve imza doğrulaması ayrıca gereklidir.
 
 ## Sınırlar
 

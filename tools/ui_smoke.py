@@ -46,6 +46,8 @@ with tempfile.TemporaryDirectory() as temp:
         pdf.set_op(op); pdf.update()
         assert pdf.output.winfo_ismapped(),op
         assert pdf.output.winfo_width()>100,op
+        assert all(w.winfo_ismapped() for w in pdf.fields.winfo_children()),op
+        assert pdf.tree.winfo_ismapped(),op
     pdf.set_op("merge"); pdf.update(); snapshot(pdf,"ErvaPDF.png")
     pdf.set_op("export"); pdf.update(); snapshot(pdf,"ErvaPDF-convert.png")
     pdf.close()

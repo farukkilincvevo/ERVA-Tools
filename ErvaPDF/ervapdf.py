@@ -33,7 +33,7 @@ def label(parent,text,fg=INK,bg=WHITE,size=10,bold=False,**kw):
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title("ErvaPDF | ERVA Tools"); self.geometry("1280x810"); self.minsize(1020,690); self.configure(bg=BG)
+        super().__init__(); self.title("ErvaPDF | ERVA Tools"); self.geometry("1280x810"); self.minsize(1020,740); self.configure(bg=BG)
         self.paths=[]; self.op="merge"; self.page=0; self.zoom=1.; self.doc=None; self.selected_path=None; self.busy=False; self.queue=Queue(); self.nav={}
         self.password=tk.StringVar(); self.new_password=tk.StringVar(); self.pages=tk.StringVar(); self.rotation=tk.StringVar(value="90"); self.dpi=tk.StringVar(value="150"); self.fmt=tk.StringVar(value="PNG"); self.watermark=tk.StringVar(value="ÖRNEK"); self.status=tk.StringVar(value="Hazır · Dosyalarınız cihazınızda kalır.")
         self.titlevar=tk.StringVar(); self.descvar=tk.StringVar(); self.count=tk.StringVar(value="0 dosya"); self.pageno=tk.StringVar(value="Önizleme yok")
@@ -45,8 +45,8 @@ class App(tk.Tk):
         self.style.configure("Treeview",background=WHITE,fieldbackground=WHITE,foreground=INK,rowheight=31,borderwidth=0)
         self.style.map("Treeview",background=[("selected",SOFT)],foreground=[("selected",TEAL)])
         self.style.configure("Treeview.Heading",background="#F4F9FA",foreground=MUTED,font=("TkDefaultFont",9,"bold"),relief="flat")
-        self.style.configure("TEntry",padding=7,fieldbackground=WHITE,bordercolor=LINE)
-        self.style.configure("TCombobox",padding=5)
+        self.style.configure("TEntry",padding=4,fieldbackground=WHITE,bordercolor=LINE)
+        self.style.configure("TCombobox",padding=4)
         self.build()
         self.set_op("merge"); self.after(80,self.poll); self.bind("<Control-o>",lambda e:self.add()); self.protocol("WM_DELETE_WINDOW",self.close)
     def build(self):
@@ -64,22 +64,31 @@ class App(tk.Tk):
         for group,keys in GROUPS:
             label(menu,group,MUTED,size=8,bold=True).pack(anchor="w",padx=8,pady=(9,4))
             for key in keys:
-                b=tk.Button(menu,text=OPS[key][0],anchor="w",bg=WHITE,fg=INK,activebackground=SOFT,activeforeground=TEAL,relief="flat",bd=0,padx=10,pady=7,font=("TkDefaultFont",10),command=lambda k=key:self.set_op(k)); b.pack(fill="x",pady=1); self.nav[key]=b
+                b=tk.Button(menu,text=OPS[key][0],anchor="w",bg=WHITE,fg=INK,activebackground=SOFT,activeforeground=TEAL,relief="flat",bd=0,padx=10,pady=7,font=("TkDefaultFont",10),command=lambda k=key:self.set_op(k)); b.pack(fill="x",pady=1); self.nav[key]=b; b.bind("<MouseWheel>",lambda e:sc.yview_scroll(-int(e.delta/120),"units")); b.bind("<Button-4>",lambda e:sc.yview_scroll(-2,"units")); b.bind("<Button-5>",lambda e:sc.yview_scroll(2,"units"))
         center=tk.Frame(body,bg=BG); center.pack(side="left",fill="both",expand=True)
         heading=tk.Frame(center,bg=BG); heading.pack(fill="x",pady=(0,10)); tk.Label(heading,textvariable=self.titlevar,bg=BG,fg=INK,font=("TkDefaultFont",22,"bold")).pack(anchor="w"); tk.Label(heading,textvariable=self.descvar,bg=BG,fg=MUTED,font=("TkDefaultFont",10),wraplength=510,justify="left").pack(anchor="w",pady=(4,0))
         content=tk.Frame(center,bg=BG); content.pack(fill="both",expand=True)
         work=tk.Frame(content,bg=WHITE,padx=15,pady=13,highlightbackground=LINE,highlightthickness=1,width=340); work.pack(side="left",fill="both",padx=(0,12)); work.pack_propagate(False)
         top=tk.Frame(work,bg=WHITE); top.pack(fill="x"); label(top,"Belgeler",size=13,bold=True).pack(side="left"); tk.Label(top,textvariable=self.count,bg=WHITE,fg=MUTED).pack(side="right")
         self.addbtn=ttk.Button(work,text="+ Dosya ekle",style="Accent.TButton",command=self.add); self.addbtn.pack(fill="x",pady=(12,8))
-        self.tree=ttk.Treeview(work,columns=("name",),show="headings",height=5,selectmode="browse"); self.tree.heading("name",text="DOSYA ADI"); self.tree.column("name",width=260); self.tree.pack(fill="both",expand=True); self.tree.bind("<<TreeviewSelect>>",self.choose)
-        row=tk.Frame(work,bg=WHITE); row.pack(fill="x",pady=7)
-        self.controls=[self.addbtn]
+        # Pack the action and settings at the bottom first, so a long settings
+        # form can never push the primary action out of the window.
+        self.output=ttk.Button(work,text="İşlemi başlat",style="Accent.TButton",command=self.execute)
+        self.output.pack(fill="x",side="bottom",pady=(10,0))
+        settings=tk.Frame(work,bg=WHITE); settings.pack(fill="x",side="bottom")
+        ttk.Separator(settings).pack(fill="x",pady=(6,7))
+        label(settings,"İşlem ayarları",size=12,bold=True).pack(anchor="w",pady=(0,4))
+        self.fields=tk.Frame(settings,bg=WHITE); self.fields.pack(fill="x")
+        row=tk.Frame(work,bg=WHITE); row.pack(fill="x",side="bottom",pady=6)
+        self.controls=[self.addbtn,self.output]
         for text,fn in [("↑",lambda:self.reorder(-1)),("↓",lambda:self.reorder(1)),("Sil",self.remove),("Temizle",self.clear)]:
-            b=ttk.Button(row,text=text,command=fn,width=5 if len(text)<4 else 8); b.pack(side="left",padx=(0,3)); self.controls.append(b)
-        ttk.Separator(work).pack(fill="x",pady=8)
-        label(work,"İşlem ayarları",size=12,bold=True).pack(anchor="w",pady=(0,6))
-        self.fields=tk.Frame(work,bg=WHITE); self.fields.pack(fill="x")
-        self.output=ttk.Button(work,text="İşlemi başlat",style="Accent.TButton",command=self.execute); self.output.pack(fill="x",side="bottom",pady=(10,0)); self.controls.append(self.output)
+            b=ttk.Button(row,text=text,command=fn,width=4 if len(text)<4 else 7); b.pack(side="left",padx=(0,3)); self.controls.append(b)
+        listbox=tk.Frame(work,bg=WHITE); listbox.pack(fill="both",expand=True)
+        self.tree=ttk.Treeview(listbox,columns=("name",),show="headings",height=2,selectmode="browse")
+        self.tree.heading("name",text="DOSYA ADI"); self.tree.column("name",width=200)
+        listscroll=ttk.Scrollbar(listbox,orient="vertical",command=self.tree.yview); listscroll.pack(side="right",fill="y")
+        self.tree.configure(yscrollcommand=listscroll.set); self.tree.pack(fill="both",expand=True)
+        self.tree.bind("<<TreeviewSelect>>",self.choose)
         preview=tk.Frame(content,bg=WHITE,padx=10,pady=10,highlightbackground=LINE,highlightthickness=1); preview.pack(side="left",fill="both",expand=True)
         bar=tk.Frame(preview,bg=WHITE); bar.pack(fill="x",pady=(0,8)); label(bar,"Önizleme",size=12,bold=True).pack(side="left"); ttk.Button(bar,text="−",width=3,command=lambda:self.zoom_by(-.15)).pack(side="right"); ttk.Button(bar,text="+",width=3,command=lambda:self.zoom_by(.15)).pack(side="right",padx=3)
         self.view=tk.Canvas(preview,bg="#E4ECEE",highlightthickness=0); sy=ttk.Scrollbar(preview,orient="vertical",command=self.view.yview); sx=ttk.Scrollbar(preview,orient="horizontal",command=self.view.xview)
@@ -93,7 +102,7 @@ class App(tk.Tk):
     def field(self,title,var,choices=None,secret=False):
         label(self.fields,title,MUTED,size=9,bold=True).pack(anchor="w",pady=(2,2))
         widget=ttk.Combobox(self.fields,textvariable=var,values=choices,state="readonly") if choices else ttk.Entry(self.fields,textvariable=var,show="•" if secret else "")
-        widget.pack(fill="x",pady=(0,5))
+        widget.pack(fill="x",pady=(0,3))
     def set_op(self,key):
         if self.busy:return
         self.op=key; self.titlevar.set(OPS[key][0]); self.descvar.set(OPS[key][1])
