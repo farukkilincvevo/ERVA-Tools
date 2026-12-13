@@ -4,6 +4,14 @@
 
 ERVA Tools serisinin çevrimdışı PDF çalışma alanı. Türkçe masaüstü arayüzü, dosya sıralama, sayfalı PDF/görsel önizlemesi ve yakınlaştırma. Dosya yükleme, üyelik, reklam ve telemetri yok.
 
+## Hazır indir
+
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| [ZIP indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Windows.zip) | [TAR.GZ indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-macOS.tar.gz) | [TAR.GZ indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Linux.tar.gz) |
+
+Arşivin tamamını çıkarıp ErvaPDF'yi çalıştırın. Paketler imzasızdır; macOS paket mimarisi derleme ortamına bağlıdır.
+
 ## Araçlar
 
 - PDF birleştirme, tek sayfalara bölme, sayfa seçme/sıralama, silme ve döndürme
