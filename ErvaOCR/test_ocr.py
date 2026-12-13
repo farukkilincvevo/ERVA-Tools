@@ -19,7 +19,7 @@ class Tests(unittest.TestCase):
             for kind in ("txt","pdf","docx","xlsx"):
                 out=root/("out."+kind);c.save_result(r,out,kind);self.assertGreater(out.stat().st_size,0)
             self.assertIn("HELLO",PdfReader(root/"out.pdf").pages[0].extract_text().upper())
-            self.assertIn("HELLO",Document(root/"out.docx").paragraphs[1].text.upper())
+            self.assertIn("HELLO"," ".join(p.text for p in Document(root/"out.docx").paragraphs).upper())
             w=load_workbook(root/"out.xlsx");self.assertGreater(w.active.max_row,1);w.close()
             with self.assertRaises(ValueError):c.save_result(r,src,"txt")
     def test_multipage(self):

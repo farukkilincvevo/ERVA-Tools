@@ -105,9 +105,12 @@ class App(tk.Tk):
         self.text.delete("1.0","end");self.words.delete(*self.words.get_children());self.preview=None
         if r:
             self.text.insert("1.0",self.edits.get(p,r.text))
+            remaining=3000
             for n,page in enumerate(r.pages,1):
-                for w in page.words[:max(0,3000-len(self.words.get_children()))]:
+                for w in page.words[:remaining]:
                     self.words.insert("","end",values=(n,w["text"],f'{w["conf"]:.1f}',w["left"],w["top"]))
+                remaining-=min(remaining,len(page.words))
+                if not remaining:break
             self.info.set(f"{len(r.pages)} sayfa • ort. güven %{r.confidence:.1f}")
         else:self.info.set("Henüz OCR sonucu yok.")
         self.save.configure(state="normal" if r else "disabled");self.batch.configure(state="normal" if self.results else "disabled");self.load_preview()
@@ -159,7 +162,7 @@ class App(tk.Tk):
                 if kind=="progress":self.status.set(v)
                 elif kind=="result":p,r=v;self.results[p]=r;self.edits.pop(p,None)
                 else:
-                    self.busy=False
+                    self.busy=False;self.page=0
                     for w in (self.add,self.paste,self.start):w.configure(state="normal")
                     self.stop.configure(state="disabled");self.list.configure(state="normal");self.show_current()
                     self.status.set(f"{len(self.results)} belge hazır • {len(v)} hata"+(" • İptal edildi" if self.cancel.is_set() else ""))

@@ -69,8 +69,9 @@ def engine():
 
 def run_engine(args,timeout=180):
     exe,data=engine()
-    cmd=[exe,*args]
+    cmd=[exe]
     if data:cmd.extend(["--tessdata-dir",data])
+    cmd.extend(args)
     env=os.environ.copy()
     if getattr(sys,"frozen",False) and os.name!="nt":
         for k in ("LD_LIBRARY_PATH","DYLD_LIBRARY_PATH"):
