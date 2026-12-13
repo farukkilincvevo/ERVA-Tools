@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ErvaDownload",
+  "version": "1.0.0",
+  "description": "Send selected HTTP(S) download links to ErvaDownload. ERVA Software Tools - Faruk KILINÇ",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:48763/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ErvaDownload"
+  },
+  "author": "Faruk KILINÇ",
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ervadownload@fkunlock.com",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
