@@ -11,7 +11,8 @@ Faruk Kılınç tarafından geliştirilen ücretsiz, açık kaynaklı masaüstü
 | Uygulama | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | **ErvaPDF 1.0.3** | [ZIP · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Windows.zip) | [TAR.GZ · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-macOS.tar.gz) | [TAR.GZ · İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.3/ErvaPDF-1.0.3-Linux.tar.gz) |
-| **ErvaBelge 1.0.2** | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) |
+| **ErvaBelge 1.0.2** | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) | [Kurulum](ErvaBelge/#kurulum) | 
+| **ErvaExcel 1.0.0** | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervaexcel-build.yml) | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervaexcel-build.yml) | [Derleme](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervaexcel-build.yml) |
 
 ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri için [derleme durumunu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml) takip edin. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
 
@@ -25,7 +26,7 @@ ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. 
 | --- | --- | --- |
 | [ErvaBelge](ErvaBelge/) | XML, e-Fatura, e-Arşiv, e-Defter ve PDF görüntüleme / dönüştürme | Kaynak v1.0.2 |
 | [ErvaPDF](ErvaPDF/) | PDF birleştirme, düzenleme, dönüştürme, şifreleme | Kaynak v1.0.3 |
-| ErvaExcel | Excel işlemleri | Planlandı |
+| [ErvaExcel](ErvaExcel/) | Genel amaçlı Excel / CSV işlemleri, karşılaştırma, birleştirme ve temizleme | Kaynak v1.0.0 |
 | ErvaOCR | Metin ve tablo tanıma | Planlandı |
 | ErvaFatura | Fatura analizi | Planlandı |
 | ErvaPC | Bilgisayar bakımı | Planlandı |
