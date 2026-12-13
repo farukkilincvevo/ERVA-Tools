@@ -15,7 +15,7 @@ from weasyprint import HTML, CSS, default_url_fetcher
 import pypdfium2 as pdfium
 from PIL import ImageTk
 
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 LIMIT = 32 * 1024 * 1024
 MAX_ITEMS = 250
 XSL = 'http://www.w3.org/1999/XSL/Transform'
@@ -143,10 +143,13 @@ class App(tk.Tk):
         def label(parent,text,fg=ink,bg=white,size=10,bold=False):
             return tk.Label(parent,text=text,bg=bg,fg=fg,font=('TkDefaultFont',size,'bold' if bold else 'normal'))
         head=tk.Frame(self,bg=white,padx=24,pady=16,highlightbackground=line,highlightthickness=1); head.pack(fill='x')
+        self.brand_icon=tk.PhotoImage(data='iVBORw0KGgoAAAANSUhEUgAAADwAAABABAMAAAC0Mgn7AAAAJFBMVEX//////v7+/v7+/v3+/f71/f3a7u2Gz8oJ79oNzLsjn5cFZWVuld5XAAAD0UlEQVR42n2VX2hbVRzHP+eedCZtSs5N15G2WO+9Y0gqaEqZvkkruuJ8qTg7KE78g1QGPtVuj3vwzVR82IMWJptllXagiFixa3XdGIIPYtyLKJjG2g1qZ3ODDrY1yfHh3CQ3tTZPOffD9/z+3N/9fYXHXj+r+VjN74Wrt95o5tIOHfStib6+L+3/wXp9QsWSTTyM/RMpYiTTC/ZuuDjqQowm3sD6yTQQA3HQ+crembm+0w8IAA6/urpDrf95PQqIKIgobnzFDmNdejGFwcIGy4tfVSHsH3cAsCGponcNt3SAi0fSBOKk0uKu0ScCtW4/GqRyr1uVP/v5INDRXd4wmes7rwVUeAqZmF4WtmD/aMGoTdIAHSntx7wDZzvTUWizfkfaFE3SQNItz51p6+ppOxdPA50XVARanAadn5345crIMNNqCCRE0MlaA109P9NrHXlLZYbJMoQNFgwGafXrxY8dtDyRzcnh57IrTT0XHkvvuQiKj29nc/L4I1NN2FObWTOWf7+yPZWTT1X9EO5Qm2NBEvqJkdYpDm/nAAsN0OGU37UUaB+wRv37K+H3bTnl6RsOIBKA3zLJRx0BdoUS/Sx+oRzwze3FZ0bAMXgV4UGhd+vbfH4rv74KFEWtUxHAUujPD40rgD9nqiC8gRB2oGKtHQNg4dFlKB7qa2ARBKSSg1LJhkR9uOu4e7Tx3fWGsRHfNLEBfv2x1mgimL5gHatLNnyAAui6uhYboAQEdUeAIvbesf24uHk6uPkaVEPYBzRYT5sHCzVSMFg1xy7VsIOuF+bXYwuF/5D5u6SIgPZVUJ3Qzh8ZqBQQgC4oIhguWk4D+v1TDlSnAcTGgeByDawNANrtB3QGqKxePH/OCQpr18BfMpGp3Kg6EhTL+y62NUZRUMmt/SYKVCko0PfOzqr6rGk0aAEO0iS9b1KZukWglpmfBkBmfAWbFyYHw5vJB0QGnQMF/vm3B+s9LwLy5dkfAJ3/RoFemBwCuO0gPNbfUVA5aT6lPBA5NQTA7DWkTXx/F1jp75JdKoktUqU3nwVg84xC2oicpyD58BVbAA+snnze0DHX7JaWy0cB12y6Gi3P3AekbWm5LV1o9eJXFfnxFwydv6QAaWt07HpPFzHLK3+/NW4mUs/NOI2laS8/mIphpcuPvWTo1x+6tZ1hfGIyEwwDwOVgUdRWrmhf9FJgm/23OeHtWPdW91R9PG+Pef/xMav10+DtlOetXawmdj3pRQE9d8nZzYnUcmca9Cczzq4+JhMr3S5LH7ghF4yEDFT0TFV0tsmSRdOpWqDZsP8Fpjc9cYSYW1gAAAAASUVORK5CYII=')
+        self.iconphoto(True,self.brand_icon)
+        tk.Label(head,image=self.brand_icon,bg=white,bd=0).pack(side='left',padx=(0,12))
         brand=tk.Frame(head,bg=white); brand.pack(side='left')
         label(brand,'ERVA  /  TOOLS',teal,size=9,bold=True).pack(anchor='w')
         label(brand,'ErvaBelge',size=23,bold=True).pack(anchor='w')
-        label(head,'XML / PDF belge merkezi  ·  v1.0.1',muted,size=11).pack(side='left',padx=25)
+        label(head,'XML / PDF belge merkezi  ·  v1.0.2',muted,size=11).pack(side='left',padx=25)
         label(head,'●  Çevrimdışı',teal,size=10,bold=True).pack(side='right')
         body=tk.Frame(self,bg='#F0F6F7'); body.pack(fill='both',expand=True,padx=18,pady=16)
         sidebar=tk.Frame(body,bg=white,padx=13,pady=15,highlightbackground=line,highlightthickness=1,width=200); sidebar.pack(side='left',fill='y',padx=(0,14)); sidebar.pack_propagate(False)

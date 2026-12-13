@@ -1,4 +1,6 @@
-# ErvaBelge 1.0.1
+<img src="logo.png" width="80" alt="ErvaBelge">
+
+# ErvaBelge 1.0.2
 
 Türkçe, çevrimdışı XML ve PDF belge görüntüleyicisi. Gömülü XSLT bulunan e-Fatura/e-Arşiv XML'lerini HTML ve PDF olarak görüntüler; şablonsuz e-Defter/berat ve diğer XML'ler için okunabilir alan listesi üretir. ZIP içindeki PDF/XML dosyalarını açabilir. PDF önizleme, sayfa/zoom, HTML dışa aktarma ve toplu PDF dönüştürme içerir.
 

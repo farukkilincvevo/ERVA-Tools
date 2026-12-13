@@ -5,7 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 dist=HERE/"dist"
 out=HERE/"packages"; out.mkdir(exist_ok=True)
-version="1.0.2"
+version="1.0.3"
 if sys.platform=="win32":
     app=dist/"ErvaPDF"
     assert (app/"ErvaPDF.exe").is_file(), "Windows executable missing"

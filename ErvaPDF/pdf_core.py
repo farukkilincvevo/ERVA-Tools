@@ -10,7 +10,7 @@ from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 
 def reader(path, password=""):
     r=PdfReader(path, strict=False)
