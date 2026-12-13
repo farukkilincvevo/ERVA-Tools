@@ -1,4 +1,4 @@
-# ErvaExcel 1.0.0
+# ErvaExcel 1.0.1
 
 ERVA Tools serisinin Türkçe, ücretsiz ve çevrimdışı genel amaçlı tablo çalışma alanı. Microsoft Excel kurulumu gerekmez.
 
@@ -33,3 +33,10 @@ Test: python -m unittest -v. Derleme: python -m pip install pyinstaller ardında
 ## Sınırlar
 
 İlk satır başlık kabul edilir. Birleştirme ve iki dosya karşılaştırma her dosya için en son seçilen sayfayı (seçilmediyse ilk sayfayı) kullanır; diğer işlemler aktif sayfada çalışır. Formüllerin önceden hesaplanmış değerleri okunur; hesaplanmamış formüller boş olabilir. Makro, biçimlendirme, grafik, bağlantı ve Excel formülleri yeniden oluşturulmaz; yeni veri tablosu üretilir. CSV hücreleri metin olarak okunur; formül benzeri metinler dışa aktarımda güvenlik için ön ek alabilir. Karşılaştırma tür duyarlıdır (metin "1" ile sayı 1 farklı anahtardır). 100 MB giriş, 200.000 satır, 250 sütun ve 2 milyon hücre sınırı vardır. Excel PDF dönüşümü ve tam çalışma kitabı düzenleme henüz yoktur. MIT lisansı.
+
+
+## Otomatik güncelleme ve geliştirici
+
+**ERVA Software Tools - Faruk KILINÇ**
+
+1.0.1 ve sonraki resmi paketlerde otomatik güncelleme vardır. Eski paketler bir kez yeni sürüme geçmelidir. Uygulama açılışta ve saatlik olarak GitHub Releases üzerinden yeni sürüm arar; aynı uygulama ve işletim sistemi paketini indirir, SHA-256 özetiyle doğrular. Kurulum normal kapanıştan sonra yapılır; sonraki açılış yeni sürümdür. Eski kurulum yedeği aynı dizinin yanında tutulur. Kullanıcı klasörüne çıkarın; sistem tarafından korunan dizinlerde güncelleme uygulanamayabilir. Ağ yoksa normal işlemler çalışır. GitHub HTTPS ve asset özeti kullanılır, ayrı kod imzası yoktur. Kaynak koddan çalıştırmada otomatik güncelleme yapılmaz. MIT lisansı korunur; [NOTICE](../NOTICE.md).

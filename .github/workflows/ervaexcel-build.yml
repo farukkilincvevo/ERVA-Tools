@@ -1,7 +1,7 @@
 name: ErvaExcel test and build
 on:
   push:
-    paths: ['ErvaExcel/**', '.github/workflows/ervaexcel-build.yml']
+    paths: ['ErvaExcel/**', 'shared/**', '.github/workflows/ervaexcel-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +26,7 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
       - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s ../shared -p test_erva_update.py -v
       - run: python -m unittest -v
       - run: python -m compileall -q ervaexcel.py excel_core.py
       - if: runner.os == 'Linux'
@@ -57,40 +58,17 @@ jobs:
           pattern: ErvaExcel-package-*
           path: release
           merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          name: ErvaExcel-screenshot
-          path: screenshots
-      - name: Publish tested packages
+      - name: Publish versioned release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view ErvaExcel-v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create ErvaExcel-v1.0.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaExcel 1.0.0" --notes "General-purpose offline spreadsheet tools. Unsigned archives; extract completely before launch. No Excel installation required."
+          if ! gh release view ErvaExcel-v1.0.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaExcel-v1.0.1 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaExcel 1.0.1" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
           fi
-          gh release view ErvaExcel-v1.0.0 --repo "$GITHUB_REPOSITORY" --json assets > "$RUNNER_TEMP/excel-assets.json"
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          assets={a["name"]:a["url"] for a in json.loads((Path(os.environ["RUNNER_TEMP"])/"excel-assets.json").read_text())["assets"]}
-          names=["ErvaExcel-1.0.0-Windows.zip","ErvaExcel-1.0.0-macOS.tar.gz","ErvaExcel-1.0.0-Linux.tar.gz"]
-          row="| **ErvaExcel 1.0.0** | "+" | ".join(f"[İndir]({assets[n]})" for n in names)+" |"
-          p=Path("README.md")
-          s=p.read_text()
-          s="\n".join(row if line.startswith("| **ErvaExcel 1.0.0** |") else line for line in s.splitlines())+"\n"
-          if "screenshots/ErvaExcel.png" not in s:
-              s=s.replace("## Uygulamalar","[![ErvaExcel gerçek arayüzü](screenshots/ErvaExcel.png)](ErvaExcel/)\n\n## Uygulamalar")
-          p.write_text(s)
-          p=Path("ErvaExcel/README.md")
-          s=p.read_text()
-          if "../screenshots/ErvaExcel.png" not in s:
-              s=s.replace("## Özellikler","![ErvaExcel](../screenshots/ErvaExcel.png)\n\n## Özellikler")
-          p.write_text(s)
-          PY
+      - name: Publish verified download links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md ErvaExcel/README.md screenshots/ErvaExcel.png
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Add tested ErvaExcel downloads and screenshot"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          python shared/publish_links.py ErvaExcel 1.0.1

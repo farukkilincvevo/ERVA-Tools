@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/erva-tools.png" width="96" alt="ERVA Tools"></p>
 
-# ERVA Tools
+# ERVA Software Tools - Faruk KILINÇ
 
 **Özgür yazılım. Sınırsız kullanım.**
 
@@ -29,10 +29,10 @@ ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. 
 
 | Proje | Amaç | Durum |
 | --- | --- | --- |
-| [ErvaBelge](ErvaBelge/) | XML, e-Fatura, e-Arşiv, e-Defter ve PDF görüntüleme / dönüştürme | Kaynak v1.0.2 |
-| [ErvaPDF](ErvaPDF/) | PDF birleştirme, düzenleme, dönüştürme, şifreleme | Kaynak v1.0.3 |
-| [ErvaExcel](ErvaExcel/) | Genel amaçlı Excel / CSV işlemleri, karşılaştırma, birleştirme ve temizleme | Kaynak v1.0.0 |
-| [ErvaOCR](ErvaOCR/) | Çevrimdışı OCR, aranabilir PDF, metin ve tahmini tablo çıktısı | Kaynak v1.0.0 |
+| [ErvaBelge](ErvaBelge/) | XML, e-Fatura, e-Arşiv, e-Defter ve PDF görüntüleme / dönüştürme | Kaynak v1.0.3 |
+| [ErvaPDF](ErvaPDF/) | PDF birleştirme, düzenleme, dönüştürme, şifreleme | Kaynak v1.0.4 |
+| [ErvaExcel](ErvaExcel/) | Genel amaçlı Excel / CSV işlemleri, karşılaştırma, birleştirme ve temizleme | Kaynak v1.0.1 |
+| [ErvaOCR](ErvaOCR/) | Çevrimdışı OCR, aranabilir PDF, metin ve tahmini tablo çıktısı | Kaynak v1.0.1 |
 | ErvaFatura | Fatura analizi | Planlandı |
 | ErvaPC | Bilgisayar bakımı | Planlandı |
 | ErvaBackup | Yedekleme | Planlandı |
@@ -43,6 +43,10 @@ ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. 
 | ErvaTools-Manager | Uygulama yöneticisi | Planlandı |
 
 Kurulum adımları her uygulamanın README dosyasındadır. Sürüm etiketleri uygulama bazında (ör. `ErvaBelge-v1.0.0`) kullanılacaktır. ErvaPDF için platform paketleri [Releases](https://github.com/farukkilincvevo/ERVA-Tools/releases) sayfasında yayımlanır. ErvaBelge paketleri üç platformda derleme ve dönüşüm testleri başarılı olduğunda Releases sayfasına eklenir.
+
+## Otomatik güncelleme
+
+Yeni resmi paketler açılışta ve saatlik olarak yeni sürüm kontrol eder; uygulama kapanınca doğrulanmış paket kurulur. Ağ yoksa uygulamalar çalışmaya devam eder. Önceki sürümler bir defaya mahsus yeni güncelleyicili pakete geçmelidir. Kullanıcıya ait dosyalar korunur; eski uygulama klasörü yedeklenir. [NOTICE](NOTICE.md)
 
 ## Lisans
 

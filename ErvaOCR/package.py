@@ -7,9 +7,11 @@ import sys
 import tarfile
 import zipfile
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
+from package_update import prepare
 root=Path(__file__).resolve().parent
 system=platform.system()
-cmd=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--name","ErvaOCR","--collect-all","pypdfium2","--collect-all","pypdfium2_raw","--collect-all","docx","--collect-all","openpyxl"]
+cmd=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--name","ErvaOCR","--paths","../shared","--collect-all","pypdfium2","--collect-all","pypdfium2_raw","--collect-all","docx","--collect-all","openpyxl"]
 if system=="Windows":
     prefix=Path(os.environ["ERVAOCR_NATIVE_PREFIX"])
     staging=root/"native-stage";shutil.rmtree(staging,ignore_errors=True);staging.mkdir()
@@ -29,6 +31,7 @@ dist=root/"dist";out=root/"packages";out.mkdir(exist_ok=True)
 app=dist/("ErvaOCR.app" if system=="Darwin" else "ErvaOCR")
 exe=app/("Contents/MacOS/ErvaOCR" if system=="Darwin" else "ErvaOCR.exe" if system=="Windows" else "ErvaOCR")
 assert exe.is_file()
+prepare(app,"ErvaOCR","1.0.1")
 env=os.environ.copy()
 if system=="Windows":
     prefix=env.pop("ERVAOCR_NATIVE_PREFIX","")
@@ -36,13 +39,13 @@ if system=="Windows":
     env["PATH"]=os.pathsep.join(p for p in env["PATH"].split(os.pathsep) if prefix.lower().replace("/","\\") not in p.lower().replace("/","\\"))
 subprocess.run([str(exe),"--smoke"],env=env,check=True,timeout=180)
 if system=="Windows":
-    target=out/"ErvaOCR-1.0.0-Windows.zip"
+    target=out/"ErvaOCR-1.0.1-Windows.zip"
     with zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED) as z:
         for p in app.rglob("*"):
             if p.is_file():z.write(p,p.relative_to(dist))
-        z.write(root.parent/"LICENSE","ErvaOCR/LICENSE");z.write(root/"README.md","ErvaOCR/README.md")
+        z.write(root/"README.md","ErvaOCR/README.md")
 else:
-    target=out/f"ErvaOCR-1.0.0-{'macOS' if system=='Darwin' else 'Linux'}.tar.gz"
+    target=out/f"ErvaOCR-1.0.1-{'macOS' if system=='Darwin' else 'Linux'}.tar.gz"
     with tarfile.open(target,"w:gz",dereference=False) as z:
         z.add(app,arcname=app.name);z.add(root.parent/"LICENSE",arcname="LICENSE");z.add(root/"README.md",arcname="README.md")
 print(target,target.stat().st_size)

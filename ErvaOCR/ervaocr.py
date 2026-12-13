@@ -1,5 +1,8 @@
 """ErvaOCR desktop workspace."""
 from pathlib import Path
+import sys as _erva_sys
+_erva_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
+from erva_update import attach_footer, run_app
 from queue import Queue, Empty
 import sys
 import tempfile
@@ -11,7 +14,7 @@ import ocr_core as core
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__()
+        super().__init__(); attach_footer(self)
         self.title("ErvaOCR | ERVA Tools");self.geometry("1300x840");self.minsize(1000,650)
         self.configure(bg="#edf5f5");self.temp=tempfile.TemporaryDirectory(prefix="ervaocr-");self.paths=[];self.results={};self.edits={};self.current=None;self.page=0;self.busy=False;self.events=Queue();self.cancel=threading.Event();self.seq=0
         self.status=tk.StringVar(value="Belge veya fotoğraf ekleyin.");self.info=tk.StringVar(value="Henüz OCR sonucu yok.");self.dpi=tk.StringVar(value="300");self.mode=tk.StringVar(value="Otomatik");self.rotation=tk.StringVar(value="0");self.enhance=tk.BooleanVar(value=True);self.binary=tk.BooleanVar();self.deskew=tk.BooleanVar();self.lang={n:tk.BooleanVar(value=n in ("Türkçe","İngilizce")) for n in core.LANGS}
@@ -219,4 +222,4 @@ if __name__=="__main__":
     if "--smoke" in sys.argv:
         shot=sys.argv[sys.argv.index("--screenshot")+1] if "--screenshot" in sys.argv else None
         smoke(shot,"--gui" in sys.argv)
-    else:App().mainloop()
+    else:run_app(App,"ErvaOCR",core.VERSION)

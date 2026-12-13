@@ -1,4 +1,4 @@
-# ErvaOCR 1.0.0
+# ErvaOCR 1.0.1
 
 ERVA Tools serisinin ücretsiz, çevrimdışı OCR çalışma alanı. Belge görüntüleme, metin çıkarma ve toplu OCR. Yerel Tesseract kullanır; belge verisi sunucuya gönderilmez.
 
@@ -41,3 +41,10 @@ Test: python -m unittest -v. Paketleme: python -m pip install pyinstaller; pytho
 OCR sonucu belge kalitesine bağlıdır. El yazısı, karmaşık tablo hücreleri, matematik, damga ve imzalar garanti edilmez. Excel tablo çıktısı kelime konumlarına dayalı tahmindir; birleşik hücre yapısını ve orijinal biçimlendirmeyi korumaz. Aranabilir PDF sayfaları raster olarak yeniden oluşturur; özgün PDF bağlantıları, form, vektör ve dijital imzalar korunmaz. Metin düzenlemeleri sadece TXT/DOCX çıktısına uygulanır; PDF ve Excel motorun özgün tanımasını kullanır. Mali belge ve tutarları doğrulayın. En fazla 200 MB, 300 sayfa ve 24 milyon piksel/görüntü. Geçici görüntü ve sonuçlar yerelde saklanır, normal kapanışta silinir; çökme halinde geçici dosyalar kalabilir.
 
 Tesseract: Apache-2.0, uygulama: MIT. Üçüncü taraf bağımlılıkları kendi lisanslarına tabidir.
+
+
+## Otomatik güncelleme ve geliştirici
+
+**ERVA Software Tools - Faruk KILINÇ**
+
+1.0.1 ve sonraki resmi paketlerde otomatik güncelleme vardır. Eski paketler bir kez yeni sürüme geçmelidir. Uygulama açılışta ve saatlik olarak GitHub Releases üzerinden yeni sürüm arar; aynı uygulama ve işletim sistemi paketini indirir, SHA-256 özetiyle doğrular. Kurulum normal kapanıştan sonra yapılır; sonraki açılış yeni sürümdür. Eski kurulum yedeği aynı dizinin yanında tutulur. Kullanıcı klasörüne çıkarın; sistem tarafından korunan dizinlerde güncelleme uygulanamayabilir. Ağ yoksa normal işlemler çalışır. GitHub HTTPS ve asset özeti kullanılır, ayrı kod imzası yoktur. Kaynak koddan çalıştırmada otomatik güncelleme yapılmaz. MIT lisansı korunur; [NOTICE](../NOTICE.md).
