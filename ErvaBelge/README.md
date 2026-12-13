@@ -1,6 +1,6 @@
 <img src="logo.png" width="80" alt="ErvaBelge">
 
-# ErvaBelge 1.0.2
+# ErvaBelge 1.0.3
 
 Türkçe, çevrimdışı XML ve PDF belge görüntüleyicisi. Gömülü XSLT bulunan e-Fatura/e-Arşiv XML'lerini HTML ve PDF olarak görüntüler; şablonsuz e-Defter/berat ve diğer XML'ler için okunabilir alan listesi üretir. ZIP içindeki PDF/XML dosyalarını açabilir. PDF önizleme, sayfa/zoom, HTML dışa aktarma ve toplu PDF dönüştürme içerir.
 
@@ -43,3 +43,10 @@ python ervabelge.py
 
 ## Sınırlar
 WeasyPrint JavaScript çalıştırmaz; XSLT tasarımları tarayıcıdan farklı görünebilir. Harici kaynaklar ve DTD engellenir. PDF/HTML çıktısı resmi e-belge yerine geçmez, mali mühür/imza doğrulaması yapmaz. Berat görünümü, özgün resmi XSLT yoksa genel XML alanlarının okunabilir gösterimidir. Güvenilmeyen HTML çıktısını tarayıcıda açmayın. Örnekler sentetiktir. MIT lisansı.
+
+
+## Otomatik güncelleme ve geliştirici
+
+**ERVA Software Tools - Faruk KILINÇ**
+
+1.0.3 ve sonraki resmi paketlerde otomatik güncelleme vardır. Eski paketler bir kez yeni sürüme geçmelidir. Uygulama açılışta ve saatlik olarak GitHub Releases üzerinden yeni sürüm arar; aynı uygulama ve işletim sistemi paketini indirir, SHA-256 özetiyle doğrular. Kurulum normal kapanıştan sonra yapılır; sonraki açılış yeni sürümdür. Eski kurulum yedeği aynı dizinin yanında tutulur. Kullanıcı klasörüne çıkarın; sistem tarafından korunan dizinlerde güncelleme uygulanamayabilir. Ağ yoksa normal işlemler çalışır. GitHub HTTPS ve asset özeti kullanılır, ayrı kod imzası yoktur. Kaynak koddan çalıştırmada otomatik güncelleme yapılmaz. MIT lisansı korunur; [NOTICE](../NOTICE.md).

@@ -1,6 +1,6 @@
 <img src="logo.png" width="80" alt="ErvaPDF">
 
-# ErvaPDF 1.0.3
+# ErvaPDF 1.0.4
 
 ERVA Tools serisinin çevrimdışı PDF çalışma alanı. Türkçe masaüstü arayüzü, dosya sıralama, sayfalı PDF/görsel önizlemesi ve yakınlaştırma. Dosya yükleme, üyelik, reklam ve telemetri yok.
 
@@ -50,3 +50,10 @@ GitHub Actions her platform için ayrı derleme çıktısı üretir. Sürüm say
 ## Sınırlar
 
 Kayıpsız sıkıştırma her PDF'yi küçültmez. OCR, gerçek redaksiyon, Office dönüşümü ve dijital imza doğrulaması bu sürümde yoktur. PDF düzenleme mevcut dijital imzaları geçersiz kılabilir; form, bağlantı, yer imi, PDF/A ve özel PDF yapıları her sayfa işleminde tam korunmayabilir. Üst veri temizleme tam anonimleştirme değildir. Şifreli belge için geçerli şifre gerekir. Çok büyük dosyalar RAM gerektirebilir. MIT lisansı.
+
+
+## Otomatik güncelleme ve geliştirici
+
+**ERVA Software Tools - Faruk KILINÇ**
+
+1.0.4 ve sonraki resmi paketlerde otomatik güncelleme vardır. Eski paketler bir kez yeni sürüme geçmelidir. Uygulama açılışta ve saatlik olarak GitHub Releases üzerinden yeni sürüm arar; aynı uygulama ve işletim sistemi paketini indirir, SHA-256 özetiyle doğrular. Kurulum normal kapanıştan sonra yapılır; sonraki açılış yeni sürümdür. Eski kurulum yedeği aynı dizinin yanında tutulur. Kullanıcı klasörüne çıkarın; sistem tarafından korunan dizinlerde güncelleme uygulanamayabilir. Ağ yoksa normal işlemler çalışır. GitHub HTTPS ve asset özeti kullanılır, ayrı kod imzası yoktur. Kaynak koddan çalıştırmada otomatik güncelleme yapılmaz. MIT lisansı korunur; [NOTICE](../NOTICE.md).

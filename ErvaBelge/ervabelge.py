@@ -7,6 +7,9 @@ import tempfile
 import threading
 import zipfile
 from pathlib import Path
+import sys as _erva_sys
+_erva_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
+from erva_update import attach_footer, run_app
 from queue import Queue, Empty
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
@@ -15,7 +18,7 @@ from weasyprint import HTML, CSS, default_url_fetcher
 import pypdfium2 as pdfium
 from PIL import ImageTk
 
-VERSION = '1.0.2'
+VERSION = '1.0.3'
 LIMIT = 32 * 1024 * 1024
 MAX_ITEMS = 250
 XSL = 'http://www.w3.org/1999/XSL/Transform'
@@ -127,8 +130,12 @@ def unique_path(folder,name):
     return p
 
 class App(tk.Tk):
+    def safe_close(self):
+        if self.busy:
+            messagebox.showwarning("ErvaBelge","İşlem bitmeden kapatmayın.");return
+        self.destroy()
     def __init__(self):
-        super().__init__()
+        super().__init__(); attach_footer(self); self.protocol('WM_DELETE_WINDOW',self.safe_close)
         self.title('ErvaBelge | ERVA Tools'); self.geometry('1240x790'); self.minsize(950,650); self.configure(bg='#F0F6F7')
         self.docs=[]; self.current=None; self.pdf=None; self.page=0; self.zoom=1.0; self.busy=False; self.jobs=Queue()
         white='#FFFFFF'; ink='#17333D'; muted='#617882'; teal='#007F82'; line='#DCE8E9'; soft='#E3F5F2'
@@ -260,4 +267,4 @@ class App(tk.Tk):
         self.docs.clear(); self.current=self.pdf=None; self.tree.delete(*self.tree.get_children()); self.canvas.delete('all'); self.page_label.set('Belge yok'); self.status.set('Hazır')
 
 if __name__=='__main__':
-    App().mainloop()
+    run_app(App,"ErvaBelge",VERSION)

@@ -1,7 +1,7 @@
 name: ErvaBelge platform packages
 on:
   push:
-    paths: ['ErvaBelge/**', '.github/workflows/ervabelge-build.yml']
+    paths: ['ErvaBelge/**', 'shared/**', '.github/workflows/ervabelge-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,6 +47,7 @@ jobs:
         shell: bash
         run: echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib" >> "$GITHUB_ENV"
       - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s ../shared -p test_erva_update.py -v
       - run: python -m unittest -v
       - run: python -m compileall -q ervabelge.py launcher.py
       - run: python package.py
@@ -62,46 +63,25 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/download-artifact@v4
         with:
           pattern: ErvaBelge-*
           path: release
           merge-multiple: true
-      - name: Publish only if all platform builds pass
+      - name: Publish versioned release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view ErvaBelge-v1.0.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
-          gh release create ErvaBelge-v1.0.2 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaBelge 1.0.2" --notes "Unsigned packages. Extract all files. Linux and macOS require installed Pango system libraries; tested on GitHub runners, not clean end-user systems."
-
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Add verified release download links to homepage
+          if ! gh release view ErvaBelge-v1.0.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaBelge-v1.0.3 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaBelge 1.0.3" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
+          fi
+      - name: Publish verified download links
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
         run: |
-          gh release view ErvaBelge-v1.0.2 --repo "$GITHUB_REPOSITORY" --json assets > "$RUNNER_TEMP/ervabelge-assets.json"
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          a = json.loads((Path(os.environ["RUNNER_TEMP"])/"ervabelge-assets.json").read_text())["assets"]
-          assets = {x["name"]: x["url"] for x in a}
-          names = ["ErvaBelge-1.0.2-Windows.zip", "ErvaBelge-1.0.2-macOS.tar.gz", "ErvaBelge-1.0.2-Linux.tar.gz"]
-          if not all(n in assets for n in names):
-              raise SystemExit("Release is missing a platform package")
-          p = Path("README.md")
-          original = p.read_text()
-          row = "| **ErvaBelge 1.0.2** | " + " | ".join(f"[İndir]({assets[n]})" for n in names) + " |"
-          s = "\n".join(row if x.startswith("| **ErvaBelge 1.0.2** |") else x for x in original.splitlines()) + "\n"
-          s = s.replace("ErvaBelge'nin hazır paketleri için", "ErvaBelge'nin hazır paketleri yayımlandı;")
-          p.write_text(s)
-          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Link verified ErvaBelge release packages"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          python shared/publish_links.py ErvaBelge 1.0.3

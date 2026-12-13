@@ -45,4 +45,4 @@ if __name__ == "__main__":
             app.update()
             app.destroy()
     else:
-        ervabelge.App().mainloop()
+        ervabelge.run_app(ervabelge.App,"ErvaBelge",ervabelge.VERSION)

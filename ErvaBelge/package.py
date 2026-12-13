@@ -6,13 +6,15 @@ import sys
 import tarfile
 import zipfile
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
+from package_update import prepare
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
-version = "1.0.2"
+version = "1.0.3"
 system = platform.system()
 cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
-       "--windowed", "--name", "ErvaBelge", "--collect-all", "weasyprint",
+       "--windowed", "--name", "ErvaBelge", "--paths", "../shared", "--collect-all", "weasyprint",
        "--collect-all", "pypdfium2", "--collect-all", "pypdfium2_raw",
        "--collect-all", "pyphen", "--collect-all", "tinycss2",
        "--collect-all", "cssselect2"]
@@ -38,6 +40,7 @@ out.mkdir(exist_ok=True)
 app = dist / ("ErvaBelge.app" if system == "Darwin" else "ErvaBelge")
 executable = app / ("Contents/MacOS/ErvaBelge" if system == "Darwin" else "ErvaBelge.exe" if system == "Windows" else "ErvaBelge")
 assert executable.is_file()
+prepare(app,"ErvaBelge","1.0.3")
 smoke_env = os.environ.copy()
 if system == "Windows":
     native = smoke_env.pop("WEASYPRINT_DLL_DIRECTORIES", "")
