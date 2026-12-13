@@ -1,0 +1,4 @@
+pypdf[crypto]>=5.9,<7
+pypdfium2>=4.30,<6
+Pillow>=11,<13
+reportlab>=4.4,<5

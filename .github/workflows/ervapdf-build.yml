@@ -1,0 +1,39 @@
+name: ErvaPDF test and build
+on:
+  push:
+    paths: ['ErvaPDF/**', '.github/workflows/ervapdf-build.yml']
+  pull_request:
+    paths: ['ErvaPDF/**', '.github/workflows/ervapdf-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ErvaPDF
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest -v
+      - run: python -m compileall -q ervapdf.py pdf_core.py
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a python ervapdf.py --smoke
+      - run: python -m PyInstaller --noconfirm --windowed --name ErvaPDF --collect-all pypdfium2 --collect-all pypdfium2_raw ervapdf.py
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a ./dist/ErvaPDF/ErvaPDF --smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ErvaPDF-${{ runner.os }}
+          path: ErvaPDF/dist/
+          if-no-files-found: error

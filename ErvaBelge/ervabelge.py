@@ -15,7 +15,7 @@ from weasyprint import HTML, CSS, default_url_fetcher
 import pypdfium2 as pdfium
 from PIL import ImageTk
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 LIMIT = 32 * 1024 * 1024
 MAX_ITEMS = 250
 XSL = 'http://www.w3.org/1999/XSL/Transform'
@@ -128,17 +128,69 @@ def unique_path(folder,name):
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('ErvaBelge  •  XML & PDF'); self.geometry('1120x760'); self.minsize(850,550); self.configure(bg='#eaf1f3')
+        super().__init__()
+        self.title('ErvaBelge | ERVA Tools'); self.geometry('1240x790'); self.minsize(950,650); self.configure(bg='#F0F6F7')
         self.docs=[]; self.current=None; self.pdf=None; self.page=0; self.zoom=1.0; self.busy=False; self.jobs=Queue()
-        style=ttk.Style(self); style.theme_use('clam'); style.configure('TButton',font=('TkDefaultFont',10),padding=(12,8)); style.configure('Accent.TButton',background='#087e83',foreground='white'); style.map('Accent.TButton',background=[('active','#05656b')]); style.configure('Treeview',rowheight=32,font=('TkDefaultFont',10)); style.configure('Treeview.Heading',padding=6)
-        head=tk.Frame(self,bg='#102c3a',padx=20,pady=15); head.pack(fill='x'); tk.Label(head,text='ErvaBelge',font=('TkDefaultFont',21,'bold'),bg='#102c3a',fg='white').pack(side='left'); tk.Label(head,text='XML / PDF BELGE MERKEZİ   •   ÇEVRİMDIŞI',font=('TkDefaultFont',10),bg='#102c3a',fg='#a9dcd9').pack(side='right')
-        toolbar=tk.Frame(self,bg='#eaf1f3',padx=12,pady=8); toolbar.pack(fill='x'); self.buttons=[]
-        for text,cmd,accent in [('＋ Belge aç',self.open_files,True),('PDF kaydet',self.save_pdf,False),('HTML kaydet',self.save_html,False),('Toplu PDF',self.batch,False),('Listeyi temizle',self.clear,False)]:
-            b=ttk.Button(toolbar,text=text,command=cmd,style='Accent.TButton' if accent else 'TButton'); b.pack(side='left',padx=3); self.buttons.append(b)
-        pane=ttk.Panedwindow(self,orient='horizontal'); pane.pack(fill='both',expand=True,padx=15,pady=(0,8)); left=tk.Frame(pane,bg='white',padx=10,pady=10); right=tk.Frame(pane,bg='#dbe4e7'); pane.add(left,weight=1); pane.add(right,weight=3)
-        tk.Label(left,text='BELGELER',bg='white',fg='#385362',font=('TkDefaultFont',11,'bold')).pack(anchor='w',pady=(0,8)); self.tree=ttk.Treeview(left,columns=('name','type'),show='headings',selectmode='browse'); self.tree.heading('name',text='Dosya'); self.tree.heading('type',text='Tür'); self.tree.column('name',width=200); self.tree.column('type',width=55,stretch=False); self.tree.pack(fill='both',expand=True); self.tree.bind('<<TreeviewSelect>>',self.select)
-        nav=tk.Frame(right,bg='white',padx=8,pady=6); nav.pack(fill='x'); self.page_label=tk.StringVar(value='Belge yok'); ttk.Button(nav,text='‹',command=lambda:self.move(-1)).pack(side='left'); tk.Label(nav,textvariable=self.page_label,bg='white').pack(side='left',padx=10); ttk.Button(nav,text='›',command=lambda:self.move(1)).pack(side='left'); ttk.Button(nav,text='−',command=lambda:self.scale(-.2)).pack(side='right'); ttk.Button(nav,text='+',command=lambda:self.scale(.2)).pack(side='right')
-        scroll=ttk.Frame(right); scroll.pack(fill='both',expand=True); self.canvas=tk.Canvas(scroll,bg='#dbe4e7',highlightthickness=0); sy=ttk.Scrollbar(scroll,orient='vertical',command=self.canvas.yview); sx=ttk.Scrollbar(scroll,orient='horizontal',command=self.canvas.xview); self.canvas.configure(yscrollcommand=sy.set,xscrollcommand=sx.set); sy.pack(side='right',fill='y'); sx.pack(side='bottom',fill='x'); self.canvas.pack(fill='both',expand=True); self.canvas.bind('<MouseWheel>',lambda e:self.canvas.yview_scroll(-int(e.delta/120),'units')); self.canvas.create_text(250,110,text='Başlamak için XML, PDF veya ZIP açın',fill='#496572',font=('TkDefaultFont',14)); self.status=tk.StringVar(value='Hazır  •  Dosyalar cihazınızda kalır'); tk.Label(self,textvariable=self.status,anchor='w',bg='#eaf1f3',fg='#385362',padx=16,pady=6).pack(fill='x'); self.after(80,self.poll); self.protocol('WM_DELETE_WINDOW',self.destroy)
+        white='#FFFFFF'; ink='#17333D'; muted='#617882'; teal='#007F82'; line='#DCE8E9'; soft='#E3F5F2'
+        style=ttk.Style(self); style.theme_use('clam')
+        style.configure('TButton',font=('TkDefaultFont',10),padding=(12,8),background=white,foreground=ink,bordercolor=line)
+        style.map('TButton',background=[('active',soft)])
+        style.configure('Accent.TButton',background=teal,foreground=white,font=('TkDefaultFont',11,'bold'),padding=(14,10),bordercolor=teal)
+        style.map('Accent.TButton',background=[('active','#006B70'),('disabled','#AAC6C6')])
+        style.configure('Treeview',background=white,fieldbackground=white,foreground=ink,rowheight=32,borderwidth=0)
+        style.map('Treeview',background=[('selected',soft)],foreground=[('selected',teal)])
+        style.configure('Treeview.Heading',background='#F4F9FA',foreground=muted,font=('TkDefaultFont',9,'bold'),padding=6)
+        def label(parent,text,fg=ink,bg=white,size=10,bold=False):
+            return tk.Label(parent,text=text,bg=bg,fg=fg,font=('TkDefaultFont',size,'bold' if bold else 'normal'))
+        head=tk.Frame(self,bg=white,padx=24,pady=16,highlightbackground=line,highlightthickness=1); head.pack(fill='x')
+        brand=tk.Frame(head,bg=white); brand.pack(side='left')
+        label(brand,'ERVA  /  TOOLS',teal,size=9,bold=True).pack(anchor='w')
+        label(brand,'ErvaBelge',size=23,bold=True).pack(anchor='w')
+        label(head,'XML / PDF belge merkezi  ·  v1.0.1',muted,size=11).pack(side='left',padx=25)
+        label(head,'●  Çevrimdışı',teal,size=10,bold=True).pack(side='right')
+        body=tk.Frame(self,bg='#F0F6F7'); body.pack(fill='both',expand=True,padx=18,pady=16)
+        sidebar=tk.Frame(body,bg=white,padx=13,pady=15,highlightbackground=line,highlightthickness=1,width=200); sidebar.pack(side='left',fill='y',padx=(0,14)); sidebar.pack_propagate(False)
+        label(sidebar,'BELGE İŞLEMLERİ',muted,size=9,bold=True).pack(anchor='w',padx=3,pady=(0,12))
+        self.buttons=[]
+        for text,cmd,accent in [('+ Belge aç',self.open_files,True),('PDF kaydet',self.save_pdf,False),('HTML kaydet',self.save_html,False),('Toplu PDF',self.batch,False),('Listeyi temizle',self.clear,False)]:
+            b=ttk.Button(sidebar,text=text,command=cmd,style='Accent.TButton' if accent else 'TButton'); b.pack(fill='x',pady=4); self.buttons.append(b)
+        ttk.Separator(sidebar).pack(fill='x',pady=15)
+        label(sidebar,'DESTEKLENEN',muted,size=9,bold=True).pack(anchor='w',pady=(0,5))
+        for item in ['e-Fatura / e-Arşiv','e-Defter / Berat','PDF belgeleri','ZIP arşivleri']:
+            label(sidebar,item,muted,size=10).pack(anchor='w',pady=4)
+        center=tk.Frame(body,bg='#F0F6F7'); center.pack(side='left',fill='both',expand=True)
+        label(center,'Belge çalışma alanı',ink,'#F0F6F7',22,True).pack(anchor='w')
+        label(center,'XML belgelerini orijinal XSLT ile görüntüleyin ve PDF olarak kaydedin.',muted,'#F0F6F7',10).pack(anchor='w',pady=(4,12))
+        pane=ttk.Panedwindow(center,orient='horizontal'); pane.pack(fill='both',expand=True)
+        left=tk.Frame(pane,bg=white,padx=13,pady=12,highlightbackground=line,highlightthickness=1)
+        right=tk.Frame(pane,bg=white,padx=10,pady=10,highlightbackground=line,highlightthickness=1)
+        pane.add(left,weight=1); pane.add(right,weight=3)
+        label(left,'Belgeler',size=13,bold=True).pack(anchor='w',pady=(0,10))
+        self.tree=ttk.Treeview(left,columns=('name','type'),show='headings',selectmode='browse')
+        self.tree.heading('name',text='DOSYA ADI'); self.tree.heading('type',text='TÜR')
+        self.tree.column('name',width=200); self.tree.column('type',width=60,stretch=False)
+        self.tree.pack(fill='both',expand=True); self.tree.bind('<<TreeviewSelect>>',self.select)
+        nav=tk.Frame(right,bg=white,padx=4,pady=4); nav.pack(fill='x',pady=(0,6))
+        label(nav,'Önizleme',size=12,bold=True).pack(side='left',padx=(0,10))
+        self.page_label=tk.StringVar(value='Belge yok')
+        ttk.Button(nav,text='‹',width=3,command=lambda:self.move(-1)).pack(side='left')
+        tk.Label(nav,textvariable=self.page_label,bg=white,fg=muted).pack(side='left',padx=8)
+        ttk.Button(nav,text='›',width=3,command=lambda:self.move(1)).pack(side='left')
+        ttk.Button(nav,text='−',width=3,command=lambda:self.scale(-.2)).pack(side='right')
+        ttk.Button(nav,text='+',width=3,command=lambda:self.scale(.2)).pack(side='right',padx=3)
+        scroll=ttk.Frame(right); scroll.pack(fill='both',expand=True)
+        self.canvas=tk.Canvas(scroll,bg='#E4ECEE',highlightthickness=0)
+        sy=ttk.Scrollbar(scroll,orient='vertical',command=self.canvas.yview); sx=ttk.Scrollbar(scroll,orient='horizontal',command=self.canvas.xview)
+        self.canvas.configure(yscrollcommand=sy.set,xscrollcommand=sx.set)
+        sy.pack(side='right',fill='y'); sx.pack(side='bottom',fill='x'); self.canvas.pack(fill='both',expand=True)
+        self.canvas.bind('<MouseWheel>',lambda e:self.canvas.yview_scroll(-int(e.delta/120),'units'))
+        self.canvas.bind('<Button-4>',lambda e:self.canvas.yview_scroll(-2,'units')); self.canvas.bind('<Button-5>',lambda e:self.canvas.yview_scroll(2,'units'))
+        self.canvas.create_text(26,32,anchor='nw',text='Başlamak için XML, PDF veya ZIP açın',fill=muted,font=('TkDefaultFont',12))
+        footer=tk.Frame(self,bg=white,padx=20,pady=8); footer.pack(fill='x')
+        self.status=tk.StringVar(value='Hazır  ·  Dosyalar cihazınızda kalır')
+        tk.Label(footer,textvariable=self.status,anchor='w',bg=white,fg=muted).pack(side='left',fill='x',expand=True)
+        self.after(80,self.poll); self.protocol('WM_DELETE_WINDOW',self.destroy)
+        self.bind('<Control-o>',lambda e:self.open_files() if not self.busy else None)
     def run_job(self,fn,done):
         if self.busy:return
         self.busy=True; self.status.set('İşleniyor…'); [b.configure(state='disabled') for b in self.buttons]

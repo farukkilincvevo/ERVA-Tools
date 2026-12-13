@@ -1,0 +1,32 @@
+# ErvaPDF 1.0.0
+
+ERVA Tools serisinin çevrimdışı PDF çalışma alanı. Türkçe masaüstü arayüzü, dosya sıralama, sayfalı PDF/görsel önizlemesi ve yakınlaştırma. Dosya yükleme, üyelik, reklam ve telemetri yok.
+
+## Araçlar
+
+- PDF birleştirme, tek sayfalara bölme, sayfa seçme/sıralama, silme ve döndürme
+- Kayıpsız sıkıştırma, AES-256 şifreleme ve bilinen şifreyi kaldırma
+- Filigran, sayfa numarası, belge düzeyindeki üst verileri temizleme
+- Görsellerden PDF, PDF'den PNG/JPEG, metin katmanından TXT çıkarma
+
+Birleştirme ve görsellerden PDF listedeki sırayı kullanır. Diğer araçlar seçilen dosyada çalışır. Sayfa aralığı 1,3-5 veya 5-1 biçiminde girilebilir. Orijinal dosyaların üzerine yazılmaz. Çıktı konumu kullanıcı tarafından seçilir.
+
+## Kaynaktan çalıştırma
+
+Python 3.12 önerilir. Ubuntu/Debian için python3-tk ve python3-venv; macOS için Python.org Python veya uygun python-tk; Windows için Python.org Python (Tcl/Tk dahil).
+
+    python -m venv .venv
+    # Windows: .venv\Scripts\activate
+    # Linux/macOS: source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python ervapdf.py
+
+Test: python -m unittest -v
+
+Paket: python -m pip install pyinstaller && python -m PyInstaller --noconfirm --windowed --name ErvaPDF --collect-all pypdfium2 --collect-all pypdfium2_raw ervapdf.py
+
+GitHub Actions her platform için ayrı derleme çıktısı üretir. Windows ve macOS paketleri imzasızdır; platforma özgü kurulum ve imza doğrulaması ayrıca gereklidir.
+
+## Sınırlar
+
+Kayıpsız sıkıştırma her PDF'yi küçültmez. OCR, gerçek redaksiyon, Office dönüşümü ve dijital imza doğrulaması bu sürümde yoktur. PDF düzenleme mevcut dijital imzaları geçersiz kılabilir; form, bağlantı, yer imi, PDF/A ve özel PDF yapıları her sayfa işleminde tam korunmayabilir. Üst veri temizleme tam anonimleştirme değildir. Şifreli belge için geçerli şifre gerekir. Çok büyük dosyalar RAM gerektirebilir. MIT lisansı.

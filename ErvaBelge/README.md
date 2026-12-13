@@ -1,6 +1,9 @@
-# ErvaBelge 1.0.0
+# ErvaBelge 1.0.1
 
 Türkçe, çevrimdışı XML ve PDF belge görüntüleyicisi. Gömülü XSLT bulunan e-Fatura/e-Arşiv XML'lerini HTML ve PDF olarak görüntüler; şablonsuz e-Defter/berat ve diğer XML'ler için okunabilir alan listesi üretir. ZIP içindeki PDF/XML dosyalarını açabilir. PDF önizleme, sayfa/zoom, HTML dışa aktarma ve toplu PDF dönüştürme içerir.
+
+
+ERVA Tools ortak beyaz-turkuaz arayüzü: sol işlem paneli, bağımsız belge listesi, geniş PDF önizlemesi ve sayfa kontrolleri.
 
 ## Kurulum
 Python 3.11–3.13 ve Tk gereklidir. WeasyPrint sistem kütüphaneleri (özellikle Pango) platforma kurulmalıdır.
