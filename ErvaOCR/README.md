@@ -2,6 +2,8 @@
 
 ERVA Tools serisinin ücretsiz, çevrimdışı OCR çalışma alanı. Belge görüntüleme, metin çıkarma ve toplu OCR. Yerel Tesseract kullanır; belge verisi sunucuya gönderilmez.
 
+![ErvaOCR](../screenshots/ErvaOCR.png)
+
 ## Özellikler
 
 - PDF, PNG, JPEG, TIFF, BMP ve WebP; çok sayfalı PDF/TIFF.
