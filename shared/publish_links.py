@@ -1,5 +1,6 @@
 """Update README only from real published assets, retry concurrent pushes."""
 import json
+import re
 import subprocess
 import sys
 import time
@@ -14,7 +15,14 @@ for attempt in range(5):
     p=Path("README.md");s=p.read_text()
     s="\n".join(row if line.startswith(f"| **{app} ") else line for line in s.splitlines())+"\n"
     p.write_text(s)
-    cmd("git","add","README.md")
+    guide=Path(app)/"README.md"
+    text=guide.read_text()
+    for name in names:
+        ext=name.split(f"{app}-{ver}-",1)[1]
+        pattern=r"https://github\.com/farukkilincvevo/ERVA-Tools/releases/download/"+re.escape(app)+r"-v\d+\.\d+\.\d+/"+re.escape(app)+r"-\d+\.\d+\.\d+-"+re.escape(ext)
+        text=re.sub(pattern,assets[name],text)
+    guide.write_text(text)
+    cmd("git","add","README.md",str(guide))
     if subprocess.run(["git","diff","--cached","--quiet"]).returncode==0:break
     cmd("git","commit","-m",f"Link verified {app} {ver} downloads")
     if subprocess.run(["git","push","origin","HEAD:main"]).returncode==0:break

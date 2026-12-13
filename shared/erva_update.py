@@ -56,8 +56,11 @@ def app_exe(root,name):
 def helper_path(root):
     return root/"Contents"/"MacOS"/"ErvaUpdater" if system()=="macOS" else root/("ErvaUpdater.exe" if os.name=="nt" else "ErvaUpdater")
 
+def marker_path(root):
+    return root/"Contents"/"Resources"/MARKER if system()=="macOS" else root/MARKER
+
 def marker(root):
-    p=root/MARKER
+    p=marker_path(root)
     if p.is_symlink() or not p.is_file():raise ValueError("Official installation marker missing")
     data=json.loads(p.read_text(encoding="utf-8"))
     if data.get("app") not in APPS or data.get("system")!=system() or data.get("arch")!=arch():raise ValueError("Incompatible installation")
@@ -207,6 +210,8 @@ def apply_update(root,archive,digest,target_version):
         # Preserve unknown top-level items (documents, personal settings).
         for p in root.iterdir():
             if p.name in managed:continue
+            # macOS bundle contents are sealed; unknown items remain in backup.
+            if system()=="macOS":continue
             dst=new/p.name
             if dst.exists() or dst.is_symlink():raise ValueError("User file conflicts with update: "+p.name)
             if p.is_symlink():dst.symlink_to(os.readlink(p),target_is_directory=p.is_dir())
