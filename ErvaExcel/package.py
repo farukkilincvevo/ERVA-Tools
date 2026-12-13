@@ -22,7 +22,6 @@ if osname=="Windows":
     with zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED) as z:
         for p in app.rglob("*"):
             if p.is_file():z.write(p,p.relative_to(dist))
-        z.write(root.parent/"LICENSE","ErvaExcel/LICENSE")
         z.write(root/"README.md","ErvaExcel/README.md")
 else:
     target=out/f"ErvaExcel-1.0.1-{'macOS' if osname=='Darwin' else 'Linux'}.tar.gz"

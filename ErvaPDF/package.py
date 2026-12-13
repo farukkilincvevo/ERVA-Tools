@@ -16,7 +16,6 @@ if sys.platform=="win32":
     with zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED) as z:
         for p in sorted(app.rglob("*")):
             if p.is_file():z.write(p,p.relative_to(dist))
-        z.write(HERE.parent/"LICENSE","ErvaPDF/LICENSE")
         z.write(HERE/"README.md","ErvaPDF/README.md")
 else:
     mac=sys.platform=="darwin"

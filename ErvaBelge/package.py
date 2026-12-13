@@ -55,7 +55,6 @@ if system == "Windows":
         for file in sorted(app.rglob("*")):
             if file.is_file():
                 archive.write(file, file.relative_to(dist))
-        archive.write(ROOT.parent / "LICENSE", "ErvaBelge/LICENSE")
         archive.write(ROOT / "README.md", "ErvaBelge/README.md")
 else:
     target = out / f"ErvaBelge-{version}-{'macOS' if system == 'Darwin' else 'Linux'}.tar.gz"
