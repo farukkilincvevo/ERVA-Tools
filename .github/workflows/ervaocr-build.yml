@@ -1,0 +1,108 @@
+name: ErvaOCR test and build
+on:
+  push:
+    paths: ['ErvaOCR/**', '.github/workflows/ervaocr-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ervaocr-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ErvaOCR
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng tesseract-ocr-deu tesseract-ocr-ara
+      - if: runner.os == 'macOS'
+        run: brew install tesseract tesseract-lang
+      - if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-tesseract-ocr mingw-w64-x86_64-tesseract-data-eng mingw-w64-x86_64-tesseract-data-tur mingw-w64-x86_64-tesseract-data-deu mingw-w64-x86_64-tesseract-data-ara
+      - if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          test -f /mingw64/bin/tesseract.exe
+          test -f /mingw64/share/tessdata/tur.traineddata
+          echo "ERVAOCR_NATIVE_PREFIX=$(cygpath -m /mingw64)" >> "$GITHUB_ENV"
+          echo "ERVAOCR_TESSERACT=$(cygpath -m /mingw64/bin/tesseract.exe)" >> "$GITHUB_ENV"
+          echo "ERVAOCR_TESSDATA=$(cygpath -m /mingw64/share/tessdata)" >> "$GITHUB_ENV"
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest -v
+      - run: python -m compileall -q ervaocr.py ocr_core.py
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" python ervaocr.py --smoke --gui --screenshot ../screenshots/ErvaOCR.png
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ErvaOCR-screenshot
+          path: screenshots/ErvaOCR.png
+          if-no-files-found: error
+      - run: python package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ErvaOCR-package-${{ runner.os }}
+          path: ErvaOCR/packages/
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ErvaOCR-package-*
+          path: release
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: ErvaOCR-screenshot
+          path: screenshots
+      - name: Publish verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view ErvaOCR-v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaOCR-v1.0.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaOCR 1.0.0" --notes "Offline OCR and searchable PDFs. Windows bundles Tesseract and four languages; macOS/Linux require local Tesseract. Unsigned packages. Extract all files."
+          fi
+          gh release view ErvaOCR-v1.0.0 --repo "$GITHUB_REPOSITORY" --json assets > "$RUNNER_TEMP/ocr-assets.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          assets={a["name"]:a["url"] for a in json.loads((Path(os.environ["RUNNER_TEMP"])/"ocr-assets.json").read_text())["assets"]}
+          names=["ErvaOCR-1.0.0-Windows.zip","ErvaOCR-1.0.0-macOS.tar.gz","ErvaOCR-1.0.0-Linux.tar.gz"]
+          row="| **ErvaOCR 1.0.0** | "+" | ".join(f"[İndir]({assets[n]})" for n in names)+" |"
+          p=Path("README.md");s=p.read_text()
+          s="\n".join(row if line.startswith("| **ErvaOCR 1.0.0** |") else line for line in s.splitlines())+"\n"
+          if "screenshots/ErvaOCR.png" not in s:
+              s=s.replace("## Uygulamalar","[![ErvaOCR gerçek arayüzü](screenshots/ErvaOCR.png)](ErvaOCR/)\n\n## Uygulamalar")
+          p.write_text(s)
+          p=Path("ErvaOCR/README.md");s=p.read_text()
+          if "../screenshots/ErvaOCR.png" not in s:s=s.replace("## Özellikler","![ErvaOCR](../screenshots/ErvaOCR.png)\n\n## Özellikler")
+          p.write_text(s)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md ErvaOCR/README.md screenshots/ErvaOCR.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Add tested ErvaOCR downloads and screenshot"
+          git pull --rebase origin main
+          git push origin HEAD:main
