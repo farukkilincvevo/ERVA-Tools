@@ -282,8 +282,10 @@ class Receiver:
         self.sock.listen(5)
         self.sock.settimeout(.4)
         self.port = self.sock.getsockname()[1]
-        threading.Thread(target=self._serve,daemon=True).start()
-        threading.Thread(target=self._discover,daemon=True).start()
+        self.server_thread = threading.Thread(target=self._serve,daemon=True)
+        self.discovery_thread = threading.Thread(target=self._discover,daemon=True)
+        self.server_thread.start()
+        self.discovery_thread.start()
 
     def _emit(self,kind,value):
         if self.on_event:
@@ -383,6 +385,9 @@ class Receiver:
                 self.current.shutdown(socket.SHUT_RDWR)
             except OSError:
                 pass
+        # Join both listener threads before a new receiver can bind the same UDP port.
+        self.server_thread.join(timeout=2)
+        self.discovery_thread.join(timeout=2)
         for t in self.workers:
             t.join(timeout=2)
 
