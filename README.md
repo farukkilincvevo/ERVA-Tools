@@ -58,11 +58,11 @@ Yukarıdaki kurulum dosyalarını kullanın; taşınabilir arşivler yalnız ist
 | [ErvaBackup](ErvaBackup/) | Sürümlü yedekleme, doğrulama ve güvenli geri yükleme | Yayında v1.0.2 |
 | [ErvaDownload](ErvaDownload/) | HTTP/HTTPS indirme yöneticisi, gömülü uzantılar ve arka plan | Yayında v1.0.3 |
 | [ErvaTransfer](ErvaTransfer/) | Şifreli, onaylı yerel ağ dosya/klasör aktarımı | Yayında v1.0.0 |
-| ErvaArsiv | Belge arşivi | Planlandı |
-| ErvaArsiv | Yerel belge arşivleme, etiket, arama ve doğrulanmış yedek | Geliştiriliyor · v1.0.0 |\n| ErvaServer | Sunucu yönetimi | Planlandı |
+| [ErvaArsiv](ErvaArsiv/) | Yerel belge arşivleme, etiket, arama ve doğrulanmış yedek | Yayında v1.0.0 |
+| ErvaServer | Sunucu yönetimi | Planlandı |
 | ErvaTools-Manager | Uygulama yöneticisi | Planlandı |
 
-Kurulum adımları her uygulamanın README dosyasındadır. Sürüm etiketleri uygulama bazında (ör. `ErvaBelge-v1.0.0`) kullanılacaktır. ErvaPDF için platform paketleri [Releases](https://github.com/farukkilincvevo/ERVA-Tools/releases) sayfasında yayımlanır. ErvaBelge paketleri üç platformda derleme ve dönüşüm testleri başarılı olduğunda Releases sayfasına eklenir.
+Kurulum adımları her uygulamanın README dosyasındadır. Uygulamalar bağımsız sürümlenir; yalnız doğrulanmış yayınlar yukarıdaki indirme tablosuna eklenir.
 
 ## Otomatik güncelleme
 
