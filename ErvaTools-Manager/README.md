@@ -30,7 +30,7 @@ Python 3.12, requirements.txt bağımlılıkları.
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaTools-Manager-v1.0.0/ErvaTools-Manager-1.0.0-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaTools-Manager-v1.0.0/ErvaTools-Manager-1.0.0-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaTools-Manager-v1.0.0/ErvaTools-Manager-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaTools-Manager-v1.0.0/ErvaTools-Manager-1.0.0-Linux-Setup.run) |
 
 Sürüm: 1.0.0. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaTools-Manager-v1.0.0).
 
