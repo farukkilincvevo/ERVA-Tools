@@ -1,4 +1,4 @@
-# ErvaDownload 1.0.0
+# ErvaDownload 1.0.1
 
 **ERVA Software Tools - Faruk KILINÇ**
 
@@ -12,7 +12,8 @@ Windows, macOS ve Linux için açık kaynak HTTP/HTTPS indirme yöneticisi.
 - Duraklatma ve devam: sunucu güçlü ETag ve Range destekliyorsa kalan baytlardan devam eder; aksi halde güvenli şekilde baştan indirir.
 - Aynı adlı dosyalar üzerine yazılmaz; SHA-256 sonucu gösterilir (beklenen dış özetle karşılaştırma değildir).
 - Tarayıcı uzantısı (Chromium ailesi ve Firefox), sağ tık menüsü ve URL gönderme.
-- Yerel, isteğe bağlı, eşleştirme kodlu 127.0.0.1 köprüsü.
+- Pakete gömülü Chromium/Firefox uzantısı, işletim sistemine göre Native Messaging kaydı, kod gerektirmeyen eşleştirme.
+- Tarayıcıdan otomatik devralma (isteğe bağlı), uygulama kapalıysa başlatma, pencere kapanınca arka planda çalışma. Windows sistem tepsisi; macOS/Linux küçültme. İsteğe bağlı oturum açılışında başlatma.
 - Otomatik masaüstü güncellemesi ve ortak geliştirici ibaresi.
 
 ## İndir
@@ -29,6 +30,6 @@ Python 3.12 ve Tk gerekir.
 
 ## Sınırlar
 
-İlk sürüm dosya başına tek bağlantı kullanır; farklı dosyalar eşzamanlı çalışır. Çok parçalı hızlandırma, zamanlayıcı, HLS/DASH çözümleme, site oturumlarını aktarma ve DRM dahil değildir. HTTP düz metin olabilir; HTTPS tercih edin. Uzantılar mağazalarda yayımlanmamıştır, elle ilk kurulum gerekir. Firefox geçici geliştirici kurulumudur. Masaüstü paketleri imzasızdır. Tamamlanmamış dosyalar hedefte .part olarak tutulur; kayıt kaldırılırsa silinir. URL ve eşleştirme kodu yerel ayarlarda saklanır; gizli URL'leri paylaşmayın. Yalnız indirme hakkınız olan dosyaları indirin.
+İlk sürüm dosya başına tek bağlantı kullanır; farklı dosyalar eşzamanlı çalışır. Çok parçalı hızlandırma, zamanlayıcı, HLS/DASH çözümleme, site oturumlarını aktarma ve DRM dahil değildir. HTTP düz metin olabilir; HTTPS tercih edin. Uzantılar mağazalarda yayımlanmamıştır, tarayıcı güvenlik onayı/ilk geliştirici kurulumu gerekir. Firefox geçici geliştirici kurulumudur. Tarayıcıdan devralmada oturum gerektiren URL'ler başarısız olabilir. Masaüstü paketleri imzasızdır. Tamamlanmamış dosyalar hedefte .part olarak tutulur; kayıt kaldırılırsa silinir. URL ve eşleştirme kodu yerel ayarlarda saklanır; gizli URL'leri paylaşmayın. Yalnız indirme hakkınız olan dosyaları indirin.
 
 MIT lisansı. [NOTICE](../NOTICE.md).

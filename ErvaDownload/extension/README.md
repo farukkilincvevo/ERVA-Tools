@@ -1,14 +1,11 @@
-# ErvaDownload tarayıcı uzantısı
+# ErvaDownload tarayıcı entegrasyonu 1.0.1
 
 **ERVA Software Tools - Faruk KILINÇ**
 
-Chrome, Edge, Brave, Opera ve diğer Chromium tarayıcıları için chromium klasörü; Firefox için firefox klasörü.
+Uzantılar artık uygulama paketi içinde gelir. Masaüstü uygulamasını bir kez başlatın; yerel Native Messaging kaydı işletim sisteminize göre hazırlanır. Eşleştirme kodu gerekmez. Uygulama kapalıysa uzantı açabilir.
 
-1. Masaüstü ErvaDownload uygulamasını açın. Tarayıcı bağlantısını etkinleştirip eşleştirme kodunu kopyalayın.
-2. Chrome: chrome://extensions, Edge: edge://extensions, Brave: brave://extensions. Geliştirici modu > Paketlenmemiş öğe yükle > chromium klasörünü seçin. Opera'da uzantılar sayfasından geliştirici modunu açın.
-3. Firefox: about:debugging#/runtime/this-firefox > Geçici eklenti yükle > firefox/manifest.json. Bu geçici kurulum tarayıcı kapanınca kaldırılır; kalıcı kurulum için Mozilla imzalı dağıtım gerekir.
-4. Uzantı simgesinden kodu kaydedin. Bir bağlantıya sağ tıklayıp ErvaDownload ile indir seçin veya açılır pencereden bağlantıyı gönderin.
+Chrome / Edge / Brave / Chromium / Vivaldi / Opera: uygulamada Uzantı klasörünü aç, tarayıcı uzantılar sayfasında geliştirici modunu etkinleştir, Paketlenmemiş öğe yükle ile chromium klasörünü seç. Firefox: about:debugging#/runtime/this-firefox > Geçici eklenti yükle > firefox/manifest.json. Firefox kalıcı kurulum için Mozilla imzası gerekir. Chrome ve Edge mağaza yayını ve kullanıcı onayı tamamlanmadan otomatik sessiz kurulum yapılamaz. Tarayıcı politikaları veya güvenlik ayarları değiştirilmez. Safari ve sandbox'lı tarayıcı paketleri doğrulanmamıştır.
 
-Uzantı tarama geçmişi, çerez, parola, oturum veya tüm sitelerin içeriğini okumaz. Yalnız kullanıcının seçtiği URL'yi 127.0.0.1:48763 adresine gönderir. Masaüstü uygulaması açık olmalıdır. URL bir web sayfasıysa HTML indirilir; medya çözümleme, DRM, giriş gerektiren kaynaklar ve otomatik tarayıcı indirme yakalama dahil değildir. Mağaza yayımlaması veya Safari paketi mevcut değildir. Geliştirici modunda kurulan uzantılar otomatik mağaza güncellemesi almaz.
+Uzantı simgesinde otomatik devralmayı açabilirsiniz. HTTP(S) tarayıcı indirmeleri duraklatılır, ErvaDownload kuyruğuna kabul edilince tarayıcı indirmesi iptal edilir. Kabul edilmezse tarayıcı indirmesi sürdürülür. Giriş gerektiren, tek kullanımlık veya özel oturumlu URL'ler masaüstünde başarısız olabilir; tekrar tarayıcıdan indirin. Gizli sekmeler devralınmaz. Çerezler/parolalar aktarılmaz. Sağ tık ve manuel bağlantı gönderimi de desteklenir. Masaüstü güncellemesi uzantı dosyalarını yeniler; mağaza dışı uzantıyı tarayıcıda yeniden yüklemek gerekebilir.
 
 MIT lisansı.

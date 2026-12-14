@@ -11,9 +11,9 @@ PORT=48763
 MAX_BODY=16384
 
 class Bridge:
-    def __init__(self,enqueue,token=None,port=PORT):
+    def __init__(self,enqueue,token=None,port=PORT,show=lambda:None):
         self.token=token or secrets.token_urlsafe(32);self.enqueue=enqueue
-        owner=self
+        owner=self;self.show=show
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
             def origin(self):
@@ -38,8 +38,11 @@ class Bridge:
                     n=int(self.headers.get("Content-Length","0"))
                     if not 0<n<=MAX_BODY:raise ValueError("İstek boyutu geçersiz.")
                     self.connection.settimeout(5)
-                    data=json.loads(self.rfile.read(n));url=url_check(data["url"])
-                    owner.enqueue(url);self.reply(202,{"ok":True})
+                    data=json.loads(self.rfile.read(n));action=data.get("action","download")
+                    if action=="ping":self.reply(200,{"ok":True});return
+                    if action=="show":owner.show();self.reply(200,{"ok":True});return
+                    if action!="download":raise ValueError("Invalid command")
+                    url=url_check(data["url"]);owner.enqueue(url);self.reply(202,{"ok":True})
                 except Exception:self.reply(400,{"error":"Geçersiz bağlantı veya kuyruk dolu"})
         self.server=ThreadingHTTPServer(("127.0.0.1",port),Handler);self.server.daemon_threads=True
         self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start()

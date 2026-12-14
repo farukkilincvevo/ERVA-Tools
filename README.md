@@ -19,7 +19,7 @@ Normal kurulum paketleri: Windows Setup EXE, macOS DMG, Linux DEB ve Setup.run. 
 | **ErvaFatura 1.0.0** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-Linux.tar.gz) |
 | **ErvaPC 1.0.1** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-Linux.tar.gz) |
 | **ErvaBackup 1.0.0** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.0/ErvaBackup-1.0.0-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.0/ErvaBackup-1.0.0-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.0/ErvaBackup-1.0.0-Linux.tar.gz) |
-| **ErvaDownload 1.0.0** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Linux.tar.gz) |
+| **ErvaDownload 1.0.1** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Linux.tar.gz) |
 
 ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri yayımlandı; [derleme durumunu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml) takip edin. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
 
@@ -50,7 +50,7 @@ ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. 
 | [ErvaFatura](ErvaFatura/) | UBL-TR toplu fatura, kalem, vergi analizi ve Excel raporu | Kaynak v1.0.0 |
 | [ErvaPC](ErvaPC/) | Sistem monitörü, disk alanı analizi, kontrollü hızlı/tam temizlik | Kaynak v1.0.1 |
 | [ErvaBackup](ErvaBackup/) | Sürümlü yedekleme, doğrulama ve güvenli geri yükleme | Kaynak v1.0.0 |
-| [ErvaDownload](ErvaDownload/) | HTTP/HTTPS indirme yöneticisi ve tarayıcı uzantıları | Kaynak v1.0.0 |
+| [ErvaDownload](ErvaDownload/) | HTTP/HTTPS indirme yöneticisi, gömülü uzantılar ve arka plan | Kaynak v1.0.1 |
 | ErvaTransfer | Yerel dosya aktarımı | Planlandı |
 | ErvaArsiv | Belge arşivi | Planlandı |
 | ErvaServer | Sunucu yönetimi | Planlandı |

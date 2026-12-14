@@ -28,7 +28,7 @@ jobs:
       - run: python -m pip install -r requirements.txt pyinstaller
       - run: python -m unittest discover -s ../shared -p test_erva_update.py -v
       - run: python -m unittest -v
-      - run: python -m compileall -q ervadownload.py download_core.py bridge.py
+      - run: python -m compileall -q ervadownload.py download_core.py bridge.py browser_integration.py native_host.py
       - if: runner.os == 'Linux'
         run: xvfb-run -a -s "-screen 0 1440x1000x24" python ervadownload.py --smoke --screenshot ../screenshots/ErvaDownload.png
       - if: runner.os == 'Linux'
@@ -69,8 +69,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view ErvaDownload-v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create ErvaDownload-v1.0.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaDownload 1.0.0" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
+          if ! gh release view ErvaDownload-v1.0.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaDownload-v1.0.1 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaDownload 1.0.1" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
           fi
       - uses: actions/download-artifact@v4
         with:
@@ -82,7 +82,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python shared/publish_links.py ErvaDownload 1.0.0
+          python shared/publish_links.py ErvaDownload 1.0.1
           git pull --rebase origin main
           mkdir -p screenshots
           cp screenshot-artifact/ErvaDownload.png screenshots/ErvaDownload.png

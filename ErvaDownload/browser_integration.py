@@ -1,0 +1,113 @@
+"""User-local native messaging registration and login startup."""
+from pathlib import Path
+import os,sys,json,subprocess,shutil,urllib.request
+from download_core import config_dir,atomic_json
+HOST="com.erva.download"
+CHROMIUM_ID="ncnpieeompndflgmekpamffdeagnpmmb"
+FIREFOX_ID="ervadownload@fkunlock.com"
+PORT=48763
+def app_root():
+    p=Path(sys.executable).resolve()
+    return p.parents[2] if sys.platform=="darwin" and p.parent.name=="MacOS" else p.parent
+def executable():
+    return Path(sys.executable).resolve()
+def host_exe():
+    return app_root()/"Contents"/"MacOS"/"ErvaBrowserHost" if sys.platform=="darwin" else app_root()/("ErvaBrowserHost.exe" if os.name=="nt" else "ErvaBrowserHost")
+def extension_dir():
+    return app_root()/"Contents"/"Resources"/"extension" if sys.platform=="darwin" else app_root()/"extension"
+def manifest(firefox,path):
+    data={"name":HOST,"description":"ERVA Software Tools - Faruk KILINÇ","path":str(path),"type":"stdio"}
+    if firefox:data["allowed_extensions"]=[FIREFOX_ID]
+    else:data["allowed_origins"]=["chrome-extension://"+CHROMIUM_ID+"/"]
+    return data
+def targets():
+    h=Path.home()
+    if os.name=="nt":
+        l=Path(os.environ.get("LOCALAPPDATA",h/"AppData/Local"));r=Path(os.environ.get("APPDATA",h/"AppData/Roaming"))
+        return [
+            ("Chrome",l/"Google/Chrome",r"Google\Chrome",False),
+            ("Edge",l/"Microsoft/Edge",r"Microsoft\Edge",False),
+            ("Brave",l/"BraveSoftware/Brave-Browser",r"BraveSoftware\Brave-Browser",False),
+            ("Chromium",l/"Chromium",r"Chromium",False),
+            ("Vivaldi",l/"Vivaldi",r"Vivaldi",False),
+            ("Opera",r/"Opera Software",r"Opera Software",False),
+            ("Firefox",r/"Mozilla/Firefox",r"Mozilla",True)]
+    if sys.platform=="darwin":
+        b=h/"Library/Application Support"
+        return [
+            ("Chrome",b/"Google/Chrome",None,False),
+            ("Edge",b/"Microsoft Edge",None,False),
+            ("Brave",b/"BraveSoftware/Brave-Browser",None,False),
+            ("Chromium",b/"Chromium",None,False),
+            ("Vivaldi",b/"Vivaldi",None,False),
+            ("Opera",b/"com.operasoftware.Opera",None,False),
+            ("Firefox",b/"Mozilla",None,True)]
+    b=Path(os.environ.get("XDG_CONFIG_HOME",h/".config"))
+    return [
+        ("Chrome",b/"google-chrome",None,False),
+        ("Edge",b/"microsoft-edge",None,False),
+        ("Brave",b/"BraveSoftware/Brave-Browser",None,False),
+        ("Chromium",b/"chromium",None,False),
+        ("Vivaldi",b/"vivaldi",None,False),
+        ("Opera",b/"opera",None,False),
+        ("Firefox",h/".mozilla",None,True)]
+def register():
+    if not getattr(sys,"frozen",False) or not host_exe().is_file():return [],[]
+    detected=[];errors=[]
+    for name,base,key,ff in targets():
+        if base.exists():detected.append(name)
+        try:
+            if os.name=="nt":
+                import winreg
+                # Register for current user only. No browser policies or extension force-install.
+                p=config_dir()/("native-firefox.json" if ff else "native-chromium.json")
+                atomic_json(p,manifest(ff,host_exe()))
+                with winreg.CreateKey(winreg.HKEY_CURRENT_USER,"Software\\"+key+"\\NativeMessagingHosts\\"+HOST) as k:winreg.SetValueEx(k,"",0,winreg.REG_SZ,str(p))
+            elif base.exists() or ff:
+                d=base/("native-messaging-hosts" if ff else "NativeMessagingHosts")
+                d.mkdir(parents=True,exist_ok=True)
+                atomic_json(d/(HOST+".json"),manifest(ff,host_exe()))
+        except Exception as e:errors.append(name+": "+str(e))
+    return detected,errors
+def unregister():
+    for name,base,key,ff in targets():
+        try:
+            if os.name=="nt":
+                import winreg
+                k="Software\\"+key+"\\NativeMessagingHosts\\"+HOST
+                with winreg.OpenKey(winreg.HKEY_CURRENT_USER,k) as h:value=winreg.QueryValueEx(h,"")[0]
+                if Path(value).parent==config_dir():winreg.DeleteKey(winreg.HKEY_CURRENT_USER,k)
+            else:
+                p=base/("native-messaging-hosts" if ff else "NativeMessagingHosts")/(HOST+".json")
+                if p.is_file() and json.loads(p.read_text()).get("name")==HOST:p.unlink()
+        except (OSError,ValueError):pass
+    startup(False)
+def startup(enabled):
+    exe=str(executable())
+    if os.name=="nt":
+        import winreg
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER,r"Software\Microsoft\Windows\CurrentVersion\Run") as k:
+            if enabled:winreg.SetValueEx(k,"ErvaDownload",0,winreg.REG_SZ,'"'+exe+'" --background')
+            else:
+                try:winreg.DeleteValue(k,"ErvaDownload")
+                except FileNotFoundError:pass
+    elif sys.platform=="darwin":
+        import plistlib
+        p=Path.home()/"Library/LaunchAgents/com.erva.download.plist"
+        if enabled:
+            p.parent.mkdir(parents=True,exist_ok=True)
+            with p.open("wb") as f:plistlib.dump({"Label":"com.erva.download","ProgramArguments":[exe,"--background"],"RunAtLoad":True},f)
+        else:p.unlink(missing_ok=True)
+    else:
+        p=Path(os.environ.get("XDG_CONFIG_HOME",Path.home()/".config"))/"autostart/ervadownload.desktop"
+        if enabled:
+            p.parent.mkdir(parents=True,exist_ok=True)
+            e=exe.replace("\\","\\\\").replace('"','\\"').replace('$','\\$').replace(chr(96),'\\'+chr(96)).replace('%','%%')
+            p.write_text('[Desktop Entry]\nType=Application\nName=ErvaDownload\nExec="'+e+'" --background\nTerminal=false\n',encoding="utf-8")
+        else:p.unlink(missing_ok=True)
+def command(action,url=None,timeout=3):
+    s=json.loads((config_dir()/"settings.json").read_text(encoding="utf-8"))
+    data={"action":action}
+    if url:data["url"]=url
+    req=urllib.request.Request(f"http://127.0.0.1:{PORT}/download",data=json.dumps(data).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+s["token"]})
+    with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req,timeout=timeout) as response:return json.loads(response.read(16384))
