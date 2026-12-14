@@ -4,7 +4,7 @@ on:
   push:
     paths: ['shared/installers/**', '.github/workflows/erva-installers.yml']
   workflow_run:
-    workflows: ['ErvaPDF test and build', 'ErvaBelge platform packages', 'ErvaExcel test and build', 'ErvaOCR test and build', 'ErvaFatura test and build', 'ErvaPC test and build', 'ErvaBackup test and build', 'ErvaDownload test and build']
+    workflows: ['ErvaPDF test and build', 'ErvaBelge platform packages', 'ErvaExcel test and build', 'ErvaOCR test and build', 'ErvaFatura test and build', 'ErvaPC test and build', 'ErvaBackup test and build', 'ErvaDownload test and build', 'ERVA recover tested releases']
     types: [completed]
 permissions:
   contents: write
@@ -23,7 +23,7 @@ jobs:
           python - <<'PY'
           import os,json
           apps=["ErvaPDF","ErvaBelge","ErvaExcel","ErvaOCR","ErvaFatura","ErvaPC","ErvaBackup","ErvaDownload"]
-          if os.environ["EVENT"]=="workflow_run":apps=[a for a in apps if os.environ["WORKFLOW"].startswith(a+" ")]
+          if os.environ["EVENT"]=="workflow_run" and os.environ["WORKFLOW"]!="ERVA recover tested releases":apps=[a for a in apps if os.environ["WORKFLOW"].startswith(a+" ")]
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("apps="+json.dumps(apps)+"\n")
           PY
   installers:

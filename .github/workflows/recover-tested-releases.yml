@@ -1,0 +1,58 @@
+name: ERVA recover tested releases
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/recover-tested-releases.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {app: ErvaPDF, version: '1.0.6', run: 49218264450, pattern: 'ErvaPDF-*', sha: ba8c18dc30bd5b699fc37b9317280db3c3b864c9}
+          - {app: ErvaBelge, version: '1.0.5', run: 49218264455, pattern: 'ErvaBelge-*', sha: ba8c18dc30bd5b699fc37b9317280db3c3b864c9}
+          - {app: ErvaExcel, version: '1.0.3', run: 49218301352, pattern: 'ErvaExcel-package-*', sha: bde074137b84bb34a3998e35a4bc80a215aa5d9e}
+          - {app: ErvaOCR, version: '1.0.3', run: 49218301439, pattern: 'ErvaOCR-package-*', sha: bde074137b84bb34a3998e35a4bc80a215aa5d9e}
+          - {app: ErvaFatura, version: '1.0.2', run: 49218340504, pattern: 'ErvaFatura-package-*', sha: e338b46e94969882ecbd5ce2e6ff2f8eca90f078}
+          - {app: ErvaPC, version: '1.0.3', run: 49218340499, pattern: 'ErvaPC-package-*', sha: e338b46e94969882ecbd5ce2e6ff2f8eca90f078}
+    steps:
+      - name: Confirm exact successful platform jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ matrix.run }}
+          SOURCE_SHA: ${{ matrix.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" > jobs.json
+          python - <<'PY'
+          import json,os
+          r=json.load(open("run.json"));assert r["head_sha"]==os.environ["SOURCE_SHA"] and r["head_branch"]=="main"
+          jobs=[j for j in json.load(open("jobs.json"))["jobs"] if j["name"].startswith("build (")]
+          assert len(jobs)==3 and all(j["conclusion"]=="success" for j in jobs)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          pattern: ${{ matrix.pattern }}
+          path: release
+          merge-multiple: true
+      - name: Publish only exact tested archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ matrix.app }}
+          VER: ${{ matrix.version }}
+          SOURCE_SHA: ${{ matrix.sha }}
+        run: |
+          tag="$APP-v$VER"
+          files=("release/$APP-$VER-Windows.zip" "release/$APP-$VER-macOS.tar.gz" "release/$APP-$VER-Linux.tar.gz")
+          for f in "${files[@]}"; do test -s "$f"; done
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; leaving immutable assets unchanged."
+          else
+            gh release create "$tag" "${files[@]}" --target "$SOURCE_SHA" --title "$APP $VER" --notes "ERVA Software Tools - Faruk KILINÇ. Verified platform builds. Native installers are published after setup tests." --repo "$GITHUB_REPOSITORY"
+          fi

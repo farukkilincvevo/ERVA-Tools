@@ -15,7 +15,6 @@ def build(app,ver,archive,out):
         if sys.platform=="win32":
             nsis=shutil.which("makensis") or str(Path(os.environ["ProgramFiles(x86)"])/"NSIS"/"makensis.exe")
             target=out/f"{app}-{ver}-Windows-Setup.exe"
-            from erva_update import hash_file
             run(nsis,f"/DAPP={app}",f"/DVER={ver}",f"/DOUT={target}",f"/DPAYLOAD={root}",f"/DARCHIVE={archive}",f"/DDIGEST={hash_file(archive)}",HERE/"windows.nsi")
             installed=Path(os.environ["LOCALAPPDATA"])/"Programs"/"ERVA Software Tools"/app
             # Real setup into an already-created empty directory (common on PCs).
