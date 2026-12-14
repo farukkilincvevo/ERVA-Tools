@@ -14,7 +14,7 @@ import cleaner
 BG="#edf5f5";TEAL="#087e83";INK="#17464a"
 class App(tk.Tk):
     def __init__(self):
-        super().__init__();attach_footer(self)
+        super().__init__();attach_footer(self,core.VERSION)
         self.title("ErvaPC | Sistem ve bakım");self.geometry("1240x780");self.minsize(960,650);self.configure(bg=BG)
         self.queue=Queue();self.cancel=threading.Event();self.busy=False;self.scan=None;self.info=None;self.volumes=[];self.procs=[];self.interfaces=[]
         self.cleanplan=None;self.cleanmode=tk.StringVar(value='Hızlı');self.cleanvars={k:tk.BooleanVar(value=k in cleaner.QUICK) for k in cleaner.CATEGORIES};self.cleanmode.trace_add('write',self.change_clean_mode);self.scan_categories=()

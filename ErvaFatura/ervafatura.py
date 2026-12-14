@@ -16,7 +16,7 @@ def fmt(v):
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__();attach_footer(self)
+        super().__init__();attach_footer(self,core.VERSION)
         self.title("ErvaFatura | ERVA Software Tools");self.geometry("1380x850");self.minsize(1030,660);self.configure(bg="#edf5f5")
         self.data=[];self.filtered=[];self.errors=[];self.paths=set();self.busy=False;self.queue=Queue();self.cancel=threading.Event()
         self.own=tk.StringVar();self.direction=tk.StringVar(value="Tümü");self.start=tk.StringVar();self.end=tk.StringVar();self.query=tk.StringVar();self.status=tk.StringVar(value="XML veya ZIP e-Fatura dosyalarını ekleyin.")

@@ -16,7 +16,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 
-VERSION="1.0.1"
+VERSION="1.0.2"
 MAX_FILE=32*1024*1024
 MAX_ZIP=256*1024*1024
 MAX_DOCS=2000

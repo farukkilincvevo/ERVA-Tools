@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
 from package_update import prepare, verify_archive
 from fatura_core import VERSION
 root=Path(__file__).resolve().parent
-subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--icon","branding/app.png","--name","ErvaFatura","--paths","../shared","--collect-all","openpyxl","ervafatura.py"],cwd=root,check=True)
+subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--icon","branding/app.png","--version-file","branding/version.txt","--name","ErvaFatura","--paths","../shared","--collect-all","openpyxl","ervafatura.py"],cwd=root,check=True)
 dist=root/"dist";out=root/"packages";out.mkdir(exist_ok=True);osname=platform.system()
 app=dist/("ErvaFatura.app" if osname=="Darwin" else "ErvaFatura")
 exe=app/("Contents/MacOS/ErvaFatura" if osname=="Darwin" else "ErvaFatura.exe" if osname=="Windows" else "ErvaFatura")
