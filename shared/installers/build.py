@@ -57,7 +57,11 @@ def build(app,ver,archive,out):
             launcher=binpath/name
             launcher.write_text('#!/bin/sh\nAPP="$HOME/.local/share/ERVA Software Tools/'+app+'/'+app+'"\nif [ -x "$APP" ]; then exec "$APP" "$@"; fi\nexec /opt/erva-tools/'+name+'/setup "$@"\n');launcher.chmod(0o755)
             entries=pkg/"usr"/"share"/"applications";entries.mkdir(parents=True)
-            (entries/(name+".desktop")).write_text(f"[Desktop Entry]\nType=Application\nName={app}\nExec={name}\nTerminal=false\nCategories=Utility;\n")
+            # Install the actual app icon for the system menu, not a generic Python icon.
+            icon_dir=pkg/"usr"/"share"/"icons"/"hicolor"/"512x512"/"apps"
+            icon_dir.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(d/"branding"/"app.png",icon_dir/(name+".png"))
+            (entries/(name+".desktop")).write_text(f"[Desktop Entry]\nType=Application\nName={app}\nExec={name}\nIcon={name}\nTerminal=false\nCategories=Utility;\n")
             control=pkg/"DEBIAN";control.mkdir()
             (control/"control").write_text(f"Package: {name}\nVersion: {ver}\nArchitecture: amd64\nMaintainer: ERVA Software Tools <support@fkunlock.com>\nDepends: libx11-6, libxext6, libxrender1, libxft2, libfontconfig1\nDescription: {app} user-local installer and launcher\n")
             run("dpkg-deb","--root-owner-group","--build",pkg,out/f"{app}-{ver}-Linux-amd64.deb")

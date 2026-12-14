@@ -1,7 +1,7 @@
 import subprocess,json,re,time
 from pathlib import Path
 REPO="farukkilincvevo/ERVA-Tools"
-APPS=["ErvaPDF","ErvaBelge","ErvaExcel","ErvaOCR","ErvaFatura","ErvaPC","ErvaBackup","ErvaDownload"]
+APPS=["ErvaPDF","ErvaBelge","ErvaExcel","ErvaOCR","ErvaFatura","ErvaPC","ErvaBackup","ErvaDownload","ErvaTransfer"]
 def cmd(*args):return subprocess.check_output(args,text=True)
 def table():
     releases=json.loads(cmd("gh","api","repos/"+REPO+"/releases?per_page=100"))
