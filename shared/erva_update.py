@@ -326,7 +326,41 @@ def run_app(factory,name,current):
         raise
     finally:lock.close()
 
+def setup_install(root,archive,digest,name,target):
+    root=Path(root).absolute();archive=Path(archive)
+    if name not in APPS or root.is_symlink():raise ValueError("Invalid install target")
+    if hash_file(archive)!=digest:raise ValueError("Installer checksum mismatch")
+    root.parent.mkdir(parents=True,exist_ok=True)
+    lock=Lock(root)
+    if not lock.acquire(5):raise RuntimeError("Close the application before installation")
+    try:
+        if root.exists():
+            info=marker(root)
+            if info["app"]!=name:raise ValueError("Wrong application at destination")
+            if version(target)>version(info["version"]):apply_update(root,archive,digest,target)
+        else:
+            with tempfile.TemporaryDirectory(prefix=".erva-install-",dir=root.parent) as tmp:
+                staged=extract(archive,Path(tmp),name)
+                info=marker(staged)
+                if info["app"]!=name or info["version"]!=target:raise ValueError("Invalid installer payload")
+                staged.rename(root)
+        return marker(root)
+    finally:lock.close()
+
+def update_registry(root):
+    if os.name!="nt":return
+    try:
+        import winreg
+        info=marker(root)
+        key=r"Software\Microsoft\Windows\CurrentVersion\Uninstall"+"\\"+info["app"]
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,key,0,winreg.KEY_READ|winreg.KEY_SET_VALUE) as k:
+            if Path(winreg.QueryValueEx(k,"InstallLocation")[0]).resolve()==root.resolve():
+                winreg.SetValueEx(k,"DisplayVersion",0,winreg.REG_SZ,info["version"])
+    except OSError:pass
+
 def main():
+    if len(sys.argv)==7 and sys.argv[1]=="--install":
+        root=Path(sys.argv[2]);setup_install(root,*sys.argv[3:]);update_registry(root);return
     if sys.argv[1:]==["--self-test"]:
         assert version("1.2.3")>(1,2,2);return
     if len(sys.argv)!=6 or sys.argv[1]!="--apply":raise SystemExit(2)
@@ -340,7 +374,7 @@ def main():
             except PermissionError:
                 if attempt==11:raise
                 time.sleep(1)
-        log(folder,"Installed "+target);archive.unlink(missing_ok=True)
+        update_registry(root);log(folder,"Installed "+target);archive.unlink(missing_ok=True)
     except Exception as e:
         log(folder,"Install failed: "+type(e).__name__+" "+str(e))
         raise

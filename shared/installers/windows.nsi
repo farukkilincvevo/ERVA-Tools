@@ -16,17 +16,16 @@ RequestExecutionLevel user
 !insertmacro MUI_LANGUAGE "Turkish"
 Section "Install"
   SetShellVarContext current
-  IfFileExists "$INSTDIR\.erva-install.json" existing
+  InitPluginsDir
+  SetOutPath "$PLUGINSDIR"
+  File /oname=payload.zip "${ARCHIVE}"
+  File /oname=ErvaSetupHelper.exe "${PAYLOAD}\ErvaUpdater.exe"
+  ExecWait '"$PLUGINSDIR\ErvaSetupHelper.exe" --install "$INSTDIR" "$PLUGINSDIR\payload.zip" ${DIGEST} ${APP} ${VER}' $0
+  StrCmp $0 "0" +2
+  Abort "Kurulum basarisiz. Uygulamayi tamamen kapatip tekrar deneyin."
   SetOutPath "$INSTDIR"
-  File /r "${PAYLOAD}\*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "DisplayVersion" "${VER}"
-  Goto shortcuts
-existing:
-  IfFileExists "$INSTDIR\${APP}.exe" +2
-  Abort "Mevcut kurulum okunamadi."
-  WriteUninstaller "$INSTDIR\Uninstall.exe"
-shortcuts:
   CreateDirectory "$SMPROGRAMS\ERVA Software Tools"
   CreateShortcut "$SMPROGRAMS\ERVA Software Tools\${APP}.lnk" "$INSTDIR\${APP}.exe" "" "$INSTDIR\branding\app.ico"
   CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\${APP}.exe" "" "$INSTDIR\branding\app.ico"

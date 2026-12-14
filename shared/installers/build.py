@@ -1,5 +1,5 @@
 """Build installers from exact verified portable archives."""
-import os,sys,json,shutil,subprocess,tempfile
+import os,sys,json,shutil,subprocess,tempfile,hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from erva_update import extract,marker
@@ -15,7 +15,8 @@ def build(app,ver,archive,out):
         if sys.platform=="win32":
             nsis=shutil.which("makensis") or str(Path(os.environ["ProgramFiles(x86)"])/"NSIS"/"makensis.exe")
             target=out/f"{app}-{ver}-Windows-Setup.exe"
-            run(nsis,f"/DAPP={app}",f"/DVER={ver}",f"/DOUT={target}",f"/DPAYLOAD={root}",HERE/"windows.nsi")
+            from erva_update import hash_file
+            run(nsis,f"/DAPP={app}",f"/DVER={ver}",f"/DOUT={target}",f"/DPAYLOAD={root}",f"/DARCHIVE={archive}",f"/DDIGEST={hash_file(archive)}",HERE/"windows.nsi")
             run(target,"/S")
             installed=Path(os.environ["LOCALAPPDATA"])/"Programs"/"ERVA Software Tools"/app
             assert marker(installed)["version"]==ver
@@ -23,6 +24,12 @@ def build(app,ver,archive,out):
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER,r"Software\Microsoft\Windows\CurrentVersion\Uninstall"+"\\"+app) as k:
                 assert winreg.QueryValueEx(k,"InstallLocation")[0]==str(installed)
             assert (installed/"Uninstall.exe").is_file()
+            assert (installed/"branding"/"app.ico").is_file()
+            # A real second installation upgrades an older marked version and preserves data.
+            mp=installed/".erva-install.json";m=json.loads(mp.read_text());m["version"]="0.0.1";mp.write_text(json.dumps(m))
+            (installed/"user-test.txt").write_text("keep")
+            run(target,"/S");assert marker(installed)["version"]==ver;assert (installed/"user-test.txt").read_text()=="keep"
+            (installed/"user-test.txt").unlink()
             run(installed/"Uninstall.exe","/S")
             return
         meta=d/"setup-meta.json";meta.write_text(json.dumps({"app":app,"version":ver,"archive":archive.name}),encoding="utf-8")
