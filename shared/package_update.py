@@ -26,6 +26,9 @@ def prepare(app, name, version):
     managed=sorted({p.name for p in app.iterdir()}|{MARKER,"README.md"})
     marker_path(app).write_text(json.dumps({"app":name,"version":version,"system":system(),"arch":arch(),"managed":managed},ensure_ascii=False),encoding="utf-8")
     if sys.platform=="darwin":
+        import plistlib
+        plist=app/"Contents"/"Info.plist"
+        info=plistlib.loads(plist.read_bytes());info["CFBundleShortVersionString"]=version;info["CFBundleVersion"]=version;plist.write_bytes(plistlib.dumps(info))
         subprocess.run(["codesign","--force","--deep","--sign","-",str(app)],check=True)
 
 def verify_archive(archive,name):
@@ -51,4 +54,8 @@ def verify_archive(archive,name):
         assert marker(old)["version"]==info["version"]
         assert (tmp/(old.name+".erva-backup-0.0.1")).is_dir()
         if sys.platform!="darwin":assert (old/"personal.txt").read_text()=="keep me"
-    print("Verified archive and real updater install:",archive.name)
+        output=tmp/"version.json"
+        cmd=[str(app_exe(root,name)),"--version-file",str(output)]
+        subprocess.run(cmd,check=True,timeout=120)
+        assert json.loads(output.read_text(encoding="utf-8"))=={"app":name,"version":info["version"]}, "Packaged executable version mismatch"
+    print("Verified archive, version and real updater install:",archive.name)

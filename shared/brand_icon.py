@@ -35,4 +35,20 @@ def create(app,directory):
     im.save(directory/"app.ico",sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])
     im.save(directory/"app.icns")
     return directory/("app.ico" if sys.platform=="win32" else "app.icns" if sys.platform=="darwin" else "app.png")
-if __name__=="__main__":print(create(sys.argv[1],sys.argv[2]))
+def version_resource(app,ver,directory):
+    v=tuple(map(int,ver.split(".")))+(0,)
+    p=Path(directory)/"version.txt"
+    content=f"""VSVersionInfo(
+  ffi=FixedFileInfo(filevers={v}, prodvers={v}, mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0,0)),
+  kids=[StringFileInfo([StringTable('040904B0', [
+    StringStruct('CompanyName', 'ERVA Software Tools - Faruk KILINÇ'),
+    StringStruct('FileDescription', {app!r}), StringStruct('FileVersion', {ver!r}),
+    StringStruct('InternalName', {app!r}), StringStruct('OriginalFilename', {app+'.exe'!r}),
+    StringStruct('ProductName', {app!r}), StringStruct('ProductVersion', {ver!r})
+  ])]), VarFileInfo([VarStruct('Translation', [1033,1200])])]
+)"""
+    p.write_text(content,encoding="utf-8")
+if __name__=="__main__":
+    print(create(sys.argv[1],sys.argv[2]))
+    if len(sys.argv)>3:version_resource(sys.argv[1],sys.argv[3],sys.argv[2])
+
