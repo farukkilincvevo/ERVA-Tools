@@ -26,7 +26,12 @@ Python 3.12, requirements.txt bağımlılıkları.
 Paketli uygulama başlangıçta ve saatlik sessiz ERVA güncelleme denetimi kullanır. Üretim sunucularının her yetki/ağ koşulunda doğrulama yapıldığı iddia edilmez.
 
 <!-- ERVA-INSTALL-START -->
-## Kurulum
+## Kurulum dosyaları
 
-Resmî Windows Setup, macOS DMG, Linux DEB/RUN paketleri test edilince doğrudan bağlantılar eklenir.
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+
+Sürüm: 1.0.0. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaServer-v1.0.0).
+
 <!-- ERVA-INSTALL-END -->
