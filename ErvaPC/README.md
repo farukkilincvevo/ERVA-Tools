@@ -1,4 +1,4 @@
-# ErvaPC 1.0.1
+# ErvaPC 1.0.2
 
 ![ErvaPC gerçek masaüstü arayüzü](../screenshots/ErvaPC.png)
 
@@ -7,9 +7,9 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-Linux-Setup.run) |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.2/ErvaPC-1.0.2-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.2/ErvaPC-1.0.2-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.2/ErvaPC-1.0.2-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.2/ErvaPC-1.0.2-Linux-Setup.run) |
 
-Sürüm: 1.0.1. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaPC-v1.0.1).
+Sürüm: 1.0.2. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaPC-v1.0.2).
 
 <!-- ERVA-INSTALL-END -->
 
