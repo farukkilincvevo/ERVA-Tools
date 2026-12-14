@@ -9,7 +9,10 @@ app,ver=sys.argv[1:3]
 def cmd(*args):return subprocess.check_output(args,text=True)
 assets={a["name"]:a["url"] for a in json.loads(cmd("gh","release","view",f"{app}-v{ver}","--json","assets"))["assets"]}
 names=[f"{app}-{ver}-Windows.zip",f"{app}-{ver}-macOS.tar.gz",f"{app}-{ver}-Linux.tar.gz"]
-row=f"| **{app} {ver}** | "+" | ".join(f"[İndir]({assets[n]})" for n in names)+" |"
+setup=[f"{app}-{ver}-Windows-Setup.exe",f"{app}-{ver}-macOS.dmg",f"{app}-{ver}-Linux-amd64.deb",f"{app}-{ver}-Linux-Setup.run"]
+def install_link(name,label):
+    return f"[{label}]({assets[name]})" if name in assets else ""
+row=f"| **{app} {ver}** | "+(install_link(setup[0],"Kurulum EXE") or "Kurulum hazırlanıyor")+" | "+(install_link(setup[1],"DMG") or "Kurulum hazırlanıyor")+" | "+(" · ".join(x for x in (install_link(setup[2],"DEB"),install_link(setup[3],"RUN")) if x) or "Kurulum hazırlanıyor")+" |"
 for attempt in range(5):
     cmd("git","fetch","origin","main");cmd("git","reset","--hard","origin/main")
     p=Path("README.md");s=p.read_text()
