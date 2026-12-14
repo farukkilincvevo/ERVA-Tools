@@ -33,7 +33,11 @@ Sürümün tek tanımı: \`transfer_core.VERSION\`. Normal dağıtımlarda ortak
 <!-- ERVA-INSTALL-START -->
 ## Kurulum dosyaları
 
-Windows Setup EXE, macOS DMG ve Linux DEB/RUN dosyaları, platform kurulum testleri ve yayın tamamlandıktan sonra burada otomatik listelenecektir.
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+
+Sürüm: 1.0.0. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaTransfer-v1.0.0).
 
 <!-- ERVA-INSTALL-END -->
 
