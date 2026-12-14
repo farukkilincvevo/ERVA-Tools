@@ -17,7 +17,7 @@ Normal kurulum paketleri aşağıdadır. Windows: Setup EXE (masaüstü ve Başl
 | **ErvaExcel 1.0.3** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaOCR 1.0.2** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.2/ErvaOCR-1.0.2-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.2/ErvaOCR-1.0.2-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.2/ErvaOCR-1.0.2-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.2/ErvaOCR-1.0.2-Linux-Setup.run) |
 | **ErvaFatura 1.0.2** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
-| **ErvaPC 1.0.2** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.2/ErvaPC-1.0.2-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.2/ErvaPC-1.0.2-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.2/ErvaPC-1.0.2-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.2/ErvaPC-1.0.2-Linux-Setup.run) |
+| **ErvaPC 1.0.3** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaBackup 1.0.2** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.2/ErvaBackup-1.0.2-Windows-Setup.exe) | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaDownload 1.0.3** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-Windows-Setup.exe) | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 
