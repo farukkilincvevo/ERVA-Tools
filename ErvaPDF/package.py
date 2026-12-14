@@ -7,7 +7,7 @@ from package_update import prepare, verify_archive
 HERE=Path(__file__).resolve().parent
 dist=HERE/"dist"
 out=HERE/"packages"; out.mkdir(exist_ok=True)
-version="1.0.5"
+version="1.0.6"
 if sys.platform=="win32":
     app=dist/"ErvaPDF"
     assert (app/"ErvaPDF.exe").is_file(), "Windows executable missing"

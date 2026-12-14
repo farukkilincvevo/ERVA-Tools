@@ -29,12 +29,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
       - run: python -m pip install -r requirements.txt pyinstaller
       - run: python -m unittest discover -s ../shared -p 'test_*.py' -v
-      - run: python ../shared/brand_icon.py ErvaPDF branding
+      - run: python ../shared/brand_icon.py ErvaPDF branding 1.0.6
       - run: python -m unittest -v
       - run: python -m compileall -q ervapdf.py pdf_core.py
       - if: runner.os == 'Linux'
         run: xvfb-run -a python ervapdf.py --smoke
-      - run: python -m PyInstaller --noconfirm --windowed --icon branding/app.png --name ErvaPDF --paths ../shared --collect-all pypdfium2 --collect-all pypdfium2_raw ervapdf.py
+      - run: python -m PyInstaller --noconfirm --windowed --icon branding/app.png --version-file branding/version.txt --name ErvaPDF --paths ../shared --collect-all pypdfium2 --collect-all pypdfium2_raw ervapdf.py
       - if: runner.os == 'Linux'
         run: xvfb-run -a ./dist/ErvaPDF/ErvaPDF --smoke
       - run: python package.py
@@ -63,8 +63,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view ErvaPDF-v1.0.5 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create ErvaPDF-v1.0.5 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaPDF 1.0.5" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
+          if ! gh release view ErvaPDF-v1.0.6 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaPDF-v1.0.6 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaPDF 1.0.6" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
           fi
       - name: Publish verified download links
         env:
@@ -72,4 +72,4 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python shared/publish_links.py ErvaPDF 1.0.5
+          python shared/publish_links.py ErvaPDF 1.0.6

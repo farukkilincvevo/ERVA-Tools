@@ -18,7 +18,7 @@ from weasyprint import HTML, CSS, default_url_fetcher
 import pypdfium2 as pdfium
 from PIL import ImageTk
 
-VERSION = '1.0.4'
+VERSION = '1.0.5'
 LIMIT = 32 * 1024 * 1024
 MAX_ITEMS = 250
 XSL = 'http://www.w3.org/1999/XSL/Transform'
@@ -135,7 +135,7 @@ class App(tk.Tk):
             messagebox.showwarning("ErvaBelge","İşlem bitmeden kapatmayın.");return
         self.destroy()
     def __init__(self):
-        super().__init__(); attach_footer(self); self.protocol('WM_DELETE_WINDOW',self.safe_close)
+        super().__init__(); attach_footer(self,VERSION); self.protocol('WM_DELETE_WINDOW',self.safe_close)
         self.title('ErvaBelge | ERVA Tools'); self.geometry('1240x790'); self.minsize(950,650); self.configure(bg='#F0F6F7')
         self.docs=[]; self.current=None; self.pdf=None; self.page=0; self.zoom=1.0; self.busy=False; self.jobs=Queue()
         white='#FFFFFF'; ink='#17333D'; muted='#617882'; teal='#007F82'; line='#DCE8E9'; soft='#E3F5F2'
@@ -156,7 +156,7 @@ class App(tk.Tk):
         brand=tk.Frame(head,bg=white); brand.pack(side='left')
         label(brand,'ERVA  /  TOOLS',teal,size=9,bold=True).pack(anchor='w')
         label(brand,'ErvaBelge',size=23,bold=True).pack(anchor='w')
-        label(head,'XML / PDF belge merkezi  ·  v1.0.2',muted,size=11).pack(side='left',padx=25)
+        label(head,'XML / PDF belge merkezi  ·  v'+VERSION,muted,size=11).pack(side='left',padx=25)
         label(head,'●  Çevrimdışı',teal,size=10,bold=True).pack(side='right')
         body=tk.Frame(self,bg='#F0F6F7'); body.pack(fill='both',expand=True,padx=18,pady=16)
         sidebar=tk.Frame(body,bg=white,padx=13,pady=15,highlightbackground=line,highlightthickness=1,width=200); sidebar.pack(side='left',fill='y',padx=(0,14)); sidebar.pack_propagate(False)

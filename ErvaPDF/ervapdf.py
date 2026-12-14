@@ -36,7 +36,7 @@ def label(parent,text,fg=INK,bg=WHITE,size=10,bold=False,**kw):
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); attach_footer(self); self.title("ErvaPDF | ERVA Tools"); self.geometry("1280x810"); self.minsize(1020,740); self.configure(bg=BG)
+        super().__init__(); attach_footer(self,core.VERSION); self.title("ErvaPDF | ERVA Tools"); self.geometry("1280x810"); self.minsize(1020,740); self.configure(bg=BG)
         self.paths=[]; self.op="merge"; self.page=0; self.zoom=1.; self.doc=None; self.selected_path=None; self.busy=False; self.queue=Queue(); self.nav={}
         self.password=tk.StringVar(); self.new_password=tk.StringVar(); self.pages=tk.StringVar(); self.rotation=tk.StringVar(value="90"); self.dpi=tk.StringVar(value="150"); self.fmt=tk.StringVar(value="PNG"); self.watermark=tk.StringVar(value="ÖRNEK"); self.status=tk.StringVar(value="Hazır · Dosyalarınız cihazınızda kalır.")
         self.titlevar=tk.StringVar(); self.descvar=tk.StringVar(); self.count=tk.StringVar(value="0 dosya"); self.pageno=tk.StringVar(value="Önizleme yok")
