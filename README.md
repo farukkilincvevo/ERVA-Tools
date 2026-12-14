@@ -54,7 +54,7 @@ Yukarıdaki kurulum dosyalarını kullanın; taşınabilir arşivler yalnız ist
 | [ErvaPC](ErvaPC/) | Sistem monitörü, disk alanı analizi, kontrollü hızlı/tam temizlik | Yayında v1.0.3 |
 | [ErvaBackup](ErvaBackup/) | Sürümlü yedekleme, doğrulama ve güvenli geri yükleme | Yayında v1.0.2 |
 | [ErvaDownload](ErvaDownload/) | HTTP/HTTPS indirme yöneticisi, gömülü uzantılar ve arka plan | Yayında v1.0.3 |
-| ErvaTransfer | Şifreli, onaylı yerel ağ dosya/klasör aktarımı | Geliştiriliyor · v1.0.0 |
+| [ErvaTransfer](ErvaTransfer/) | Şifreli, onaylı yerel ağ dosya/klasör aktarımı | Yayında v1.0.0 |
 | ErvaArsiv | Belge arşivi | Planlandı |
 | ErvaServer | Sunucu yönetimi | Planlandı |
 | ErvaTools-Manager | Uygulama yöneticisi | Planlandı |
