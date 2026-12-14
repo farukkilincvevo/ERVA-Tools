@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
 from package_update import prepare, verify_archive
 from backup_core import VERSION
 root=Path(__file__).resolve().parent
-subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--name","ErvaBackup","--paths","../shared","ervabackup.py"],cwd=root,check=True)
+subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--icon","branding/app.png","--name","ErvaBackup","--paths","../shared","ervabackup.py"],cwd=root,check=True)
 dist=root/"dist";out=root/"packages";out.mkdir(exist_ok=True);osname=platform.system()
 app=dist/("ErvaBackup.app" if osname=="Darwin" else "ErvaBackup")
 exe=app/("Contents/MacOS/ErvaBackup" if osname=="Darwin" else "ErvaBackup.exe" if osname=="Windows" else "ErvaBackup")

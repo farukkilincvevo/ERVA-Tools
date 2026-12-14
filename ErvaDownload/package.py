@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
 from package_update import prepare, verify_archive
 from download_core import VERSION
 root=Path(__file__).resolve().parent
-subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--name","ErvaDownload","--paths","../shared","ervadownload.py"],cwd=root,check=True)
+subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--icon","branding/app.png","--name","ErvaDownload","--paths","../shared","ervadownload.py"],cwd=root,check=True)
 dist=root/"dist";out=root/"packages";out.mkdir(exist_ok=True);osname=platform.system()
 app=dist/("ErvaDownload.app" if osname=="Darwin" else "ErvaDownload")
 exe=app/("Contents/MacOS/ErvaDownload" if osname=="Darwin" else "ErvaDownload.exe" if osname=="Windows" else "ErvaDownload")
@@ -13,6 +13,8 @@ assert exe.is_file()
 import shutil,tempfile
 ext=app/"Contents/Resources/extension" if osname=="Darwin" else app/"extension"
 shutil.copytree(root/"extension",ext,dirs_exist_ok=True,ignore=shutil.ignore_patterns("__pycache__","*.py"))
+for kind in ("chromium","firefox"):
+    shutil.copy2(root/"branding/app.png",ext/kind/"icon.png")
 with tempfile.TemporaryDirectory(prefix="erva-browser-host-") as td:
     t=Path(td)
     subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--onefile","--console","--name","ErvaBrowserHost","--distpath",str(t/"dist"),"--workpath",str(t/"build"),"--specpath",str(t),"native_host.py"],cwd=root,check=True)

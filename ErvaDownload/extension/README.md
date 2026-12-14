@@ -1,4 +1,4 @@
-# ErvaDownload tarayıcı entegrasyonu 1.0.1
+# ErvaDownload tarayıcı entegrasyonu 1.0.2
 
 **ERVA Software Tools - Faruk KILINÇ**
 

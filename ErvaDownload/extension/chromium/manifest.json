@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ErvaDownload",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Send selected HTTP(S) download links to ErvaDownload. ERVA Software Tools - Faruk KILINÇ",
   "permissions": [
     "contextMenus",
@@ -12,11 +12,17 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "ErvaDownload"
+    "default_title": "ErvaDownload",
+    "default_icon": {
+      "128": "icon.png"
+    }
   },
   "author": "Faruk KILINÇ",
   "background": {
     "service_worker": "background.js"
   },
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgML5G/ZGNZu5FNj7IrymTD/HvX3Pc1fynaRHAVsZuU2S6BydpqLtmOEQ8FNVvHETFXyTltUCQaawfHg4zIO8wcHfMXVikPo3/utA7W6CPUNPBedwOJfZ+A30CF1kEJ83tXaxnyfgFdff4nFUFycfOEZj2I+D0JttevNLoZFJKTVsXk7PRxkrVE74LeC7y2fInrFaib/IIlNASpGn17KBjzL0xxMN5uPscBMlJ2ROj/luEi39dpNevWi+ch1rReum4N9f0/eRfzHft1wg2FZ1vKafF5TWbsowcgZ0g9FGLLnQmME91dp9pKF2uMD/N6q5YUXf9D+3oL20lMPPVn7kAwIDAQAB"
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgML5G/ZGNZu5FNj7IrymTD/HvX3Pc1fynaRHAVsZuU2S6BydpqLtmOEQ8FNVvHETFXyTltUCQaawfHg4zIO8wcHfMXVikPo3/utA7W6CPUNPBedwOJfZ+A30CF1kEJ83tXaxnyfgFdff4nFUFycfOEZj2I+D0JttevNLoZFJKTVsXk7PRxkrVE74LeC7y2fInrFaib/IIlNASpGn17KBjzL0xxMN5uPscBMlJ2ROj/luEi39dpNevWi+ch1rReum4N9f0/eRfzHft1wg2FZ1vKafF5TWbsowcgZ0g9FGLLnQmME91dp9pKF2uMD/N6q5YUXf9D+3oL20lMPPVn7kAwIDAQAB",
+  "icons": {
+    "128": "icon.png"
+  }
 }

@@ -28,7 +28,7 @@ class App(tk.Tk):
         self.title("ErvaDownload | İndirme merkezi");self.geometry("1250x790");self.minsize(960,650);self.configure(bg="#edf5f5")
         self.temp=tempfile.TemporaryDirectory() if smoke else None
         self.cfg=Path(self.temp.name) if smoke else core.config_dir()
-        self.smoke=smoke;self.events=Queue(maxsize=1000);self.speeds={};self.bridge=None;self.closing=False;self.tray=None;self.quit_requested=False
+        self.smoke=smoke;self.events=Queue(maxsize=1000);self.speeds={};self.bridge=None;self.closing=False;self.tray=None;self.quit_requested=False;self.hidden=False;self.pending_update=False
         try:self.settings=json.loads((self.cfg/"settings.json").read_text(encoding="utf-8"))
         except (OSError,ValueError):self.settings={}
         default=Path.home()/"Downloads";default=default if default.is_dir() else Path.home()
@@ -98,6 +98,7 @@ class App(tk.Tk):
         # Acknowledge only after the queue entry is durably saved.
         self.manager.add(url,self.current_folder)
     def restore_window(self):
+        self.hidden=False
         self.deiconify();self.lift();self.focus_force()
     def tray_start(self):
         if self.tray or sys.platform!="win32":return
@@ -152,6 +153,8 @@ class App(tk.Tk):
         if active:self.toggle_bridge()
         self.token.set(secrets.token_urlsafe(32));self.save_settings()
         if active:self.enable_bridge()
+    def on_update_ready(self):
+        self.pending_update=True
     def poll(self):
         try:
             while True:
@@ -159,6 +162,8 @@ class App(tk.Tk):
                 if action=="show":self.restore_window()
                 elif action=="quit":self.quit_app()
         except Empty:pass
+        if self.pending_update and self.hidden and self.manager.idle() and not any(j["status"]=="queued" for j in self.manager.list()):
+            self.restart_after_update=True;self.quit_app()
         self.manager.pump()
         current=set(self.tree.get_children());jobs=self.manager.list()
         for j in jobs:
@@ -179,6 +184,7 @@ class App(tk.Tk):
         if self.tray:self.withdraw()
         else:self.iconify()
         self.status.set("Arka planda çalışıyor. Tamamen çık seçeneğiyle kapatabilirsiniz.")
+        self.hidden=True
     def quit_app(self):
         if not self.closing:
             self.closing=True;self.manager.shutdown()
