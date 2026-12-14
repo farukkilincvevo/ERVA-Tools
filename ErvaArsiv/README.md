@@ -51,7 +51,11 @@ Normal frozen uygulamalar sessiz resmî GitHub sürüm denetimini açılışta v
 <!-- ERVA-INSTALL-START -->
 ## Kurulum dosyaları
 
-Windows Setup EXE, macOS DMG, Linux DEB/RUN gerçek yayınları doğrulandıktan sonra bu tabloya eklenir.
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+
+Sürüm: 1.0.0. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaArsiv-v1.0.0).
 
 <!-- ERVA-INSTALL-END -->
 
