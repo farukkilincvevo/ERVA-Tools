@@ -53,7 +53,7 @@ Normal frozen uygulamalar sessiz resmî GitHub sürüm denetimini açılışta v
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaArsiv-v1.0.0/ErvaArsiv-1.0.0-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaArsiv-v1.0.0/ErvaArsiv-1.0.0-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaArsiv-v1.0.0/ErvaArsiv-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaArsiv-v1.0.0/ErvaArsiv-1.0.0-Linux-Setup.run) |
 
 Sürüm: 1.0.0. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaArsiv-v1.0.0).
 
