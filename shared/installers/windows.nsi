@@ -3,6 +3,12 @@ Unicode true
 !define MUI_ICON "${PAYLOAD}\branding\app.ico"
 !define MUI_UNICON "${PAYLOAD}\branding\app.ico"
 Name "${APP} ${VER}"
+VIProductVersion "${VER}.0"
+VIAddVersionKey /LANG=1055 "ProductName" "${APP}"
+VIAddVersionKey /LANG=1055 "FileVersion" "${VER}"
+VIAddVersionKey /LANG=1055 "ProductVersion" "${VER}"
+VIAddVersionKey /LANG=1055 "CompanyName" "ERVA Software Tools - Faruk KILINÇ"
+VIAddVersionKey /LANG=1055 "FileDescription" "${APP} Kurulum"
 OutFile "${OUT}"
 InstallDir "$LOCALAPPDATA\Programs\ERVA Software Tools\${APP}"
 RequestExecutionLevel user
@@ -20,9 +26,13 @@ Section "Install"
   SetOutPath "$PLUGINSDIR"
   File /oname=payload.zip "${ARCHIVE}"
   File /oname=ErvaSetupHelper.exe "${PAYLOAD}\ErvaUpdater.exe"
-  ExecWait '"$PLUGINSDIR\ErvaSetupHelper.exe" --install "$INSTDIR" "$PLUGINSDIR\payload.zip" ${DIGEST} ${APP} ${VER}' $0
-  StrCmp $0 "0" +2
-  Abort "Kurulum basarisiz. Uygulamayi tamamen kapatip tekrar deneyin."
+  nsExec::ExecToLog '"$PLUGINSDIR\ErvaSetupHelper.exe" --install "$INSTDIR" "$PLUGINSDIR\payload.zip" ${DIGEST} ${APP} ${VER}'
+  Pop $0
+  StrCmp $0 "0" installed
+  DetailPrint "Kurulum yardimcisi sonuc kodu: $0"
+  DetailPrint "Hata kaydi: $LOCALAPPDATA\ERVA Software Tools\install-logs\${APP}.log"
+  Abort "Kurulum tamamlanamadi. Ayrintilar ve hata kaydi asagidadir."
+installed:
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "DisplayVersion" "${VER}"

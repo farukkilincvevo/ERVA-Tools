@@ -2,7 +2,7 @@
 import os,sys,json,shutil,subprocess,tempfile,hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from erva_update import extract,marker
+from erva_update import extract,marker,hash_file,app_exe
 HERE=Path(__file__).resolve().parent
 def run(*a,**kw):subprocess.run(list(map(str,a)),check=True,**kw)
 def build(app,ver,archive,out):
@@ -17,8 +17,10 @@ def build(app,ver,archive,out):
             target=out/f"{app}-{ver}-Windows-Setup.exe"
             from erva_update import hash_file
             run(nsis,f"/DAPP={app}",f"/DVER={ver}",f"/DOUT={target}",f"/DPAYLOAD={root}",f"/DARCHIVE={archive}",f"/DDIGEST={hash_file(archive)}",HERE/"windows.nsi")
-            run(target,"/S")
             installed=Path(os.environ["LOCALAPPDATA"])/"Programs"/"ERVA Software Tools"/app
+            # Real setup into an already-created empty directory (common on PCs).
+            installed.mkdir(parents=True,exist_ok=True)
+            run(target,"/S")
             assert marker(installed)["version"]==ver
             import winreg
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER,r"Software\Microsoft\Windows\CurrentVersion\Uninstall"+"\\"+app) as k:
@@ -29,10 +31,16 @@ def build(app,ver,archive,out):
             mp=installed/".erva-install.json";m=json.loads(mp.read_text());m["version"]="0.0.1";mp.write_text(json.dumps(m))
             (installed/"user-test.txt").write_text("keep")
             run(target,"/S");assert marker(installed)["version"]==ver;assert (installed/"user-test.txt").read_text()=="keep"
+            # Repair a partially removed installation without deleting documents.
+            mp.unlink();run(target,"/S");assert marker(installed)["version"]==ver;assert (installed/"user-test.txt").read_text()=="keep"
+            run(target,"/S");assert marker(installed)["version"]==ver
+            output=d/"version-check.json";run(app_exe(installed,app),"--version-file",output,timeout=90)
+            assert json.loads(output.read_text(encoding="utf-8"))=={"app":app,"version":ver}
+            run(app_exe(installed,app),"--smoke",timeout=180)
             (installed/"user-test.txt").unlink()
             run(installed/"Uninstall.exe","/S")
             return
-        meta=d/"setup-meta.json";meta.write_text(json.dumps({"app":app,"version":ver,"archive":archive.name}),encoding="utf-8")
+        meta=d/"setup-meta.json";meta.write_text(json.dumps({"app":app,"version":ver,"archive":archive.name,"digest":hash_file(archive)}),encoding="utf-8")
         cmd=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--onefile","--name",app+"-Setup","--paths",str(HERE.parent),"--add-data",str(archive)+":.","--add-data",str(meta)+":.","--distpath",str(d/"dist"),"--workpath",str(d/"build"),"--specpath",str(d)]
         if sys.platform=="darwin":cmd+=["--windowed","--icon",str(icon)]
         run(*cmd,HERE/"setup_app.py")

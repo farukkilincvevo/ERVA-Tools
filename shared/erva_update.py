@@ -213,7 +213,7 @@ def apply_update(root,archive,digest,target_version):
             # macOS bundle contents are sealed; unknown items remain in backup.
             if system()=="macOS":continue
             dst=new/p.name
-            if dst.exists() or dst.is_symlink():raise ValueError("User file conflicts with update: "+p.name)
+            if dst.exists() or dst.is_symlink():continue  # retained in the complete recovery backup
             if p.is_symlink():dst.symlink_to(os.readlink(p),target_is_directory=p.is_dir())
             elif p.is_dir():shutil.copytree(p,dst,symlinks=True)
             else:shutil.copy2(p,dst)
@@ -239,11 +239,13 @@ def folder_for(root):
     p=cache_root()/hashlib.sha256(os.path.normcase(str(root.resolve())).encode()).hexdigest()
     p.mkdir(parents=True,exist_ok=True);return p
 
-def attach_footer(app):
+def attach_footer(app,current=None):
     import tkinter as tk
     bar=tk.Frame(app,bg="#e5f1f0",height=28);bar.pack(side="bottom",fill="x");bar.pack_propagate(False)
     tk.Label(bar,text=BRAND,bg="#e5f1f0",fg="#245c60",font=("TkDefaultFont",9,"bold")).pack(side="left",padx=12)
     app.update_status=tk.StringVar(value="")
+    if current:
+        tk.Label(bar,text="v"+current,bg="#e5f1f0",fg="#245c60",font=("TkDefaultFont",9,"bold")).pack(side="right",padx=12)
     try:
         root=installation();base=root/"Contents"/"Resources" if system()=="macOS" else root
         path=base/"branding"/"app.png"
@@ -254,6 +256,8 @@ def attach_footer(app):
 
 def run_app(factory,name,current):
     """No updater on source runs or smoke tests. Never interrupt document work."""
+    if "--version-file" in sys.argv:
+        p=Path(sys.argv[sys.argv.index("--version-file")+1]);p.write_text(json.dumps({"app":name,"version":current}),encoding="utf-8");return
     if not getattr(sys,"frozen",False):
         factory().mainloop();return
     root=installation()
@@ -327,25 +331,59 @@ def run_app(factory,name,current):
     finally:lock.close()
 
 def setup_install(root,archive,digest,name,target):
+    """Install/repair atomically, including an empty or interrupted old install."""
     root=Path(root).absolute();archive=Path(archive)
-    if name not in APPS or root.is_symlink():raise ValueError("Invalid install target")
+    expected=name+".app" if system()=="macOS" else name
+    if name not in APPS or root.name!=expected or root.is_symlink():
+        raise ValueError("Invalid install target")
+    version(target)
     if hash_file(archive)!=digest:raise ValueError("Installer checksum mismatch")
     root.parent.mkdir(parents=True,exist_ok=True)
     lock=Lock(root)
-    if not lock.acquire(5):raise RuntimeError("Close the application before installation")
+    if not lock.acquire(15):raise RuntimeError("Application is running. Close it completely and retry.")
     try:
+        old=None
         if root.exists():
-            info=marker(root)
-            if info["app"]!=name:raise ValueError("Wrong application at destination")
-            if version(target)>version(info["version"]):apply_update(root,archive,digest,target)
-        else:
-            with tempfile.TemporaryDirectory(prefix=".erva-install-",dir=root.parent) as tmp:
-                staged=extract(archive,Path(tmp),name)
-                info=marker(staged)
-                if info["app"]!=name or info["version"]!=target:raise ValueError("Invalid installer payload")
-                staged.rename(root)
+            if not root.is_dir():raise ValueError("Installation path is not a directory")
+            try:old=marker(root)
+            except (OSError,ValueError,KeyError,TypeError):pass
+            if old and old["app"]!=name:raise ValueError("Wrong application at destination")
+            if old and version(old["version"])>version(target):return old
+        with tempfile.TemporaryDirectory(prefix=".erva-install-",dir=root.parent) as tmp:
+            staged=extract(archive,Path(tmp),name)
+            info=marker(staged)
+            if info["app"]!=name or info["version"]!=target or not helper_path(staged).is_file():
+                raise ValueError("Invalid installer payload")
+            backup=None
+            if root.exists():
+                # Preserve all previous content in a separate recovery folder.
+                # Non-conflicting user files are also copied into the new install.
+                managed=set(old["managed"] if old else ())|set(info["managed"])
+                if system()!="macOS":
+                    for item in root.iterdir():
+                        if item.name in managed:continue
+                        dst=staged/item.name
+                        if dst.exists() or dst.is_symlink():continue
+                        if item.is_symlink():continue
+                        if item.is_dir():shutil.copytree(item,dst,symlinks=True)
+                        elif item.is_file():shutil.copy2(item,dst)
+                backup=root.with_name(root.name+".erva-recovery-"+str(time.time_ns()))
+                for attempt in range(12):
+                    try:root.rename(backup);break
+                    except PermissionError:
+                        if attempt==11:raise
+                        time.sleep(1)
+            try:staged.rename(root)
+            except BaseException:
+                if backup:backup.rename(root)
+                raise
         return marker(root)
     finally:lock.close()
+
+def install_log_path(name):
+    if name not in APPS:raise ValueError("Invalid app")
+    p=cache_root().parent/"install-logs";p.mkdir(parents=True,exist_ok=True)
+    return p/(name+".log")
 
 def update_registry(root):
     if os.name!="nt":return
@@ -360,7 +398,18 @@ def update_registry(root):
 
 def main():
     if len(sys.argv)==7 and sys.argv[1]=="--install":
-        root=Path(sys.argv[2]);setup_install(root,*sys.argv[3:]);update_registry(root);return
+        root=Path(sys.argv[2]);name=sys.argv[5]
+        try:
+            info=setup_install(root,*sys.argv[3:]);update_registry(root)
+            install_log_path(name).write_text("OK "+info["version"],encoding="utf-8")
+            print("Installed "+info["version"],flush=True)
+        except Exception as exc:
+            import traceback
+            message=type(exc).__name__+": "+str(exc)
+            try:install_log_path(name).write_text(message+"\n"+traceback.format_exc(),encoding="utf-8")
+            except OSError:pass
+            print(message,flush=True);raise SystemExit(1)
+        return
     if sys.argv[1:]==["--self-test"]:
         assert version("1.2.3")>(1,2,2);return
     if len(sys.argv)!=6 or sys.argv[1] not in ("--apply","--apply-restart"):raise SystemExit(2)

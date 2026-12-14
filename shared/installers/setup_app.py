@@ -3,7 +3,7 @@ import json,os,sys,shutil,subprocess,tempfile,threading
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk,messagebox
-from erva_update import extract,marker,app_exe,Lock,version
+from erva_update import marker,app_exe,setup_install,hash_file
 
 BASE=Path(getattr(sys,"_MEIPASS",Path(__file__).parent))
 META=json.loads((BASE/"setup-meta.json").read_text(encoding="utf-8"))
@@ -27,29 +27,9 @@ def desktop_entry(root,home):
         dest=desktop/p.name
         if not dest.exists():shutil.copy2(p,dest)
 def install(home):
-    root=location(home);root.parent.mkdir(parents=True,exist_ok=True)
-    if root.is_symlink():raise ValueError("Kurulum yolu bağlantı olamaz.")
-    lock=Lock(root)
-    if not lock.acquire(2):raise RuntimeError("Uygulamayı kapatıp tekrar deneyin.")
-    try:
-        if root.exists():
-            old=marker(root)
-            if old["app"]!=APP:raise ValueError("Farklı uygulama kurulu.")
-            if version(old["version"])>=version(VER):
-                desktop_entry(root,home);return root
-        with tempfile.TemporaryDirectory(prefix=".erva-setup-",dir=root.parent) as d:
-            p=extract(BASE/META["archive"],Path(d),APP)
-            if marker(p)["version"]!=VER:raise ValueError("Kurulum paketi uyuşmuyor.")
-            previous=None
-            if root.exists():
-                import time
-                previous=root.with_name(root.name+".setup-backup-"+str(time.time_ns()));root.rename(previous)
-            try:p.rename(root)
-            except BaseException:
-                if previous:previous.rename(root)
-                raise
-        desktop_entry(root,home);return root
-    finally:lock.close()
+    root=location(home)
+    setup_install(root,BASE/META["archive"],META["digest"],APP,VER)
+    desktop_entry(root,home);return root
 def main():
     if len(sys.argv)==3 and sys.argv[1]=="--test-install":
         home=Path(sys.argv[2]);home.mkdir(parents=True,exist_ok=True)
