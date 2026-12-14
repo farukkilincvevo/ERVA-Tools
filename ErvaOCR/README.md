@@ -5,7 +5,7 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.3/ErvaOCR-1.0.3-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.3/ErvaOCR-1.0.3-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.3/ErvaOCR-1.0.3-Linux-Setup.run) |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.3/ErvaOCR-1.0.3-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.3/ErvaOCR-1.0.3-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.3/ErvaOCR-1.0.3-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.3/ErvaOCR-1.0.3-Linux-Setup.run) |
 
 Sürüm: 1.0.3. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaOCR-v1.0.3).
 
