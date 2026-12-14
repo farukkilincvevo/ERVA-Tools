@@ -5,7 +5,7 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.1/ErvaFatura-1.0.1-macOS.dmg) | Kurulum hazırlanıyor |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.1/ErvaFatura-1.0.1-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.1/ErvaFatura-1.0.1-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.1/ErvaFatura-1.0.1-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.1/ErvaFatura-1.0.1-Linux-Setup.run) |
 
 Sürüm: 1.0.1. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaFatura-v1.0.1).
 
