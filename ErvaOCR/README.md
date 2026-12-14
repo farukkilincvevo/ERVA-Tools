@@ -5,7 +5,7 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| Kurulum hazırlanıyor | Kurulum hazırlanıyor | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.3/ErvaOCR-1.0.3-Linux-amd64.deb) |
 
 Sürüm: 1.0.3. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaOCR-v1.0.3).
 
