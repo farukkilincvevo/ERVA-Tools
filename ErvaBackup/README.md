@@ -7,7 +7,7 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.1/ErvaBackup-1.0.1-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.1/ErvaBackup-1.0.1-macOS.dmg) | Kurulum hazırlanıyor |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.1/ErvaBackup-1.0.1-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.1/ErvaBackup-1.0.1-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.1/ErvaBackup-1.0.1-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.1/ErvaBackup-1.0.1-Linux-Setup.run) |
 
 Sürüm: 1.0.1. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaBackup-v1.0.1).
 
