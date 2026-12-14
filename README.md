@@ -45,6 +45,8 @@ Yukarıdaki kurulum dosyalarını kullanın; taşınabilir arşivler yalnız ist
 
 [![ErvaArsiv gerçek masaüstü arayüzü](screenshots/ErvaArsiv.png)](ErvaArsiv/)
 
+[![ErvaTools-Manager gerçek arayüzü](screenshots/ErvaTools-Manager.png)](ErvaTools-Manager/)
+
 ## Uygulamalar
 
 | Proje | Amaç | Durum |
@@ -60,7 +62,7 @@ Yukarıdaki kurulum dosyalarını kullanın; taşınabilir arşivler yalnız ist
 | [ErvaTransfer](ErvaTransfer/) | Şifreli, onaylı yerel ağ dosya/klasör aktarımı | Yayında v1.0.0 |
 | [ErvaArsiv](ErvaArsiv/) | Yerel belge arşivleme, etiket, arama ve doğrulanmış yedek | Yayında v1.0.0 |
 | ErvaServer | SSH ve Docker sunucu yönetimi | Geliştiriliyor · v1.0.0 |
-| ErvaTools-Manager | ERVA uygulama merkezi ve sürüm yöneticisi | Geliştiriliyor · v1.0.0 |
+| [ErvaTools-Manager](ErvaTools-Manager/) | ERVA uygulama merkezi ve sürüm yöneticisi | Yayında v1.0.0 |
 
 Kurulum adımları her uygulamanın README dosyasındadır. Uygulamalar bağımsız sürümlenir; yalnız doğrulanmış yayınlar yukarıdaki indirme tablosuna eklenir.
 
