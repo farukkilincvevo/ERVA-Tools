@@ -5,7 +5,7 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.4/ErvaBelge-1.0.4-Windows-Setup.exe) | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 
 Sürüm: 1.0.4. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaBelge-v1.0.4).
 
