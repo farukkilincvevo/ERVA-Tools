@@ -13,7 +13,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-VERSION="1.0.2"
+VERSION="1.0.3"
 CHUNK=256*1024
 MAX_JOBS=1000
 class Paused(Exception):pass

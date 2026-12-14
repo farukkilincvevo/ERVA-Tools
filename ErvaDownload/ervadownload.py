@@ -24,7 +24,7 @@ def human(n):
 
 class App(tk.Tk):
     def __init__(self,smoke=False):
-        super().__init__();attach_footer(self)
+        super().__init__();attach_footer(self,core.VERSION)
         self.title("ErvaDownload | İndirme merkezi");self.geometry("1250x790");self.minsize(960,650);self.configure(bg="#edf5f5")
         self.temp=tempfile.TemporaryDirectory() if smoke else None
         self.cfg=Path(self.temp.name) if smoke else core.config_dir()
@@ -202,6 +202,7 @@ def smoke(screenshot=None):
     a.destroy();a.temp.cleanup()
 if __name__=="__main__":
     if "--smoke" in sys.argv:smoke(sys.argv[sys.argv.index("--screenshot")+1] if "--screenshot" in sys.argv else None)
+    elif "--version-file" in sys.argv:run_app(App,"ErvaDownload",core.VERSION)
     elif "--unregister" in sys.argv:integration.unregister()
     else:
         try:already=integration.command("ping" if "--background" in sys.argv else "show").get("ok")

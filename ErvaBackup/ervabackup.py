@@ -17,7 +17,7 @@ def human(n):
         n/=1024
 class App(tk.Tk):
     def __init__(self,smoke=False):
-        super().__init__();attach_footer(self)
+        super().__init__();attach_footer(self,core.VERSION)
         self.title("ErvaBackup | Yedekleme merkezi");self.geometry("1250x790");self.minsize(960,650);self.configure(bg="#edf5f5")
         self.events=Queue();self.cancel=threading.Event();self.busy=False;self.smoke=smoke;self.cfg={} if smoke else core.load_settings();self.retry=0;self.items=[]
         self.source=tk.StringVar(value=self.cfg.get("source",""));self.dest=tk.StringVar(value=self.cfg.get("destination",""));self.interval=tk.StringVar(value=str(self.cfg.get("hours",0)));self.status=tk.StringVar(value="Kaynak ve hedef klasör seçin.");self.progress=tk.StringVar(value="Henüz işlem yok.")

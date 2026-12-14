@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
 from package_update import prepare, verify_archive
 from download_core import VERSION
 root=Path(__file__).resolve().parent
-subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--icon","branding/app.png","--name","ErvaDownload","--paths","../shared","ervadownload.py"],cwd=root,check=True)
+subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--icon","branding/app.png","--version-file","branding/version.txt","--name","ErvaDownload","--paths","../shared","ervadownload.py"],cwd=root,check=True)
 dist=root/"dist";out=root/"packages";out.mkdir(exist_ok=True);osname=platform.system()
 app=dist/("ErvaDownload.app" if osname=="Darwin" else "ErvaDownload")
 exe=app/("Contents/MacOS/ErvaDownload" if osname=="Darwin" else "ErvaDownload.exe" if osname=="Windows" else "ErvaDownload")

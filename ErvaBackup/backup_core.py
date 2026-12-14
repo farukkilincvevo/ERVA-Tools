@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 from datetime import datetime, timezone
 from contextlib import contextmanager
 
-VERSION="1.0.1"
+VERSION="1.0.2"
 MAX_FILES=200000
 MAX_DIRS=50000
 CHUNK=1024*1024
