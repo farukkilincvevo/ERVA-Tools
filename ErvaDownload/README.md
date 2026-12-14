@@ -1,13 +1,13 @@
-# ErvaDownload 1.0.0 (kaynak)
+# ErvaDownload 1.0.2 (kaynak)
 
 <!-- ERVA-INSTALL-START -->
 ## Kurulum dosyaları
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Linux-Setup.run) |
+| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 
-Sürüm: 1.0.0. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaDownload-v1.0.0).
+Sürüm: 1.0.2. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaDownload-v1.0.2).
 
 <!-- ERVA-INSTALL-END -->
 
