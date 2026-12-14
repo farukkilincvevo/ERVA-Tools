@@ -102,13 +102,9 @@ class App(tk.Tk):
         body.add(center,weight=1)
         self._filters(self._scroll_panel(left,255))
         self._catalog(center)
-        self.detail_window=tk.Toplevel(self)
-        self.detail_window.title("ErvaArsiv | Önizleme ve Belge Bilgileri")
-        self.detail_window.geometry("620x780")
-        self.detail_window.minsize(540,590)
-        self._details(self._scroll_panel(self.detail_window,590))
-        self.detail_window.protocol("WM_DELETE_WINDOW",self.detail_window.withdraw)
-        self.detail_window.withdraw()
+        # Only create a second native window on user request. This avoids
+        # hidden Cocoa/Tk windows during macOS frozen-app startup.
+        self.detail_window=None
 
         bottom=tk.Frame(self,bg=BG)
         bottom.pack(fill="x",padx=24,pady=(0,8))
@@ -261,9 +257,17 @@ class App(tk.Tk):
         if not self.selected:
             messagebox.showinfo("ErvaArsiv","Önce listeden bir belge seçin.")
             return
+        if self.detail_window is None:
+            self.detail_window=tk.Toplevel(self)
+            self.detail_window.title("ErvaArsiv | Önizleme ve Belge Bilgileri")
+            self.detail_window.geometry("620x780")
+            self.detail_window.minsize(540,590)
+            self._details(self._scroll_panel(self.detail_window,590))
+            self.detail_window.protocol("WM_DELETE_WINDOW",self.detail_window.withdraw)
         self.detail_window.deiconify()
         self.detail_window.lift()
         self.detail_window.focus_set()
+        self.select_item()
 
     def clear_filters(self):
         for var in (self.query,self.filter_company,self.filter_kind,self.filter_year,self.filter_month,self.filter_folder):
@@ -307,9 +311,10 @@ class App(tk.Tk):
                         ("doc_month",self.field_month),("folder",self.field_folder),
                         ("tags",self.field_tags)):
             var.set(str(doc.get(key) or ""))
-        self.notes.delete("1.0","end")
-        self.notes.insert("1.0",doc.get("notes") or "")
-        self._preview(doc)
+        if self.detail_window is not None:
+            self.notes.delete("1.0","end")
+            self.notes.insert("1.0",doc.get("notes") or "")
+            self._preview(doc)
 
     def _preview(self,doc):
         self.preview_photo=None
@@ -562,6 +567,8 @@ def main():
                     app.refresh()
                     app.table.selection_set(str(identifier))
                     app.select_item()
+                    app.update_idletasks()
+                    app.update()
                     app.show_details()
                     app.update()
                     app.field_title.set("Arşiv GUI testi")
