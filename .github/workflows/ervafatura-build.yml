@@ -26,7 +26,8 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
       - run: python -m pip install -r requirements.txt pyinstaller
-      - run: python -m unittest discover -s ../shared -p test_erva_update.py -v
+      - run: python -m unittest discover -s ../shared -p 'test_*.py' -v
+      - run: python ../shared/brand_icon.py ErvaFatura branding
       - run: python -m unittest -v
       - run: python -m compileall -q ervafatura.py fatura_core.py
       - if: runner.os == 'Linux'
@@ -62,8 +63,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view ErvaFatura-v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create ErvaFatura-v1.0.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaFatura 1.0.0" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
+          if ! gh release view ErvaFatura-v1.0.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaFatura-v1.0.1 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaFatura 1.0.1" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
           fi
       - uses: actions/download-artifact@v4
         with:
@@ -75,7 +76,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python shared/publish_links.py ErvaFatura 1.0.0
+          python shared/publish_links.py ErvaFatura 1.0.1
           git pull --rebase origin main
           mkdir -p screenshots
           cp screenshot-artifact/ErvaFatura.png screenshots/ErvaFatura.png

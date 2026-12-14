@@ -11,7 +11,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 import psutil
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 MAX_FILES = 200_000
 MAX_DIRS = 30_000
 

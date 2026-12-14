@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"shared"))
 from package_update import prepare, verify_archive
 from pc_core import VERSION
 root=Path(__file__).resolve().parent
-subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--name","ErvaPC","--paths","../shared","ervapc.py"],cwd=root,check=True)
+subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--clean","--windowed","--icon","branding/app.png","--name","ErvaPC","--paths","../shared","ervapc.py"],cwd=root,check=True)
 dist=root/"dist";out=root/"packages";out.mkdir(exist_ok=True);osname=platform.system()
 app=dist/("ErvaPC.app" if osname=="Darwin" else "ErvaPC")
 exe=app/("Contents/MacOS/ErvaPC" if osname=="Darwin" else "ErvaPC.exe" if osname=="Windows" else "ErvaPC")

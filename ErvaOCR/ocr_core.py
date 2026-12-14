@@ -17,7 +17,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from docx import Document
 
-VERSION="1.0.1"
+VERSION="1.0.2"
 LANGS={"Türkçe":"tur","İngilizce":"eng","Almanca":"deu","Arapça":"ara"}
 EXTS={".pdf",".png",".jpg",".jpeg",".tif",".tiff",".bmp",".webp"}
 MAX_PAGES=300
