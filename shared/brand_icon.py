@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 from PIL import Image, ImageDraw
-PALETTE={"ErvaPDF":"#c24148","ErvaBelge":"#087e83","ErvaExcel":"#167347","ErvaOCR":"#7553ad","ErvaFatura":"#ae6a20","ErvaPC":"#315d9d","ErvaBackup":"#146d88","ErvaDownload":"#087e83"}
+PALETTE={"ErvaPDF":"#c24148","ErvaBelge":"#087e83","ErvaExcel":"#167347","ErvaOCR":"#7553ad","ErvaFatura":"#ae6a20","ErvaPC":"#315d9d","ErvaBackup":"#146d88","ErvaDownload":"#087e83","ErvaTransfer":"#099e93"}
 def create(app,directory):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
     s=512;im=Image.new("RGBA",(s,s));d=ImageDraw.Draw(im)
@@ -10,7 +10,14 @@ def create(app,directory):
     d.rounded_rectangle((55,55,457,457),radius=88,outline="#ffffff",width=6)
     white="#ffffff";light="#c9f4eb"
     def line(points,width=25,fill=white):d.line(points,fill=fill,width=width,joint="curve")
-    if app=="ErvaDownload":
+    if app=="ErvaTransfer":
+        d.rounded_rectangle((125,128,264,310),radius=25,outline=white,width=22)
+        d.rounded_rectangle((267,204,392,386),radius=25,outline=light,width=22)
+        line([(178,230),(318,230)],23)
+        line([(277,190),(320,230),(277,269)],21)
+        line([(334,300),(202,300)],21,light)
+        line([(242,261),(199,300),(242,339)],20,light)
+    elif app=="ErvaDownload":
         line([(256,115),(256,320)],46);line([(150,225),(256,331),(362,225)],42);line([(139,350),(139,390),(373,390),(373,350)],24)
     elif app=="ErvaPC":
         d.rounded_rectangle((112,137,400,333),radius=22,outline=white,width=25);line([(190,390),(322,390)],25);line([(256,333),(256,390)],25);line([(142,260),(190,260),(220,205),(258,282),(285,230),(369,230)],15,light)
