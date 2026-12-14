@@ -16,7 +16,7 @@ Normal kurulum paketleri aşağıdadır. Windows: Setup EXE (masaüstü ve Başl
 | **ErvaBelge 1.0.4** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaExcel 1.0.2** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaOCR 1.0.2** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
-| **ErvaFatura 1.0.0** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.0/ErvaFatura-1.0.0-Linux-Setup.run) |
+| **ErvaFatura 1.0.1** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaPC 1.0.2** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaBackup 1.0.1** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaDownload 1.0.0** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Linux-Setup.run) |
