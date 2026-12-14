@@ -58,7 +58,8 @@ class App(tk.Tk):
         browser=ttk.LabelFrame(main,text="Tarayıcı entegrasyonu",padding=10);browser.pack(fill="x",pady=(5,0))
         ttk.Label(browser,textvariable=self.bridge_text).pack(anchor="w")
         br=ttk.Frame(browser);br.pack(fill="x",pady=4)
-        ttk.Button(br,text="Tarayıcıları algıla / bağla",command=self.register_browsers).pack(side="left",padx=3)
+        ttk.Button(br,text="Tarayıcıları algıla",command=self.register_browsers).pack(side="left",padx=3)
+        ttk.Button(br,text="Tarayıcı uzantısını kur",command=self.browser_setup).pack(side="left",padx=3)
         ttk.Button(br,text="Uzantı klasörünü aç",command=self.open_extensions).pack(side="left")
         ttk.Button(br,text="Kurulum kılavuzu",command=lambda:webbrowser.open("https://github.com/farukkilincvevo/ERVA-Tools/tree/main/ErvaDownload/extension")).pack(side="left",padx=3)
         ttk.Checkbutton(br,text="Oturum açılışında başlat",variable=self.autostart,command=self.set_autostart).pack(side="left",padx=8)
@@ -69,6 +70,17 @@ class App(tk.Tk):
     def register_browsers(self):
         detected,errors=integration.register()
         self.bridge_text.set("Yerel bağlantı "+("açık" if self.bridge else "kapalı")+" • "+("Algılanan: "+", ".join(detected) if detected else "Tarayıcı profili henüz algılanmadı")+(" • "+str(len(errors))+" kayıt hatası" if errors else ""))
+    def browser_setup(self):
+        self.register_browsers()
+        win=tk.Toplevel(self);win.title("Tarayıcı uzantısını kur");win.geometry("540x255")
+        ttk.Label(win,text="Tarayıcı seçin",font=("Arial",13,"bold")).pack(pady=12)
+        chosen=tk.StringVar(value="Chrome")
+        ttk.Combobox(win,textvariable=chosen,values=["Chrome","Edge","Brave","Chromium","Vivaldi","Opera","Firefox"],state="readonly").pack(pady=4)
+        ttk.Label(win,text="Uzantı sayfası ve uygulamayla gelen uzantı klasörü açılır. Tarayıcıda ilk kurulumu onaylayın. Sonraki bağlantılar otomatik kurulur.",wraplength=490,justify="center").pack(padx=10,pady=12)
+        def install():
+            try:integration.open_browser_setup(chosen.get());self.open_extensions();win.destroy()
+            except Exception as e:messagebox.showerror("ErvaDownload",str(e),parent=win)
+        ttk.Button(win,text="Uzantı sayfasını aç",command=install).pack(pady=6)
     def open_extensions(self):
         p=integration.extension_dir() if getattr(sys,"frozen",False) else Path(__file__).parent/"extension"
         if p.is_dir():webbrowser.open(p.as_uri())

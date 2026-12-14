@@ -45,6 +45,9 @@ Section "Uninstall"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
   Delete "$INSTDIR\${APP}.exe"
   Delete "$INSTDIR\ErvaUpdater.exe"
+  !if "${APP}" == "ErvaDownload"
+    ExecWait '"$INSTDIR\ErvaDownload.exe" --unregister'
+  !endif
   Delete "$INSTDIR\ErvaBrowserHost.exe"
   Delete "$INSTDIR\Uninstall.exe"
   Delete "$INSTDIR\.erva-install.json"

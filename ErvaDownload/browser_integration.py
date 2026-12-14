@@ -36,6 +36,7 @@ def targets():
         b=h/"Library/Application Support"
         return [
             ("Chrome",b/"Google/Chrome",None,False),
+            ("Chrome for Testing",b/"Google/Chrome for Testing",None,False),
             ("Edge",b/"Microsoft Edge",None,False),
             ("Brave",b/"BraveSoftware/Brave-Browser",None,False),
             ("Chromium",b/"Chromium",None,False),
@@ -45,6 +46,7 @@ def targets():
     b=Path(os.environ.get("XDG_CONFIG_HOME",h/".config"))
     return [
         ("Chrome",b/"google-chrome",None,False),
+        ("Chrome for Testing",b/"google-chrome-for-testing",None,False),
         ("Edge",b/"microsoft-edge",None,False),
         ("Brave",b/"BraveSoftware/Brave-Browser",None,False),
         ("Chromium",b/"chromium",None,False),
@@ -64,7 +66,7 @@ def register():
                 atomic_json(p,manifest(ff,host_exe()))
                 with winreg.CreateKey(winreg.HKEY_CURRENT_USER,"Software\\"+key+"\\NativeMessagingHosts\\"+HOST) as k:winreg.SetValueEx(k,"",0,winreg.REG_SZ,str(p))
             elif base.exists() or ff:
-                d=base/("native-messaging-hosts" if ff else "NativeMessagingHosts")
+                d=base/("native-messaging-hosts" if ff and sys.platform!="darwin" else "NativeMessagingHosts")
                 d.mkdir(parents=True,exist_ok=True)
                 atomic_json(d/(HOST+".json"),manifest(ff,host_exe()))
         except Exception as e:errors.append(name+": "+str(e))
@@ -78,7 +80,7 @@ def unregister():
                 with winreg.OpenKey(winreg.HKEY_CURRENT_USER,k) as h:value=winreg.QueryValueEx(h,"")[0]
                 if Path(value).parent==config_dir():winreg.DeleteKey(winreg.HKEY_CURRENT_USER,k)
             else:
-                p=base/("native-messaging-hosts" if ff else "NativeMessagingHosts")/(HOST+".json")
+                p=base/("native-messaging-hosts" if ff and sys.platform!="darwin" else "NativeMessagingHosts")/(HOST+".json")
                 if p.is_file() and json.loads(p.read_text()).get("name")==HOST:p.unlink()
         except (OSError,ValueError):pass
     startup(False)
@@ -111,3 +113,21 @@ def command(action,url=None,timeout=3):
     if url:data["url"]=url
     req=urllib.request.Request(f"http://127.0.0.1:{PORT}/download",data=json.dumps(data).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+s["token"]})
     with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req,timeout=timeout) as response:return json.loads(response.read(16384))
+
+def open_browser_setup(name):
+    """Open browser-managed extension settings, never modify browser policies."""
+    pages={"Chrome":"chrome://extensions","Edge":"edge://extensions","Brave":"brave://extensions","Chromium":"chrome://extensions","Vivaldi":"vivaldi://extensions","Opera":"opera://extensions","Firefox":"about:debugging#/runtime/this-firefox"}
+    if name not in pages:raise ValueError("Desteklenen tarayıcıyı seçin.")
+    page=pages[name]
+    if sys.platform=="darwin":
+        apps={"Chrome":"Google Chrome","Edge":"Microsoft Edge","Brave":"Brave Browser","Chromium":"Chromium","Vivaldi":"Vivaldi","Opera":"Opera","Firefox":"Firefox"}
+        subprocess.Popen(["open","-a",apps[name],page]);return
+    if os.name=="nt":
+        dirs=[Path(os.environ.get(k,"")) for k in ("ProgramFiles","ProgramFiles(x86)","LOCALAPPDATA") if os.environ.get(k)]
+        rel={"Chrome":["Google/Chrome/Application/chrome.exe"],"Edge":["Microsoft/Edge/Application/msedge.exe"],"Brave":["BraveSoftware/Brave-Browser/Application/brave.exe"],"Chromium":["Chromium/Application/chrome.exe"],"Vivaldi":["Vivaldi/Application/vivaldi.exe"],"Opera":["Programs/Opera/launcher.exe","Opera/launcher.exe"],"Firefox":["Mozilla Firefox/firefox.exe"]}
+        p=next((d/r for d in dirs for r in rel[name] if (d/r).is_file()),None)
+    else:
+        cmds={"Chrome":["google-chrome","google-chrome-stable"],"Edge":["microsoft-edge","microsoft-edge-stable"],"Brave":["brave-browser","brave"],"Chromium":["chromium","chromium-browser"],"Vivaldi":["vivaldi","vivaldi-stable"],"Opera":["opera"],"Firefox":["firefox"]}
+        p=next((shutil.which(c) for c in cmds[name] if shutil.which(c)),None)
+    if not p:raise FileNotFoundError("Tarayıcı çalıştırılabilir dosyası bulunamadı. Uzantı sayfasını tarayıcıdan açın: "+page)
+    subprocess.Popen([str(p),page])

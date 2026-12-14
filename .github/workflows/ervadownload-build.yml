@@ -40,6 +40,11 @@ jobs:
       - run: python package.py
       - if: runner.os == 'Linux'
         run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+          xvfb-run -a python browser_smoke.py
+      - if: runner.os == 'Linux'
+        run: |
           node --check extension/chromium/background.js
           node --check extension/chromium/popup.js
           node --check extension/firefox/background.js
