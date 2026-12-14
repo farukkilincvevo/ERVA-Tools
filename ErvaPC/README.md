@@ -1,5 +1,18 @@
 # ErvaPC 1.0.1
 
+![ErvaPC gerçek masaüstü arayüzü](../screenshots/ErvaPC.png)
+
+<!-- ERVA-INSTALL-START -->
+## Kurulum dosyaları
+
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPC-v1.0.1/ErvaPC-1.0.1-Linux-Setup.run) |
+
+Yayımlanan sürüm: 1.0.1. [Tüm paketler](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaPC-v1.0.1).
+
+<!-- ERVA-INSTALL-END -->
+
 **ERVA Software Tools - Faruk KILINÇ**
 
 Ücretsiz, yerel bilgisayar inceleme ve kontrollü disk temizleme aracı. Yönetici yetkisi istemez.

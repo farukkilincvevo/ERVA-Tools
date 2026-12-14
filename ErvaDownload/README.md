@@ -1,4 +1,15 @@
-# ErvaDownload 1.0.1
+# ErvaDownload 1.0.2 (kaynak)
+
+<!-- ERVA-INSTALL-START -->
+## Kurulum dosyaları
+
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.0/ErvaDownload-1.0.0-Linux-Setup.run) |
+
+Yayımlanan sürüm: 1.0.0. [Tüm paketler](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaDownload-v1.0.0).
+
+<!-- ERVA-INSTALL-END -->
 
 **ERVA Software Tools - Faruk KILINÇ**
 
@@ -30,6 +41,6 @@ Python 3.12 ve Tk gerekir.
 
 ## Sınırlar
 
-İlk sürüm dosya başına tek bağlantı kullanır; farklı dosyalar eşzamanlı çalışır. Çok parçalı hızlandırma, zamanlayıcı, HLS/DASH çözümleme, site oturumlarını aktarma ve DRM dahil değildir. HTTP düz metin olabilir; HTTPS tercih edin. Uzantılar mağazalarda yayımlanmamıştır, tarayıcı güvenlik onayı/ilk geliştirici kurulumu gerekir. Firefox geçici geliştirici kurulumudur. Tarayıcıdan devralmada oturum gerektiren URL'ler başarısız olabilir. Masaüstü paketleri imzasızdır. Tamamlanmamış dosyalar hedefte .part olarak tutulur; kayıt kaldırılırsa silinir. URL ve eşleştirme kodu yerel ayarlarda saklanır; gizli URL'leri paylaşmayın. Yalnız indirme hakkınız olan dosyaları indirin.
+İlk sürüm dosya başına tek bağlantı kullanır; farklı dosyalar eşzamanlı çalışır. Çok parçalı hızlandırma, zamanlayıcı, HLS/DASH çözümleme, site oturumlarını aktarma ve DRM dahil değildir. HTTP düz metin olabilir; HTTPS tercih edin. Uzantılar mağazalarda yayımlanmamıştır, tarayıcı güvenlik onayı/ilk geliştirici kurulumu gerekir. Firefox geçici geliştirici kurulumudur. Tarayıcıdan devralmada oturum gerektiren URL'ler başarısız olabilir. Masaüstü paketleri imzasızdır. Tamamlanmamış dosyalar hedefte .part olarak tutulur; kayıt kaldırılırsa silinir. URL ve dahili yerel bağlantı anahtarı yerel ayarlarda saklanır; kullanıcıdan eşleştirme kodu istenmez; gizli URL'leri paylaşmayın. Yalnız indirme hakkınız olan dosyaları indirin.
 
 MIT lisansı. [NOTICE](../NOTICE.md).

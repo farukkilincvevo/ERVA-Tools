@@ -1,5 +1,16 @@
 # ErvaExcel 1.0.1
 
+<!-- ERVA-INSTALL-START -->
+## Kurulum dosyaları
+
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.1/ErvaExcel-1.0.1-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.1/ErvaExcel-1.0.1-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.1/ErvaExcel-1.0.1-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaExcel-v1.0.1/ErvaExcel-1.0.1-Linux-Setup.run) |
+
+Yayımlanan sürüm: 1.0.1. [Tüm paketler](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaExcel-v1.0.1).
+
+<!-- ERVA-INSTALL-END -->
+
 ERVA Tools serisinin Türkçe, ücretsiz ve çevrimdışı genel amaçlı tablo çalışma alanı. Microsoft Excel kurulumu gerekmez.
 
 ![ErvaExcel](../screenshots/ErvaExcel.png)

@@ -1,5 +1,18 @@
 # ErvaBackup 1.0.0
 
+![ErvaBackup gerçek masaüstü arayüzü](../screenshots/ErvaBackup.png)
+
+<!-- ERVA-INSTALL-START -->
+## Kurulum dosyaları
+
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.0/ErvaBackup-1.0.0-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.0/ErvaBackup-1.0.0-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.0/ErvaBackup-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.0/ErvaBackup-1.0.0-Linux-Setup.run) |
+
+Yayımlanan sürüm: 1.0.0. [Tüm paketler](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaBackup-v1.0.0).
+
+<!-- ERVA-INSTALL-END -->
+
 **ERVA Software Tools - Faruk KILINÇ**
 
 Yerel ve harici disklere sürümlü, doğrulanmış klasör yedekleme.
