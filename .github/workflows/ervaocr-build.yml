@@ -93,6 +93,10 @@ jobs:
           if ! gh release view ErvaOCR-v1.0.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create ErvaOCR-v1.0.2 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaOCR 1.0.2" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
           fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: ErvaOCR-screenshot
+          path: screenshot-artifact
       - name: Publish verified download links
         env:
           GH_TOKEN: ${{ github.token }}
@@ -100,3 +104,20 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python shared/publish_links.py ErvaOCR 1.0.2
+          git pull --rebase origin main
+          mkdir -p screenshots
+          cp screenshot-artifact/ErvaOCR.png screenshots/ErvaOCR.png
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md");s=p.read_text()
+          if "screenshots/ErvaOCR.png" not in s:s=s.replace("## Uygulamalar","[![ErvaOCR gerçek arayüzü](screenshots/ErvaOCR.png)](ErvaOCR/)\n\n## Uygulamalar")
+          p.write_text(s)
+          p=Path("ErvaOCR/README.md");s=p.read_text()
+          if "../screenshots/ErvaOCR.png" not in s:s=s.replace("## Özellikler","![ErvaOCR](../screenshots/ErvaOCR.png)\n\n## Özellikler")
+          p.write_text(s)
+          PY
+          git add README.md ErvaOCR/README.md screenshots/ErvaOCR.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish ErvaOCR real desktop screenshot"
+          git pull --rebase origin main
+          git push origin HEAD:main

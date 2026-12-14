@@ -320,7 +320,7 @@ def run_app(factory,name,current):
                 ctypes.windll.kernel32.SetDllDirectoryW(None)
                 kw["creationflags"]=subprocess.CREATE_NO_WINDOW|subprocess.DETACHED_PROCESS
             else:kw["start_new_session"]=True
-            subprocess.Popen([str(executable),"--apply",str(root),str(archive),a["digest"],a["version"]],**kw)
+            subprocess.Popen([str(executable),"--apply-restart" if getattr(app,"restart_after_update",False) else "--apply",str(root),str(archive),a["digest"],a["version"]],**kw)
     except Exception as e:
         log(folder,"Application/update error: "+type(e).__name__+" "+str(e))
         raise
@@ -363,7 +363,8 @@ def main():
         root=Path(sys.argv[2]);setup_install(root,*sys.argv[3:]);update_registry(root);return
     if sys.argv[1:]==["--self-test"]:
         assert version("1.2.3")>(1,2,2);return
-    if len(sys.argv)!=6 or sys.argv[1]!="--apply":raise SystemExit(2)
+    if len(sys.argv)!=6 or sys.argv[1] not in ("--apply","--apply-restart"):raise SystemExit(2)
+    restart=sys.argv[1]=="--apply-restart"
     root=Path(sys.argv[2]);archive=Path(sys.argv[3]);digest=sys.argv[4];target=sys.argv[5]
     folder=folder_for(root);lock=Lock(root)
     if not lock.acquire(120):log(folder,"Installation busy; retry on next launch");return
@@ -377,7 +378,22 @@ def main():
         update_registry(root);log(folder,"Installed "+target);archive.unlink(missing_ok=True)
     except Exception as e:
         log(folder,"Install failed: "+type(e).__name__+" "+str(e))
-        raise
+        if not restart:raise
     finally:lock.close()
+        # Background applications are relaunched only after the installer
+        # releases the lock; even on failed update, restore the old service.
+    if restart:
+        info=marker(root);exe=app_exe(root,info["app"])
+        env=os.environ.copy();env["PYINSTALLER_RESET_ENVIRONMENT"]="1"
+        for k in ("LD_LIBRARY_PATH","DYLD_LIBRARY_PATH"):
+            if k+"_ORIG" in env:env[k]=env[k+"_ORIG"]
+            else:env.pop(k,None)
+        kw={"env":env,"cwd":str(root),"stdin":subprocess.DEVNULL,"stdout":subprocess.DEVNULL,"stderr":subprocess.DEVNULL}
+        if os.name=="nt":
+            import ctypes
+            ctypes.windll.kernel32.SetDllDirectoryW(None)
+            kw["creationflags"]=subprocess.CREATE_NO_WINDOW|subprocess.DETACHED_PROCESS
+        else:kw["start_new_session"]=True
+        subprocess.Popen([str(exe),"--background"],**kw)
 
 if __name__=="__main__":main()
