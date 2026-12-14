@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 from PIL import Image, ImageDraw
-PALETTE={"ErvaPDF":"#c24148","ErvaBelge":"#087e83","ErvaExcel":"#167347","ErvaOCR":"#7553ad","ErvaFatura":"#ae6a20","ErvaPC":"#315d9d","ErvaBackup":"#146d88","ErvaDownload":"#087e83","ErvaTransfer":"#099e93","ErvaArsiv":"#166875"}
+PALETTE={"ErvaPDF":"#c24148","ErvaBelge":"#087e83","ErvaExcel":"#167347","ErvaOCR":"#7553ad","ErvaFatura":"#ae6a20","ErvaPC":"#315d9d","ErvaBackup":"#146d88","ErvaDownload":"#087e83","ErvaTransfer":"#099e93","ErvaArsiv":"#166875","ErvaServer":"#286091","ErvaTools-Manager":"#0D8E83"}
 def create(app,directory):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
     s=512;im=Image.new("RGBA",(s,s));d=ImageDraw.Draw(im)
@@ -10,7 +10,22 @@ def create(app,directory):
     d.rounded_rectangle((55,55,457,457),radius=88,outline="#ffffff",width=6)
     white="#ffffff";light="#c9f4eb"
     def line(points,width=25,fill=white):d.line(points,fill=fill,width=width,joint="curve")
-    if app=="ErvaArsiv":
+    if app=="ErvaServer":
+        for y in (145,237,329):
+            d.rounded_rectangle((122,y,389,y+70),radius=18,outline=white,width=18)
+            d.ellipse((152,y+25,174,y+47),fill=light)
+            d.ellipse((192,y+25,214,y+47),fill=light)
+            line([(257,y+36),(354,y+36)],11,light)
+    elif app=="ErvaTools-Manager":
+        for y in (145,258):
+            for x in (135,251):
+                d.rounded_rectangle((x,y,x+96,y+95),radius=22,outline=white,width=18)
+        d.ellipse((352,322,404,374),outline=light,width=14)
+        line([(376,294),(376,318)],12,light)
+        line([(376,376),(376,401)],12,light)
+        line([(323,347),(348,347)],12,light)
+        line([(404,347),(424,347)],12,light)
+    elif app=="ErvaArsiv":
         # Filing cabinet with three indexed drawers and a document.
         d.rounded_rectangle((120,124,390,388),radius=25,outline=white,width=22)
         for y in (204,278):

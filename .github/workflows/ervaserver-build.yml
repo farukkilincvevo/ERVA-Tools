@@ -1,0 +1,115 @@
+name: ErvaServer test and build
+on:
+  push:
+    paths: ['ErvaServer/**', '.github/workflows/ervaserver-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ErvaServer-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ErvaServer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt pyinstaller
+      - name: Shared updater and installer tests
+        run: python -m unittest discover -s ../shared -p 'test_*.py' -v
+      - name: ErvaServer safety and behavior tests
+        run: python -m unittest discover -s . -p 'test_*.py' -v
+      - name: Verify Python syntax
+        run: python -m compileall -q ervaserver.py server_core.py package.py
+      - name: Build branded app icon and version metadata
+        shell: bash
+        run: |
+          VER=$(python -c 'import server_core; print(server_core.VERSION)')
+          python ../shared/brand_icon.py ErvaServer branding "$VER"
+      - name: Capture actual running Tk interface
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1500x1000x24" python ervaserver.py --smoke --screenshot ../screenshots/ErvaServer.png
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ErvaServer-screenshot
+          path: screenshots/ErvaServer.png
+          if-no-files-found: error
+      - name: Build archive, frozen GUI smoke and updater-install test
+        run: python package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ErvaServer-package-${{ runner.os }}
+          path: ErvaServer/packages/
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ErvaServer-package-*
+          path: release
+          merge-multiple: true
+      - name: Publish only fully tested platform archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          VERSION=$(sed -n 's/^VERSION = "\([^"]*\)"/\1/p' ErvaServer/server_core.py)
+          test -n "$VERSION"
+          TAG="ErvaServer-v${VERSION}"
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaServer $VERSION" --notes "ERVA Software Tools - Faruk KILINÇ. Independent offline-first desktop app. Installer assets are added only after native installation tests. Unsigned builds."
+          else
+            echo "Release exists; not replacing existing same-version binaries."
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: ErvaServer-screenshot
+          path: screenshot-artifact
+      - name: Publish actual UI screenshot and verified published status
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p screenshots
+          cp screenshot-artifact/ErvaServer.png screenshots/ErvaServer.png
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md")
+          s=p.read_text(encoding="utf-8")
+          if "screenshots/ErvaServer.png" not in s:
+              s=s.replace("## Uygulamalar", "[![ErvaServer gerçek arayüzü](screenshots/ErvaServer.png)](ErvaServer/)\n\n## Uygulamalar")
+          old="| ErvaServer | SSH ve Docker sunucu yönetimi | Geliştiriliyor · v1.0.0 |"
+          new="| [ErvaServer](ErvaServer/) | SSH ve Docker sunucu yönetimi | Yayında v1.0.0 |"
+          s=s.replace(old,new)
+          p.write_text(s,encoding="utf-8")
+          PY
+          git add README.md screenshots/ErvaServer.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified ErvaServer UI screenshot and version"
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep 3
+            done
+            exit 1
+          fi

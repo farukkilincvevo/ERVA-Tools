@@ -1,0 +1,115 @@
+name: ErvaTools-Manager test and build
+on:
+  push:
+    paths: ['ErvaTools-Manager/**', '.github/workflows/ervatools-manager-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ErvaTools-Manager-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ErvaTools-Manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt pyinstaller
+      - name: Shared updater and installer tests
+        run: python -m unittest discover -s ../shared -p 'test_*.py' -v
+      - name: ErvaTools-Manager safety and behavior tests
+        run: python -m unittest discover -s . -p 'test_*.py' -v
+      - name: Verify Python syntax
+        run: python -m compileall -q ervamanager.py manager_core.py package.py
+      - name: Build branded app icon and version metadata
+        shell: bash
+        run: |
+          VER=$(python -c 'import manager_core; print(manager_core.VERSION)')
+          python ../shared/brand_icon.py ErvaTools-Manager branding "$VER"
+      - name: Capture actual running Tk interface
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1500x1000x24" python ervamanager.py --smoke --screenshot ../screenshots/ErvaTools-Manager.png
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ErvaTools-Manager-screenshot
+          path: screenshots/ErvaTools-Manager.png
+          if-no-files-found: error
+      - name: Build archive, frozen GUI smoke and updater-install test
+        run: python package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ErvaTools-Manager-package-${{ runner.os }}
+          path: ErvaTools-Manager/packages/
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ErvaTools-Manager-package-*
+          path: release
+          merge-multiple: true
+      - name: Publish only fully tested platform archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          VERSION=$(sed -n 's/^VERSION = "\([^"]*\)"/\1/p' ErvaTools-Manager/manager_core.py)
+          test -n "$VERSION"
+          TAG="ErvaTools-Manager-v${VERSION}"
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaTools-Manager $VERSION" --notes "ERVA Software Tools - Faruk KILINÇ. Independent offline-first desktop app. Installer assets are added only after native installation tests. Unsigned builds."
+          else
+            echo "Release exists; not replacing existing same-version binaries."
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: ErvaTools-Manager-screenshot
+          path: screenshot-artifact
+      - name: Publish actual UI screenshot and verified published status
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p screenshots
+          cp screenshot-artifact/ErvaTools-Manager.png screenshots/ErvaTools-Manager.png
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md")
+          s=p.read_text(encoding="utf-8")
+          if "screenshots/ErvaTools-Manager.png" not in s:
+              s=s.replace("## Uygulamalar", "[![ErvaTools-Manager gerçek arayüzü](screenshots/ErvaTools-Manager.png)](ErvaTools-Manager/)\n\n## Uygulamalar")
+          old="| ErvaTools-Manager | ERVA uygulama merkezi ve sürüm yöneticisi | Geliştiriliyor · v1.0.0 |"
+          new="| [ErvaTools-Manager](ErvaTools-Manager/) | ERVA uygulama merkezi ve sürüm yöneticisi | Yayında v1.0.0 |"
+          s=s.replace(old,new)
+          p.write_text(s,encoding="utf-8")
+          PY
+          git add README.md screenshots/ErvaTools-Manager.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified ErvaTools-Manager UI screenshot and version"
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep 3
+            done
+            exit 1
+          fi
