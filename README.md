@@ -19,7 +19,7 @@ Normal kurulum paketleri aşağıdadır. Windows: Setup EXE (masaüstü ve Başl
 | **ErvaFatura 1.0.2** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaPC 1.0.3** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaBackup 1.0.2** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.2/ErvaBackup-1.0.2-Windows-Setup.exe) | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
-| **ErvaDownload 1.0.3** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-Windows-Setup.exe) | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| **ErvaDownload 1.0.3** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-Linux-Setup.run) |
 
 ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri yayımlandı; [derleme durumunu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml) takip edin. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
 
