@@ -7,7 +7,7 @@
 | --- | --- | --- |
 | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.1/ErvaOCR-1.0.1-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.1/ErvaOCR-1.0.1-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.1/ErvaOCR-1.0.1-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.1/ErvaOCR-1.0.1-Linux-Setup.run) |
 
-Yayımlanan sürüm: 1.0.1. [Tüm paketler](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaOCR-v1.0.1).
+Sürüm: 1.0.1. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaOCR-v1.0.1).
 
 <!-- ERVA-INSTALL-END -->
 

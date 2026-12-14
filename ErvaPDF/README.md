@@ -7,7 +7,7 @@
 | --- | --- | --- |
 | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.4/ErvaPDF-1.0.4-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.4/ErvaPDF-1.0.4-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.4/ErvaPDF-1.0.4-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.4/ErvaPDF-1.0.4-Linux-Setup.run) |
 
-Yayımlanan sürüm: 1.0.4. [Tüm paketler](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaPDF-v1.0.4).
+Sürüm: 1.0.4. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaPDF-v1.0.4).
 
 <!-- ERVA-INSTALL-END -->
 

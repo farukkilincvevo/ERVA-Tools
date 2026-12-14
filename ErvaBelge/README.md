@@ -7,7 +7,7 @@
 | --- | --- | --- |
 | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.3/ErvaBelge-1.0.3-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.3/ErvaBelge-1.0.3-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.3/ErvaBelge-1.0.3-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.3/ErvaBelge-1.0.3-Linux-Setup.run) |
 
-Yayımlanan sürüm: 1.0.3. [Tüm paketler](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaBelge-v1.0.3).
+Sürüm: 1.0.3. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaBelge-v1.0.3).
 
 <!-- ERVA-INSTALL-END -->
 
