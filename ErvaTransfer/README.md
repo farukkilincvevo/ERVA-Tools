@@ -35,7 +35,7 @@ Sürümün tek tanımı: \`transfer_core.VERSION\`. Normal dağıtımlarda ortak
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaTransfer-v1.0.0/ErvaTransfer-1.0.0-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaTransfer-v1.0.0/ErvaTransfer-1.0.0-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaTransfer-v1.0.0/ErvaTransfer-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaTransfer-v1.0.0/ErvaTransfer-1.0.0-Linux-Setup.run) |
 
 Sürüm: 1.0.0. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaTransfer-v1.0.0).
 
