@@ -5,7 +5,7 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| Kurulum hazırlanıyor | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaOCR-v1.0.2/ErvaOCR-1.0.2-macOS.dmg) | Kurulum hazırlanıyor |
 
 Sürüm: 1.0.2. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaOCR-v1.0.2).
 
