@@ -28,6 +28,10 @@ cmd=[str(exe),"--smoke"]
 if osname=="Linux":
     cmd=["xvfb-run","-a"]+cmd
 subprocess.run(cmd,check=True,timeout=120)
+details=[str(exe),"--smoke-details"]
+if osname=="Linux":
+    details=["xvfb-run","-a"]+details
+subprocess.run(details,check=True,timeout=120)
 if osname=="Windows":
     archive=out/f"ErvaArsiv-{VERSION}-Windows.zip"
     with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:

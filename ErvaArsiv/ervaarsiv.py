@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import tempfile
 import threading
 import tkinter as tk
 from pathlib import Path
@@ -543,20 +544,43 @@ class App(tk.Tk):
 
 
 def main():
-    if "--smoke" in sys.argv:
-        app=App(smoke=True)
-        app.update_idletasks()
-        app.update()
-        if "--screenshot" in sys.argv:
-            out=Path(sys.argv[sys.argv.index("--screenshot")+1])
-            out.parent.mkdir(parents=True,exist_ok=True)
-            from PIL import ImageGrab
-            ImageGrab.grab(bbox=(app.winfo_rootx(),app.winfo_rooty(),
-                    app.winfo_rootx()+app.winfo_width(),app.winfo_rooty()+app.winfo_height())).save(out)
-        app.destroy()
+    if "--smoke" in sys.argv or "--smoke-details" in sys.argv:
+        # The smoke test must NEVER create user data under the real archive home.
+        with tempfile.TemporaryDirectory(prefix="ervaarsiv-smoke-") as temporary:
+            old=os.environ.get("ERVA_ARSIV_SMOKE_ROOT")
+            os.environ["ERVA_ARSIV_SMOKE_ROOT"]=str(Path(temporary)/"vault")
+            try:
+                app=App(smoke=True)
+                if "--smoke-details" in sys.argv:
+                    fixture=Path(temporary)/"sample.txt"
+                    fixture.write_text("ERVA arşiv testi",encoding="utf-8")
+                    identifier=app.store.import_file(fixture)["id"]
+                    app.refresh()
+                    app.table.selection_set(str(identifier))
+                    app.select_item()
+                    app.show_details()
+                    app.update()
+                    app.field_title.set("Arşiv GUI testi")
+                    app.save_item()
+                    if app.store.get(identifier)["title"]!="Arşiv GUI testi":
+                        raise RuntimeError("GUI metadata save smoke test failed")
+                    app.detail_window.withdraw()
+                app.update_idletasks()
+                app.update()
+                if "--screenshot" in sys.argv:
+                    out=Path(sys.argv[sys.argv.index("--screenshot")+1])
+                    out.parent.mkdir(parents=True,exist_ok=True)
+                    from PIL import ImageGrab
+                    ImageGrab.grab(bbox=(app.winfo_rootx(),app.winfo_rooty(),
+                            app.winfo_rootx()+app.winfo_width(),app.winfo_rooty()+app.winfo_height())).save(out)
+                app.destroy()
+            finally:
+                if old is None:
+                    os.environ.pop("ERVA_ARSIV_SMOKE_ROOT",None)
+                else:
+                    os.environ["ERVA_ARSIV_SMOKE_ROOT"]=old
         return
     run_app(App,"ErvaArsiv",core.VERSION)
-
 
 if __name__=="__main__":
     main()
