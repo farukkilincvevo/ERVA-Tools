@@ -5,13 +5,13 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-Linux-Setup.run) |
+| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 
-Sürüm: 1.0.5. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaPDF-v1.0.5).
+Sürüm: 1.0.6. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaPDF-v1.0.6).
 
 <!-- ERVA-INSTALL-END -->
 
-# ErvaPDF 1.0.5
+# ErvaPDF 1.0.6
 
 ERVA Tools serisinin çevrimdışı PDF çalışma alanı. Türkçe masaüstü arayüzü, dosya sıralama, sayfalı PDF/görsel önizlemesi ve yakınlaştırma. Dosya yükleme, üyelik, reklam ve telemetri yok.
 
