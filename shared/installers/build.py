@@ -1,0 +1,47 @@
+"""Build installers from exact verified portable archives."""
+import os,sys,json,shutil,subprocess,tempfile
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from erva_update import extract,marker
+HERE=Path(__file__).resolve().parent
+def run(*a,**kw):subprocess.run(list(map(str,a)),check=True,**kw)
+def build(app,ver,archive,out):
+    archive=Path(archive).resolve();out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="erva-setup-build-") as d:
+        d=Path(d);root=extract(archive,d,app);assert marker(root)["version"]==ver
+        if sys.platform=="win32":
+            nsis=shutil.which("makensis") or str(Path(os.environ["ProgramFiles(x86)"])/"NSIS"/"makensis.exe")
+            target=out/f"{app}-{ver}-Windows-Setup.exe"
+            run(nsis,f"/DAPP={app}",f"/DVER={ver}",f"/DOUT={target}",f"/DPAYLOAD={root}",HERE/"windows.nsi")
+            run(target,"/S")
+            installed=Path(os.environ["LOCALAPPDATA"])/"Programs"/"ERVA Software Tools"/app
+            assert marker(installed)["version"]==ver
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER,r"Software\Microsoft\Windows\CurrentVersion\Uninstall"+"\\"+app) as k:
+                assert winreg.QueryValueEx(k,"InstallLocation")[0]==str(installed)
+            assert (installed/"Uninstall.exe").is_file()
+            run(installed/"Uninstall.exe","/S")
+            return
+        meta=d/"setup-meta.json";meta.write_text(json.dumps({"app":app,"version":ver,"archive":archive.name}),encoding="utf-8")
+        cmd=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--onefile","--name",app+"-Setup","--paths",str(HERE.parent),"--add-data",str(archive)+":.","--add-data",str(meta)+":.","--distpath",str(d/"dist"),"--workpath",str(d/"build"),"--specpath",str(d)]
+        if sys.platform=="darwin":cmd+=["--windowed"]
+        run(*cmd,HERE/"setup_app.py")
+        if sys.platform=="darwin":
+            setup=d/"dist"/(app+"-Setup.app");exe=setup/"Contents/MacOS"/(app+"-Setup")
+            run(exe,"--test-install",d/"test-home")
+            run("codesign","--verify","--deep",setup)
+            dmgroot=d/"dmg";dmgroot.mkdir();shutil.copytree(setup,dmgroot/setup.name,symlinks=True)
+            run("hdiutil","create","-volname",app+" "+ver,"-srcfolder",dmgroot,"-ov","-format","UDZO",out/f"{app}-{ver}-macOS.dmg")
+        else:
+            setup=d/"dist"/(app+"-Setup");run(setup,"--test-install",d/"test-home")
+            portable=out/f"{app}-{ver}-Linux-Setup.run";shutil.copy2(setup,portable);portable.chmod(0o755)
+            pkg=d/"deb";name="erva-"+app.lower();p=pkg/"opt"/"erva-tools"/name;p.mkdir(parents=True);shutil.copy2(setup,p/"setup")
+            binpath=pkg/"usr"/"bin";binpath.mkdir(parents=True)
+            launcher=binpath/name
+            launcher.write_text('#!/bin/sh\nAPP="$HOME/.local/share/ERVA Software Tools/'+app+'/'+app+'"\nif [ -x "$APP" ]; then exec "$APP" "$@"; fi\nexec /opt/erva-tools/'+name+'/setup "$@"\n');launcher.chmod(0o755)
+            entries=pkg/"usr"/"share"/"applications";entries.mkdir(parents=True)
+            (entries/(name+".desktop")).write_text(f"[Desktop Entry]\nType=Application\nName={app}\nExec={name}\nTerminal=false\nCategories=Utility;\n")
+            control=pkg/"DEBIAN";control.mkdir()
+            (control/"control").write_text(f"Package: {name}\nVersion: {ver}\nArchitecture: amd64\nMaintainer: ERVA Software Tools <support@fkunlock.com>\nDepends: libx11-6, libxext6, libxrender1, libxft2, libfontconfig1\nDescription: {app} user-local installer and launcher\n")
+            run("dpkg-deb","--root-owner-group","--build",pkg,out/f"{app}-{ver}-Linux-amd64.deb")
+if __name__=="__main__":build(*sys.argv[1:])

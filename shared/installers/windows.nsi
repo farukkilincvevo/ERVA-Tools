@@ -1,0 +1,57 @@
+Unicode true
+!include "MUI2.nsh"
+Name "${APP} ${VER}"
+OutFile "${OUT}"
+InstallDir "$LOCALAPPDATA\Programs\ERVA Software Tools\${APP}"
+RequestExecutionLevel user
+!define MUI_ABORTWARNING
+!define MUI_FINISHPAGE_RUN "$INSTDIR\${APP}.exe"
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+!insertmacro MUI_LANGUAGE "Turkish"
+Section "Install"
+  SetShellVarContext current
+  IfFileExists "$INSTDIR\.erva-install.json" existing
+  SetOutPath "$INSTDIR"
+  File /r "${PAYLOAD}\*"
+  WriteUninstaller "$INSTDIR\Uninstall.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "DisplayVersion" "${VER}"
+  Goto shortcuts
+existing:
+  IfFileExists "$INSTDIR\${APP}.exe" +2
+  Abort "Mevcut kurulum okunamadi."
+  WriteUninstaller "$INSTDIR\Uninstall.exe"
+shortcuts:
+  CreateDirectory "$SMPROGRAMS\ERVA Software Tools"
+  CreateShortcut "$SMPROGRAMS\ERVA Software Tools\${APP}.lnk" "$INSTDIR\${APP}.exe"
+  CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\${APP}.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "DisplayName" "${APP}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "Publisher" "ERVA Software Tools - Faruk KILINÇ"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "NoModify" 1
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "NoRepair" 1
+SectionEnd
+Section "Uninstall"
+  SetShellVarContext current
+  IfFileExists "$INSTDIR\.erva-install.json" +2
+  Abort "Kurulum isareti bulunamadi."
+  Delete "$DESKTOP\${APP}.lnk"
+  Delete "$SMPROGRAMS\ERVA Software Tools\${APP}.lnk"
+  RMDir "$SMPROGRAMS\ERVA Software Tools"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
+  Delete "$INSTDIR\${APP}.exe"
+  Delete "$INSTDIR\ErvaUpdater.exe"
+  Delete "$INSTDIR\ErvaBrowserHost.exe"
+  Delete "$INSTDIR\Uninstall.exe"
+  Delete "$INSTDIR\.erva-install.json"
+  Delete "$INSTDIR\LICENSE"
+  Delete "$INSTDIR\NOTICE.md"
+  Delete "$INSTDIR\README.md"
+  RMDir /r "$INSTDIR\_internal"
+  RMDir /r "$INSTDIR\extension"
+  RMDir "$INSTDIR"
+SectionEnd

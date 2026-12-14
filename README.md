@@ -8,6 +8,8 @@ Faruk Kılınç tarafından geliştirilen ücretsiz, açık kaynaklı masaüstü
 
 ## İndir
 
+Normal kurulum paketleri: Windows Setup EXE, macOS DMG, Linux DEB ve Setup.run. Test edilen kurulum dosyaları [Releases](https://github.com/farukkilincvevo/ERVA-Tools/releases) sayfasına ayrıca eklenir. Aşağıdaki arşivler taşınabilir paketlerdir.
+
 | Uygulama | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | **ErvaPDF 1.0.4** | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.4/ErvaPDF-1.0.4-Windows.zip) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.4/ErvaPDF-1.0.4-macOS.tar.gz) | [İndir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.4/ErvaPDF-1.0.4-Linux.tar.gz) |

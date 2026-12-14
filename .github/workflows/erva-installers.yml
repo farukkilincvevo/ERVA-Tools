@@ -1,0 +1,73 @@
+name: ERVA native installers
+on:
+  workflow_dispatch:
+  push:
+    paths: ['shared/installers/**', '.github/workflows/erva-installers.yml']
+  workflow_run:
+    workflows: ['ErvaPDF test and build', 'ErvaBelge platform packages', 'ErvaExcel test and build', 'ErvaOCR test and build', 'ErvaFatura test and build', 'ErvaPC test and build', 'ErvaBackup test and build', 'ErvaDownload test and build']
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  select:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.pick.outputs.apps }}
+    steps:
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+        run: |
+          python - <<'PY'
+          import os,json
+          apps=["ErvaPDF","ErvaBelge","ErvaExcel","ErvaOCR","ErvaFatura","ErvaPC","ErvaBackup","ErvaDownload"]
+          if os.environ["EVENT"]=="workflow_run":apps=[a for a in apps if os.environ["WORKFLOW"].startswith(a+" ")]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("apps="+json.dumps(apps)+"\n")
+          PY
+  installers:
+    needs: select
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+        app: ${{ fromJSON(needs.select.outputs.apps) }}
+    runs-on: ${{ matrix.os }}
+    concurrency:
+      group: erva-installer-${{ matrix.app }}-${{ matrix.os }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact stable release and verify digest
+        id: fetch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ matrix.app }}
+          SYSTEM: ${{ runner.os }}
+        run: |
+          python shared/installers/fetch.py "$APP" "$SYSTEM"
+          echo "skip=$(cat installer-input/skip)" >> "$GITHUB_OUTPUT"
+      - if: runner.os == 'Windows' && steps.fetch.outputs.skip != 'yes'
+        run: choco install nsis -y --no-progress
+      - if: runner.os == 'Linux' && steps.fetch.outputs.skip != 'yes'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk
+      - if: steps.fetch.outputs.skip != 'yes'
+        run: python -m pip install pyinstaller
+      - name: Create and test installer
+        if: steps.fetch.outputs.skip != 'yes'
+        shell: bash
+        run: python shared/installers/build.py "$(cat installer-input/app)" "$(cat installer-input/version)" "$(cat installer-input/archive)" installer-output
+      - name: Publish tested installer assets
+        if: steps.fetch.outputs.skip != 'yes'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$(cat installer-input/tag)" installer-output/* --repo "$GITHUB_REPOSITORY" --clobber
