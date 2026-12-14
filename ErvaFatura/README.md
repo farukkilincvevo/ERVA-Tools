@@ -5,7 +5,7 @@
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| Kurulum hazırlanıyor | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaFatura-v1.0.1/ErvaFatura-1.0.1-macOS.dmg) | Kurulum hazırlanıyor |
 
 Sürüm: 1.0.1. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaFatura-v1.0.1).
 
