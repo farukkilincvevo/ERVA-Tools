@@ -21,7 +21,7 @@ Normal kurulum paketleri aşağıdadır. Windows: Setup EXE (masaüstü ve Başl
 | **ErvaBackup 1.0.2** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.2/ErvaBackup-1.0.2-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.2/ErvaBackup-1.0.2-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.2/ErvaBackup-1.0.2-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBackup-v1.0.2/ErvaBackup-1.0.2-Linux-Setup.run) |
 | **ErvaDownload 1.0.3** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaDownload-v1.0.3/ErvaDownload-1.0.3-Linux-Setup.run) |
 
-ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. ErvaBelge'nin hazır paketleri yayımlandı; [derleme durumunu](https://github.com/farukkilincvevo/ERVA-Tools/actions/workflows/ervabelge-build.yml) takip edin. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
+Yukarıdaki kurulum dosyalarını kullanın; taşınabilir arşivler yalnız isteğe bağlıdır. Paketler henüz ticari kod imzalı değildir. [Tüm sürümler](https://github.com/farukkilincvevo/ERVA-Tools/releases).
 
 ## Programların ekran görüntüleri
 
@@ -43,15 +43,15 @@ ErvaPDF arşivini tamamen çıkarıp uygulamayı açın. Paketler imzasızdır. 
 
 | Proje | Amaç | Durum |
 | --- | --- | --- |
-| [ErvaBelge](ErvaBelge/) | XML, e-Fatura, e-Arşiv, e-Defter ve PDF görüntüleme / dönüştürme | Kaynak v1.0.3 |
-| [ErvaPDF](ErvaPDF/) | PDF birleştirme, düzenleme, dönüştürme, şifreleme | Kaynak v1.0.4 |
-| [ErvaExcel](ErvaExcel/) | Genel amaçlı Excel / CSV işlemleri, karşılaştırma, birleştirme ve temizleme | Kaynak v1.0.1 |
-| [ErvaOCR](ErvaOCR/) | Çevrimdışı OCR, aranabilir PDF, metin ve tahmini tablo çıktısı | Kaynak v1.0.1 |
-| [ErvaFatura](ErvaFatura/) | UBL-TR toplu fatura, kalem, vergi analizi ve Excel raporu | Kaynak v1.0.0 |
-| [ErvaPC](ErvaPC/) | Sistem monitörü, disk alanı analizi, kontrollü hızlı/tam temizlik | Kaynak v1.0.1 |
-| [ErvaBackup](ErvaBackup/) | Sürümlü yedekleme, doğrulama ve güvenli geri yükleme | Kaynak v1.0.0 |
-| [ErvaDownload](ErvaDownload/) | HTTP/HTTPS indirme yöneticisi, gömülü uzantılar ve arka plan | Kaynak v1.0.1 |
-| ErvaTransfer | Yerel dosya aktarımı | Planlandı |
+| [ErvaBelge](ErvaBelge/) | XML, e-Fatura, e-Arşiv, e-Defter ve PDF görüntüleme / dönüştürme | Yayında v1.0.5 |
+| [ErvaPDF](ErvaPDF/) | PDF birleştirme, düzenleme, dönüştürme, şifreleme | Yayında v1.0.6 |
+| [ErvaExcel](ErvaExcel/) | Genel amaçlı Excel / CSV işlemleri, karşılaştırma, birleştirme ve temizleme | Yayında v1.0.3 |
+| [ErvaOCR](ErvaOCR/) | Çevrimdışı OCR, aranabilir PDF, metin ve tahmini tablo çıktısı | Yayında v1.0.3 |
+| [ErvaFatura](ErvaFatura/) | UBL-TR toplu fatura, kalem, vergi analizi ve Excel raporu | Yayında v1.0.2 |
+| [ErvaPC](ErvaPC/) | Sistem monitörü, disk alanı analizi, kontrollü hızlı/tam temizlik | Yayında v1.0.3 |
+| [ErvaBackup](ErvaBackup/) | Sürümlü yedekleme, doğrulama ve güvenli geri yükleme | Yayında v1.0.2 |
+| [ErvaDownload](ErvaDownload/) | HTTP/HTTPS indirme yöneticisi, gömülü uzantılar ve arka plan | Yayında v1.0.3 |
+| ErvaTransfer | Şifreli, onaylı yerel ağ dosya/klasör aktarımı | Geliştiriliyor · v1.0.0 |
 | ErvaArsiv | Belge arşivi | Planlandı |
 | ErvaServer | Sunucu yönetimi | Planlandı |
 | ErvaTools-Manager | Uygulama yöneticisi | Planlandı |
