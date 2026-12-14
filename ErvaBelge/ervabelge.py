@@ -18,7 +18,7 @@ from weasyprint import HTML, CSS, default_url_fetcher
 import pypdfium2 as pdfium
 from PIL import ImageTk
 
-VERSION = '1.0.3'
+VERSION = '1.0.4'
 LIMIT = 32 * 1024 * 1024
 MAX_ITEMS = 250
 XSL = 'http://www.w3.org/1999/XSL/Transform'

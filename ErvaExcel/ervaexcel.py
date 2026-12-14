@@ -11,7 +11,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import excel_core as core
 
-VERSION="1.0.1"
+VERSION="1.0.2"
 OPS={
 "Birleştir":"Eklenen dosyaların seçilen sayfalarını sütun adına göre tek sayfada birleştirir.",
 "Karşılaştır":"İlk iki dosyayı ortak anahtar sütunlara göre karşılaştırır; farkları ve mükerrer anahtarları raporlar.",
