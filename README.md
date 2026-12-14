@@ -12,7 +12,7 @@ Normal kurulum paketleri aşağıdadır. Windows: Setup EXE (masaüstü ve Başl
 
 | Uygulama | Windows | macOS | Linux |
 | --- | --- | --- | --- |
-| **ErvaPDF 1.0.5** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-Linux-Setup.run) |
+| **ErvaPDF 1.0.6** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaBelge 1.0.4** | [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.4/ErvaBelge-1.0.4-Windows-Setup.exe) | [DMG](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.4/ErvaBelge-1.0.4-macOS.dmg) | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.4/ErvaBelge-1.0.4-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaBelge-v1.0.4/ErvaBelge-1.0.4-Linux-Setup.run) |
 | **ErvaExcel 1.0.3** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
 | **ErvaOCR 1.0.3** | Kurulum hazırlanıyor | Kurulum hazırlanıyor | Kurulum hazırlanıyor |

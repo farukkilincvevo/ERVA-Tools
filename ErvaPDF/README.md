@@ -19,7 +19,7 @@ ERVA Tools serisinin çevrimdışı PDF çalışma alanı. Türkçe masaüstü a
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| [ZIP indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-Windows.zip) | [TAR.GZ indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-macOS.tar.gz) | [TAR.GZ indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.5/ErvaPDF-1.0.5-Linux.tar.gz) |
+| [ZIP indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.6/ErvaPDF-1.0.6-Windows.zip) | [TAR.GZ indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.6/ErvaPDF-1.0.6-macOS.tar.gz) | [TAR.GZ indir](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaPDF-v1.0.6/ErvaPDF-1.0.6-Linux.tar.gz) |
 
 Arşivin tamamını çıkarıp ErvaPDF'yi çalıştırın. Paketler imzasızdır; macOS paket mimarisi derleme ortamına bağlıdır.
 
