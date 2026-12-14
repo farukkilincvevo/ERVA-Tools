@@ -14,7 +14,7 @@ import ocr_core as core
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); attach_footer(self)
+        super().__init__(); attach_footer(self,core.VERSION)
         self.title("ErvaOCR | ERVA Tools");self.geometry("1300x840");self.minsize(1000,650)
         self.configure(bg="#edf5f5");self.temp=tempfile.TemporaryDirectory(prefix="ervaocr-");self.paths=[];self.results={};self.edits={};self.current=None;self.page=0;self.busy=False;self.events=Queue();self.cancel=threading.Event();self.seq=0
         self.status=tk.StringVar(value="Belge veya fotoğraf ekleyin.");self.info=tk.StringVar(value="Henüz OCR sonucu yok.");self.dpi=tk.StringVar(value="300");self.mode=tk.StringVar(value="Otomatik");self.rotation=tk.StringVar(value="0");self.enhance=tk.BooleanVar(value=True);self.binary=tk.BooleanVar();self.deskew=tk.BooleanVar();self.lang={n:tk.BooleanVar(value=n in ("Türkçe","İngilizce")) for n in core.LANGS}

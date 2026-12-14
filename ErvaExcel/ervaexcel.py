@@ -11,7 +11,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import excel_core as core
 
-VERSION="1.0.2"
+VERSION="1.0.3"
 OPS={
 "Birleştir":"Eklenen dosyaların seçilen sayfalarını sütun adına göre tek sayfada birleştirir.",
 "Karşılaştır":"İlk iki dosyayı ortak anahtar sütunlara göre karşılaştırır; farkları ve mükerrer anahtarları raporlar.",
@@ -38,7 +38,7 @@ class App(tk.Tk):
             messagebox.showwarning("ErvaExcel","İşlem bitmeden kapatmayın.");return
         self.destroy()
     def __init__(self):
-        super().__init__(); attach_footer(self); self.protocol('WM_DELETE_WINDOW',self.safe_close)
+        super().__init__(); attach_footer(self,VERSION); self.protocol('WM_DELETE_WINDOW',self.safe_close)
         self.title("ErvaExcel | ERVA Tools");self.geometry("1260x800");self.minsize(960,620)
         self.configure(bg="#edf5f5");self.paths=[];self.sheet_choices={};self.table=None;self.results=None;self.busy=False;self.q=Queue()
         self.op=tk.StringVar(value="Birleştir");self.sheet=tk.StringVar();self.status=tk.StringVar(value="Dosya ekleyerek başlayın.")

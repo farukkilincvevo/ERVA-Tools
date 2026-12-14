@@ -27,7 +27,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb fonts-dejavu-core
       - run: python -m pip install -r requirements.txt pyinstaller
       - run: python -m unittest discover -s ../shared -p 'test_*.py' -v
-      - run: python ../shared/brand_icon.py ErvaExcel branding
+      - run: python ../shared/brand_icon.py ErvaExcel branding 1.0.3
       - run: python -m unittest -v
       - run: python -m compileall -q ervaexcel.py excel_core.py
       - if: runner.os == 'Linux'
@@ -63,8 +63,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view ErvaExcel-v1.0.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create ErvaExcel-v1.0.2 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaExcel 1.0.2" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
+          if ! gh release view ErvaExcel-v1.0.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ErvaExcel-v1.0.3 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ErvaExcel 1.0.3" --notes "ERVA Software Tools - Faruk KILINÇ. Automatic verified updates on Windows, macOS and Linux. Unsigned packages; extract the complete archive. Older versions need this first updater-enabled release once."
           fi
       - uses: actions/download-artifact@v4
         with:
@@ -76,7 +76,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python shared/publish_links.py ErvaExcel 1.0.2
+          python shared/publish_links.py ErvaExcel 1.0.3
           git pull --rebase origin main
           mkdir -p screenshots
           cp screenshot-artifact/ErvaExcel.png screenshots/ErvaExcel.png
