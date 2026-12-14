@@ -59,8 +59,8 @@ Yukarıdaki kurulum dosyalarını kullanın; taşınabilir arşivler yalnız ist
 | [ErvaDownload](ErvaDownload/) | HTTP/HTTPS indirme yöneticisi, gömülü uzantılar ve arka plan | Yayında v1.0.3 |
 | [ErvaTransfer](ErvaTransfer/) | Şifreli, onaylı yerel ağ dosya/klasör aktarımı | Yayında v1.0.0 |
 | [ErvaArsiv](ErvaArsiv/) | Yerel belge arşivleme, etiket, arama ve doğrulanmış yedek | Yayında v1.0.0 |
-| ErvaServer | Sunucu yönetimi | Planlandı |
-| ErvaTools-Manager | Uygulama yöneticisi | Planlandı |
+| ErvaServer | SSH ve Docker sunucu yönetimi | Geliştiriliyor · v1.0.0 |
+| ErvaTools-Manager | ERVA uygulama merkezi ve sürüm yöneticisi | Geliştiriliyor · v1.0.0 |
 
 Kurulum adımları her uygulamanın README dosyasındadır. Uygulamalar bağımsız sürümlenir; yalnız doğrulanmış yayınlar yukarıdaki indirme tablosuna eklenir.
 
