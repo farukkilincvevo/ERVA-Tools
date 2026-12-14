@@ -39,6 +39,8 @@ Yukarıdaki kurulum dosyalarını kullanın; taşınabilir arşivler yalnız ist
 
 [![ErvaDownload gerçek arayüzü](screenshots/ErvaDownload.png)](ErvaDownload/)
 
+[![ErvaTransfer gerçek arayüzü](screenshots/ErvaTransfer.png)](ErvaTransfer/)
+
 ## Uygulamalar
 
 | Proje | Amaç | Durum |
