@@ -399,7 +399,7 @@ class Archive:
                 progress(pos,len(rows),str(row["id"]))
         return {"checked":len(rows),"errors":errors}
 
-    def export_file(self,id,destination,verify=True):
+    def export_file(self,id,destination,verify=True,cancel=None):
         doc=self.get(id)
         if not doc:
             raise ArchiveError("Belge bulunamadı.")
@@ -409,7 +409,7 @@ class Archive:
         path=self.object_path(doc["sha256"])
         if path.is_symlink() or not path.is_file():
             raise ArchiveError("Orijinal dosya eksik.")
-        if verify and hash_file(path)!=doc["sha256"]:
+        if verify and hash_file(path,cancel)!=doc["sha256"]:
             raise ArchiveError("SHA-256 hatası; dışa aktarma durduruldu.")
         filename=safe_export_name(doc["original_name"])
         target=dest/filename
@@ -420,10 +420,12 @@ class Archive:
         fd,temp=tempfile.mkstemp(prefix=".erva-export-",dir=dest)
         try:
             with os.fdopen(fd,"wb") as output,path.open("rb") as src:
-                shutil.copyfileobj(src,output,length=BLOCK)
+                while block:=src.read(BLOCK):
+                    check_cancel(cancel)
+                    output.write(block)
                 output.flush()
                 os.fsync(output.fileno())
-            if hash_file(temp)!=doc["sha256"]:
+            if hash_file(temp,cancel)!=doc["sha256"]:
                 raise ArchiveError("Kopyalanan dosyanın özeti uyuşmuyor.")
             os.replace(temp,target)
             return target
@@ -452,7 +454,9 @@ class Archive:
                 filename=f"{doc['id']:08d}-{safe}"
                 target=output/filename
                 with src.open("rb") as inp,target.open("xb") as dst:
-                    shutil.copyfileobj(inp,dst,length=BLOCK)
+                    while block:=inp.read(BLOCK):
+                        check_cancel(cancel)
+                        dst.write(block)
                 if hash_file(target,cancel)!=doc["sha256"]:
                     raise ArchiveError("Yedek hash doğrulaması başarısız.")
                 manifest["documents"].append({k:v for k,v in doc.items() if k!="content_text"} | {"file":filename})

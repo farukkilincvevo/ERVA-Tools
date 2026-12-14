@@ -90,6 +90,8 @@ class App(tk.Tk):
         self.make_button(toolbar,"Arşiv yedeği al",self.backup)
         self.make_button(toolbar,"Yedek geri yükle",self.restore_backup)
         self.make_button(toolbar,"Önizle / Düzenle",self.show_details)
+        self.cancel_btn=ttk.Button(toolbar,text="İptal",command=self.cancel.set,state="disabled")
+        self.cancel_btn.pack(side="left")
         tk.Label(toolbar,textvariable=self.summary,bg=BG,fg=ACCENT,font=("Arial",10,"bold")).pack(side="right",padx=8)
 
         body=ttk.Panedwindow(self,orient="horizontal")
@@ -361,6 +363,7 @@ class App(tk.Tk):
         self.status.set("İşlem başlatıldı…")
         for b in self.buttons:
             b.configure(state="disabled")
+        self.cancel_btn.configure(state="normal")
         def run():
             try:
                 result=fn()
@@ -421,7 +424,7 @@ class App(tk.Tk):
         dest=filedialog.askdirectory(title="Belgeyi nereye kopyalayalım?")
         if not dest:
             return
-        self.job("Belge doğrulanıyor ve dışa aktarılıyor",lambda:str(self.store.export_file(self.selected,dest)))
+        self.job("Belge doğrulanıyor ve dışa aktarılıyor",lambda:str(self.store.export_file(self.selected,dest,cancel=self.cancel)))
 
     def open_item(self):
         if not self.selected or self.busy:
@@ -519,6 +522,7 @@ class App(tk.Tk):
                     self.progress_text.set("Hata / iptal")
                 elif typ=="idle":
                     self.busy=False
+                    self.cancel_btn.configure(state="disabled")
                     for b in self.buttons:
                         b.configure(state="normal")
         except Empty:

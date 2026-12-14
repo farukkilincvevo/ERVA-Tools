@@ -105,6 +105,14 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual((self.export/"note.txt").read_bytes(),b"never overwrite")
         self.assertEqual(self.store.verify()["checked"],1)
 
+    def test_cancel_export_leaves_no_partial_file(self):
+        identifier=self.store.import_file(self.make("report.txt",b"archive"))["id"]
+        event=threading.Event()
+        event.set()
+        with self.assertRaises(InterruptedError):
+            self.store.export_file(identifier,self.export,cancel=event)
+        self.assertFalse(list(self.export.iterdir()))
+
     def test_corrupt_object_detected_and_export_blocked(self):
         id=self.store.import_file(self.make("tamper.txt",b"intact"))["id"]
         p=self.store.object_path(self.store.get(id)["sha256"])
