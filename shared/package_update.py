@@ -18,6 +18,8 @@ def prepare(app, name, version):
         dst=helper_path(app);shutil.copy2(exe,dst)
     meta_dir=app/"Contents"/"Resources" if sys.platform=="darwin" else app
     meta_dir.mkdir(parents=True,exist_ok=True)
+    from brand_icon import create
+    create(name,meta_dir/"branding")
     dest=meta_dir/"NOTICE.md"
     dest.write_text(BRAND+"\n\nCopyright (c) 2026 Faruk Kılınç. MIT License. See LICENSE.\nOfficial packages support automatic updates from the ERVA-Tools GitHub repository.\n",encoding="utf-8")
     shutil.copy2(root.parent/"LICENSE",meta_dir/"LICENSE")

@@ -243,7 +243,13 @@ def attach_footer(app):
     import tkinter as tk
     bar=tk.Frame(app,bg="#e5f1f0",height=28);bar.pack(side="bottom",fill="x");bar.pack_propagate(False)
     tk.Label(bar,text=BRAND,bg="#e5f1f0",fg="#245c60",font=("TkDefaultFont",9,"bold")).pack(side="left",padx=12)
-    app.update_status=tk.StringVar(value="Otomatik güncelleme • resmi paket")
+    app.update_status=tk.StringVar(value="")
+    try:
+        root=installation();base=root/"Contents"/"Resources" if system()=="macOS" else root
+        path=base/"branding"/"app.png"
+        if path.is_file():
+            app._erva_icon=tk.PhotoImage(file=str(path));app.iconphoto(True,app._erva_icon)
+    except Exception:pass
     tk.Label(bar,textvariable=app.update_status,bg="#e5f1f0",fg="#46676a",font=("TkDefaultFont",9)).pack(side="right",padx=12)
 
 def run_app(factory,name,current):
@@ -256,7 +262,7 @@ def run_app(factory,name,current):
         if info["app"]!=name or info["version"]!=current or not helper_path(root).is_file():raise ValueError("Unrecognized package")
         folder=folder_for(root);lock=Lock(root)
     except Exception:
-        app=factory();app.update_status.set("Güncelleme: resmi paket gerekli");app.mainloop();return
+        app=factory();app.update_status.set("");app.mainloop();return
     if not lock.acquire(4):
         import tkinter as tk
         from tkinter import messagebox
@@ -266,15 +272,15 @@ def run_app(factory,name,current):
         try:
             asset=find_update(name,current)
             if not asset:events.put(("ready",None));return
-            events.put(("status","Yeni sürüm indiriliyor…"))
+            events.put(("status",""))
             archive=download(asset,folder)
             events.put(("ready",(asset,archive)))
         except Exception as e:
-            log(folder,"Check failed: "+type(e).__name__+" "+str(e));events.put(("status","Güncelleme daha sonra denenecek"))
+            log(folder,"Check failed: "+type(e).__name__+" "+str(e));events.put(("status",""))
     def check():
         if prepared is None:
             threading.Thread(target=worker,daemon=True).start()
-            app.update_status.set("Güncelleme kontrol ediliyor…")
+            app.update_status.set("")
             app.after(CHECK_MS,check)
     def poll():
         nonlocal prepared
@@ -283,7 +289,8 @@ def run_app(factory,name,current):
                 kind,value=events.get_nowait()
                 if kind=="ready":
                     prepared=value
-                    app.update_status.set("Yeni sürüm hazır • kapanışta kurulacak" if value else "Güncel sürüm")
+                    app.update_status.set("")
+                    if value and hasattr(app,"on_update_ready"):app.on_update_ready()
                 else:app.update_status.set(value)
         except Empty:pass
         app.after(500,poll)

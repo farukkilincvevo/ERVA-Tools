@@ -59,7 +59,7 @@ jobs:
       - if: runner.os == 'Linux' && steps.fetch.outputs.skip != 'yes'
         run: sudo apt-get update && sudo apt-get install -y python3-tk
       - if: steps.fetch.outputs.skip != 'yes'
-        run: python -m pip install pyinstaller
+        run: python -m pip install pyinstaller pillow
       - name: Create and test installer
         if: steps.fetch.outputs.skip != 'yes'
         shell: bash

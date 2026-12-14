@@ -74,11 +74,15 @@ class App(tk.Tk):
         self.register_browsers()
         win=tk.Toplevel(self);win.title("Tarayıcı uzantısını kur");win.geometry("540x255")
         ttk.Label(win,text="Tarayıcı seçin",font=("Arial",13,"bold")).pack(pady=12)
-        chosen=tk.StringVar(value="Chrome")
+        chosen=tk.StringVar(value=integration.default_browser() or "Chrome")
         ttk.Combobox(win,textvariable=chosen,values=["Chrome","Edge","Brave","Chromium","Vivaldi","Opera","Firefox"],state="readonly").pack(pady=4)
         ttk.Label(win,text="Uzantı sayfası ve uygulamayla gelen uzantı klasörü açılır. Tarayıcıda ilk kurulumu onaylayın. Sonraki bağlantılar otomatik kurulur.",wraplength=490,justify="center").pack(padx=10,pady=12)
         def install():
-            try:integration.open_browser_setup(chosen.get());self.open_extensions();win.destroy()
+            try:
+                name=chosen.get();folder=integration.extension_dir()/("firefox" if name=="Firefox" else "chromium")
+                self.clipboard_clear();self.clipboard_append(str(folder/"manifest.json" if name=="Firefox" else folder));self.update()
+                integration.open_browser_setup(name);self.open_extensions();win.destroy()
+                self.status.set("Uzantı yolu kopyalandı. Tarayıcıdaki yükleme ekranına yapıştırın.")
             except Exception as e:messagebox.showerror("ErvaDownload",str(e),parent=win)
         ttk.Button(win,text="Uzantı sayfasını aç",command=install).pack(pady=6)
     def open_extensions(self):

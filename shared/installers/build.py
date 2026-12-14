@@ -9,6 +9,9 @@ def build(app,ver,archive,out):
     archive=Path(archive).resolve();out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="erva-setup-build-") as d:
         d=Path(d);root=extract(archive,d,app);assert marker(root)["version"]==ver
+        from brand_icon import create
+        icon=create(app,d/"branding")
+        if sys.platform=="win32" and not (root/"branding"/"app.ico").exists():shutil.copytree(d/"branding",root/"branding")
         if sys.platform=="win32":
             nsis=shutil.which("makensis") or str(Path(os.environ["ProgramFiles(x86)"])/"NSIS"/"makensis.exe")
             target=out/f"{app}-{ver}-Windows-Setup.exe"
@@ -24,7 +27,7 @@ def build(app,ver,archive,out):
             return
         meta=d/"setup-meta.json";meta.write_text(json.dumps({"app":app,"version":ver,"archive":archive.name}),encoding="utf-8")
         cmd=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--onefile","--name",app+"-Setup","--paths",str(HERE.parent),"--add-data",str(archive)+":.","--add-data",str(meta)+":.","--distpath",str(d/"dist"),"--workpath",str(d/"build"),"--specpath",str(d)]
-        if sys.platform=="darwin":cmd+=["--windowed"]
+        if sys.platform=="darwin":cmd+=["--windowed","--icon",str(icon)]
         run(*cmd,HERE/"setup_app.py")
         if sys.platform=="darwin":
             setup=d/"dist"/(app+"-Setup.app");exe=setup/"Contents/MacOS"/(app+"-Setup")

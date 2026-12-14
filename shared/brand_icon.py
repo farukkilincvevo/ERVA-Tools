@@ -1,0 +1,38 @@
+"""Original ERVA application icon artwork, generated at build time."""
+from pathlib import Path
+import sys
+from PIL import Image, ImageDraw
+PALETTE={"ErvaPDF":"#c24148","ErvaBelge":"#087e83","ErvaExcel":"#167347","ErvaOCR":"#7553ad","ErvaFatura":"#ae6a20","ErvaPC":"#315d9d","ErvaBackup":"#146d88","ErvaDownload":"#087e83"}
+def create(app,directory):
+    directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
+    s=512;im=Image.new("RGBA",(s,s));d=ImageDraw.Draw(im)
+    c=PALETTE[app];d.rounded_rectangle((24,24,488,488),radius=110,fill=c)
+    d.rounded_rectangle((55,55,457,457),radius=88,outline="#ffffff",width=6)
+    white="#ffffff";light="#c9f4eb"
+    def line(points,width=25,fill=white):d.line(points,fill=fill,width=width,joint="curve")
+    if app=="ErvaDownload":
+        line([(256,115),(256,320)],46);line([(150,225),(256,331),(362,225)],42);line([(139,350),(139,390),(373,390),(373,350)],24)
+    elif app=="ErvaPC":
+        d.rounded_rectangle((112,137,400,333),radius=22,outline=white,width=25);line([(190,390),(322,390)],25);line([(256,333),(256,390)],25);line([(142,260),(190,260),(220,205),(258,282),(285,230),(369,230)],15,light)
+    elif app=="ErvaBackup":
+        d.ellipse((140,126,372,212),outline=white,width=25);line([(140,170),(140,334)],25);line([(372,170),(372,334)],25);d.arc((140,287,372,374),0,180,fill=white,width=25);d.arc((140,212,372,298),0,180,fill=light,width=20)
+    elif app=="ErvaOCR":
+        for x,y,dx,dy in [(130,130,1,1),(382,130,-1,1),(130,382,1,-1),(382,382,-1,-1)]:line([(x+dx*75,y),(x,y),(x,y+dy*75)],25)
+        line([(194,310),(256,175),(318,310)],28);line([(216,267),(296,267)],22,light)
+    else:
+        d.rounded_rectangle((137,104,375,408),radius=20,outline=white,width=24)
+        if app=="ErvaExcel":
+            for y in (190,250,310):line([(160,y),(352,y)],12,light)
+            for x in (224,288):line([(x,165),(x,376)],12,light)
+        elif app=="ErvaBelge":
+            line([(218,191),(178,239),(218,287)],24);line([(294,191),(334,239),(294,287)],24);line([(277,180),(235,299)],18,light)
+        elif app=="ErvaFatura":
+            for y in (180,240,300):line([(174,y),(285,y)],16,light)
+            line([(174,355),(339,355)],24)
+        else:
+            line([(176,183),(336,183)],18,light);line([(176,244),(336,244)],18,light);line([(176,305),(285,305)],18,light)
+    im.save(directory/"app.png")
+    im.save(directory/"app.ico",sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])
+    im.save(directory/"app.icns")
+    return directory/("app.ico" if sys.platform=="win32" else "app.icns" if sys.platform=="darwin" else "app.png")
+if __name__=="__main__":print(create(sys.argv[1],sys.argv[2]))

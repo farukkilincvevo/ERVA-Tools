@@ -131,3 +131,21 @@ def open_browser_setup(name):
         p=next((shutil.which(c) for c in cmds[name] if shutil.which(c)),None)
     if not p:raise FileNotFoundError("Tarayıcı çalıştırılabilir dosyası bulunamadı. Uzantı sayfasını tarayıcıdan açın: "+page)
     subprocess.Popen([str(p),page])
+
+def default_browser():
+    try:
+        if os.name=="nt":
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER,r"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice") as k:
+                value=winreg.QueryValueEx(k,"ProgId")[0]
+        elif sys.platform=="darwin":
+            import plistlib
+            path=Path.home()/"Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist"
+            data=plistlib.loads(path.read_bytes())
+            value=next(x["LSHandlerRoleAll"] for x in data.get("LSHandlers",[]) if x.get("LSHandlerURLScheme")=="https" and x.get("LSHandlerRoleAll"))
+        else:value=subprocess.check_output(["xdg-settings","get","default-web-browser"],text=True,timeout=3).strip()
+        value=value.casefold()
+        for key,name in [("firefox","Firefox"),("msedge","Edge"),("microsoft.edge","Edge"),("microsoft-edge","Edge"),("brave","Brave"),("vivaldi","Vivaldi"),("opera","Opera"),("chromium","Chromium"),("chrome","Chrome")]:
+            if key in value:return name
+    except (OSError,ValueError,KeyError,StopIteration,subprocess.SubprocessError):pass
+    return None

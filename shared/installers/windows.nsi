@@ -1,5 +1,7 @@
 Unicode true
 !include "MUI2.nsh"
+!define MUI_ICON "${PAYLOAD}\branding\app.ico"
+!define MUI_UNICON "${PAYLOAD}\branding\app.ico"
 Name "${APP} ${VER}"
 OutFile "${OUT}"
 InstallDir "$LOCALAPPDATA\Programs\ERVA Software Tools\${APP}"
@@ -26,8 +28,9 @@ existing:
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 shortcuts:
   CreateDirectory "$SMPROGRAMS\ERVA Software Tools"
-  CreateShortcut "$SMPROGRAMS\ERVA Software Tools\${APP}.lnk" "$INSTDIR\${APP}.exe"
-  CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\${APP}.exe"
+  CreateShortcut "$SMPROGRAMS\ERVA Software Tools\${APP}.lnk" "$INSTDIR\${APP}.exe" "" "$INSTDIR\branding\app.ico"
+  CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\${APP}.exe" "" "$INSTDIR\branding\app.ico"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "DisplayIcon" "$INSTDIR\branding\app.ico"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "DisplayName" "${APP}"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "Publisher" "ERVA Software Tools - Faruk KILINÇ"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}" "InstallLocation" "$INSTDIR"
@@ -56,5 +59,6 @@ Section "Uninstall"
   Delete "$INSTDIR\README.md"
   RMDir /r "$INSTDIR\_internal"
   RMDir /r "$INSTDIR\extension"
+  RMDir /r "$INSTDIR\branding"
   RMDir "$INSTDIR"
 SectionEnd

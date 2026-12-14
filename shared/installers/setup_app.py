@@ -14,7 +14,7 @@ def desktop_entry(root,home):
     if sys.platform=="darwin":return
     entries=home/".local"/"share"/"applications";entries.mkdir(parents=True,exist_ok=True)
     exe=str(app_exe(root,APP)).replace("\\","\\\\").replace('"','\\"').replace('$','\\$').replace(chr(96),'\\'+chr(96)).replace('%','%%')
-    content=f'[Desktop Entry]\nType=Application\nName={APP}\nExec="{exe}"\nTerminal=false\nCategories=Utility;\nComment=ERVA Software Tools - Faruk KILINÇ\n'
+    content=f'[Desktop Entry]\nType=Application\nName={APP}\nExec="{exe}"\nTerminal=false\nCategories=Utility;\nIcon={root}/branding/app.png\nComment=ERVA Software Tools - Faruk KILINÇ\n'
     p=entries/f"erva-{APP.lower()}.desktop";p.write_text(content,encoding="utf-8");p.chmod(0o755)
     desktop=home/"Desktop"
     try:

@@ -19,6 +19,9 @@ def main():
         for p in ("chromium","google-chrome","google-chrome-for-testing"):
             m=conf/p/"NativeMessagingHosts";m.mkdir(parents=True)
             (m/(HOST+".json")).write_text(json.dumps(manifest(False,root/"ErvaBrowserHost")))
+        # Chromium uses the actual user-data directory for per-user hosts.
+        m=home/"profile"/"NativeMessagingHosts";m.mkdir(parents=True)
+        (m/(HOST+".json")).write_text(json.dumps(manifest(False,root/"ErvaBrowserHost")))
         env=os.environ.copy();env.update(HOME=str(home),XDG_CONFIG_HOME=str(conf),XDG_CACHE_HOME=str(home/".cache"))
         server=ThreadingHTTPServer(("127.0.0.1",0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
         app=subprocess.Popen([str(root/"ErvaDownload"),"--background"],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
