@@ -30,7 +30,7 @@ Paketli uygulama başlangıçta ve saatlik sessiz ERVA güncelleme denetimi kull
 
 | Windows | macOS | Linux |
 | --- | --- | --- |
-| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaServer-v1.0.0/ErvaServer-1.0.0-Windows-Setup.exe) | Kurulum hazırlanıyor | Kurulum hazırlanıyor |
+| [Kurulum EXE](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaServer-v1.0.0/ErvaServer-1.0.0-Windows-Setup.exe) | Kurulum hazırlanıyor | [DEB](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaServer-v1.0.0/ErvaServer-1.0.0-Linux-amd64.deb) · [RUN](https://github.com/farukkilincvevo/ERVA-Tools/releases/download/ErvaServer-v1.0.0/ErvaServer-1.0.0-Linux-Setup.run) |
 
 Sürüm: 1.0.0. [Tüm paketler ve kaynak](https://github.com/farukkilincvevo/ERVA-Tools/releases/tag/ErvaServer-v1.0.0).
 
